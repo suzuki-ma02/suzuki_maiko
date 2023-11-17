@@ -1,45 +1,134 @@
-.board-row:after {
-	clear: both;
+.chatgpt-div #chat2 .form-control {
+	border-color: transparent;
+}
+.chatgpt-div #chat2 .form-control:focus {
+	border-color: transparent;
+	box-shadow: inset 0px 0px 0px 1px transparent;
+}
+
+.chatgpt-div .divider:after,
+.chatgpt-div .divider:before {
 	content: "";
-	display: table;
+	flex: 1;
+	height: 1px;
+	background: #eee;
 }
-
-.status {
-	margin-bottom: 10px;
+.chatgpt-div .chat-popup {
+    display: none;
+    position: fixed;
+	width: 730px;
+	z-index: 999;
+	right: 307px;
+    top: 150px;
 }
-
-.square {
-	background: #FFF;
-	border: 1px solid #999;
-	float: left;
-	font-size: 24px;
-	font-weight: bold;
-	height: 34px;
-	line-height: 34px;
-	margin-right: -1px;
-	margin-top: -1px;
-	padding: 0;
-	text-align: center;
-	width: 34px;
+.chatgpt-div .open-chat {
+    position: fixed;
+    bottom: 100px;
+    right: 100px;
+    padding: 10px;
+    background-color: #3b71ca;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
-
-.square:focus {
-	outline: none;
+.chatgpt-div .open-chat img {
+	width: 45px;
+	height: 100%;
 }
-
-.kbd-navigation .square:focus {
-	background: #DDD;
+.chatgpt-div .bg-primary-bl {
+    background-color: #3b71ca !important;
+	  width: fit-content;
+    float: right;
+    clear: both;
+	  max-width: 80%;
+	  border-radius: 0.25rem;
 }
-
-.game {
-	display: flex;
-	flex-direction: row;
+.chatgpt-div .chat-area p{
+    border-radius: 0.25rem;
+    word-wrap: break-word;
+	max-width: 200px;
+    width: fit-content;
 }
-
-.game-info {
-	margin-left: 20px;
+.chatgpt-div .bg-primary-gr {
+	color: #469456 !important;
+	font-size: 0.5rem !important;
+	font-weight: 600;
+	padding-bottom: 3px!important;
+	padding-top: 3px!important;
 }
-
-.game-info ol, .game-info ul {
-	padding-left: 30px;
+.chatgpt-div .chat-popup.fullscreen {
+    width: 100%;
+    height: 100%;
+    top: 130px;
+    left: 0;
+    margin: 0;
+    padding: 20px;
+}
+.chatgpt-div .chat-popup.fullscreen .chat-area {
+    height: calc(100% - 100px); 
+}
+.chatgpt-div .card-body {
+    padding-left: 0.5rem;
+    position: relative;
+    height: 350px;
+    overflow: auto;
+}
+.chatgpt-div .card-body img {
+	width: 45px;
+	height: 100%;
+}
+.chatgpt-div .card-body p {
+	backgroundColor: #f5f6f7;
+	borderRadius: 0.25rem;
+}
+.chatgpt-div .card-footer input {
+	fontSize: 0.875rem;
+	marginRight: 5px;
+}
+.chatgpt-div .card-header .top-right-btn {
+	position: flex;
+}
+.chatgpt-div .drawer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 200px;
+	height: 100%;
+	background-color: #f1f1f1;
+	transition: left 0.2s ease;
+	z-index: -1;
+}
+.chatgpt-div .drawer.open {
+  	left: -200px;
+	border-radius: 0.25rem;
+  	box-shadow: 0 1px 3px -1px rgba(0, 0, 0, 0.6);
+	background: #fff;
+}
+.chatgpt-div .btn-primary:not(.dropdown-item) {
+    background-color: #3b71ca !important;
+	border-color: #fff!important;
+}
+.chatgpt-div .btn-primary:not(.dropdown-item):hover {
+    color: #3b71ca!important;
+    background-color: #fff!important;
+    border-color: #3b71ca!important;
+}
+.chatgpt-div .drawer h5 {
+	color: #333; 
+	margin-bottom: 10px; 
+	margin-top: 10px;
+	border-bottom: 2px solid #3b71ca;
+	padding-bottom: 20px;
+}
+.chatgpt-div ol {
+    color: #666;
+    font-size: 0.875rem;
+    margin-left: -15px;
+}
+.chatgpt-div ol li {
+    margin-bottom: 15px;
+	border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+	list-style-type: disclosure-closed;
+	padding-bottom: 10px;
 }
