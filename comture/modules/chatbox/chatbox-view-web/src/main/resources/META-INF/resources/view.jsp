@@ -3,5 +3,12 @@
 <div id="<portlet:namespace />-root"></div>
 
 <aui:script require="<%= mainRequire %>">
-	main.default('<portlet:namespace />-root');
+main.default(
+	'<portlet:namespace />-root',
+	{
+		chatGptApiKey: "<%=chatGptApiKey %>",
+		endPoint: "<%=endPoint %>",
+		modelName: "<%=modelName %>"
+	}
+);
 </aui:script>

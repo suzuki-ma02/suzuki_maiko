@@ -2,10 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import App from "./App";
 
-export default function(elementId) {
+export default function(elementId, propsMap) {
 	ReactDOM.render(
 			<React.StrictMode>
-				<App />
+				<App {...propsMap} />
 			</React.StrictMode>, 
 			document.getElementById(elementId)
 	);

@@ -3,7 +3,14 @@ import React, {Component} from 'react';
 export default class CardFooter extends Component {
 	
 	sendMessage() {
-		this.props.sendMessage(this.exampleFormControlInput1.value);
+		const userInput = this.exampleFormControlInput1.value.trim();
+		
+		if (userInput == '') {
+			alert("内容を入力してください。");
+			return;
+		}
+
+		this.props.sendMessage(userInput);
 		this.exampleFormControlInput1.value = '';
 	}
 	

@@ -1,24 +1,31 @@
 package jp.co.comture.chatbox.view.web.portlet;
 
+import jp.co.comture.chatbox.configuration.ChatBoxConfiguration;
 import jp.co.comture.chatbox.view.web.constants.ChatBoxPortletKeys;
 
 import com.liferay.frontend.js.loader.modules.extender.npm.NPMResolver;
+import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
 
 import java.io.IOException;
+import java.util.Map;
 
 import javax.portlet.Portlet;
 import javax.portlet.PortletException;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
+
 
 /**
  * @author zhou xinyang
  */
 @Component(
+	configurationPid = "jp.co.comture.chatbox.configuration.ChatBoxConfiguration",
 	immediate = true,
 	property = {
 		"com.liferay.portlet.display-category=category.sample",
@@ -40,13 +47,26 @@ public class ChatBoxPortlet extends MVCPortlet {
 		throws IOException, PortletException {
 
 		renderRequest.setAttribute(
+				ChatBoxConfiguration.class.getName(), _chatBoxConfiguration);
+		
+		renderRequest.setAttribute(
 			"mainRequire",
 			_npmResolver.resolveModuleName("chatbox-view-web") + " as main");
 
 		super.doView(renderRequest, renderResponse);
 	}
 
+	private volatile ChatBoxConfiguration _chatBoxConfiguration;
+	
+	@Activate
+	@Modified
+	protected void activate(Map<Object, Object> properties) {
+		_chatBoxConfiguration = ConfigurableUtil.createConfigurable(
+				ChatBoxConfiguration.class, properties);
+	}
+
 	@Reference
 	private NPMResolver _npmResolver;
+	
 
 }

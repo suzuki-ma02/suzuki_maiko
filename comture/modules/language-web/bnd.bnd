@@ -1,0 +1,3 @@
+Bundle-Name: language-web
+Bundle-SymbolicName: jp.co.daikin.language.custom.resource.bundle.web
+Bundle-Version: 1.0.0

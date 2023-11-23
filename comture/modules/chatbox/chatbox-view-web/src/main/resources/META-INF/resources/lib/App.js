@@ -19,19 +19,84 @@ export default class App extends Component {
 	}
 	
 	sendMessage(userInput) {
-	    if (userInput.trim() !== '') {
-	    	const {chatArea} = this.cardBody;
-	        const message = document.createElement('p');
-				  message.classList.add('bg-primary-bl');
-				  message.classList.add('text-white');
-				  message.classList.add('small');
-				  message.classList.add('p-2');
-				  message.classList.add('me-3');
-				  message.classList.add('mb-1');
-				  message.classList.add('rounded-3');
-	        message.innerText = userInput;
-	        chatArea.appendChild(message);
-	    }
+	    const {chatArea} = this.cardBody;
+
+        $(chatArea).append(`
+	        <div class="d-flex flex-row justify-content-end pt-1">
+				<div>
+					<p class="small p-2 ms-3 mb-1 rounded-3">${userInput}</p>
+				</div>
+			</div>`
+        );
+        
+        chatArea.scrollTop = chatArea.scrollHeight;
+		
+		this.sendChat(userInput);
+	}
+	
+	sendChat(userInput) {
+		const {chatGptApiKey, endPoint, modelName} = this.props;
+		
+		// チャットの初期メッセージを定義
+		const messages = [
+			{
+				role: "system", //役割
+				content: '人工知能として振る舞ってください。'
+			},
+			{
+				role: "assistant", //AIからの回答
+				content: "こんにちは、私はスマート人工知能です。"
+			},
+			{
+				role: "user", // ユーザーからのメッセージ 
+				content: userInput
+			}
+		];
+		
+		// リクエストオプション
+		const requestOptions = {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${chatGptApiKey}`
+				},
+				body: JSON.stringify({
+					model: modelName,
+					messages: messages,
+					max_tokens: 700 //レスポンスのトークンの最大数
+				})
+		};
+		
+	    // Requestオブジェクトを作成。
+	    const myRequest = new Request(endPoint, requestOptions);
+
+	    // fetch APIを使用してリクエストを送信
+		fetch(myRequest)
+		.then(res => res.json()) // レスポンスをJSONとしてパース
+		.then(json => {
+		    // JSONレスポンスからメッセージを取得してコンソールに出力
+		    let responseText = json.choices[0].message.content;
+		    console.log(responseText);
+		    this.chatCallBack(responseText);
+		})
+		.catch(err => {
+		  // エラー発生時の処理をここに書く
+		});
+	}
+
+	chatCallBack(responseText) {
+    	const {chatArea} = this.cardBody;
+
+        $(chatArea).append(`
+	        <div class="d-flex flex-row justify-content-start">
+				<img src="https://static.vecteezy.com/system/resources/thumbnails/004/996/790/small/robot-chatbot-icon-sign-free-vector.jpg" alt="avatar 1" />
+				<div>
+					<p class="small p-2 ms-3 mb-1 rounded-3">${responseText}</p>
+				</div>
+			</div>`
+        );
+        
+        chatArea.scrollTop = chatArea.scrollHeight;
 	}
 	
 	render(){
