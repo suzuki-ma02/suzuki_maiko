@@ -22,7 +22,7 @@ export default class App extends Component {
 	    const {chatArea} = this.cardBody;
 
         $(chatArea).append(`
-	        <div class="d-flex flex-row justify-content-end pt-1">
+	        <div class="d-flex flex-row justify-content-end pt-1 user-chat-div">
 				<div>
 					<p class="small p-2 ms-3 mb-1 rounded-3">${userInput}</p>
 				</div>

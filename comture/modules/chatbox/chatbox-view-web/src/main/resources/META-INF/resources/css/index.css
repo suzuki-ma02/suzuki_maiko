@@ -44,6 +44,12 @@
 	  max-width: 80%;
 	  border-radius: 0.25rem;
 }
+
+.chatgpt-div .user-chat-div > div {
+	background-color: #3b71ca;
+	color: white;
+}
+
 .chatgpt-div .chat-area p{
     border-radius: 0.25rem;
     word-wrap: break-word;
