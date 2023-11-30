@@ -5,4 +5,3 @@ Export-Package: jp.co.comture.chatbox.view.web.constants
 Web-ContextPath: /chatbox-view-web
 
 -metatype: *
-Include-Resource: @okhttp-4.10.0.jar,@jackson-databind-2.13.4.2.jar,@jackson-core-2.13.4.jar,@jackson-annotations-2.13.4.jar,@lombok-1.16.4.jar,@lombok-1.18.12.jar

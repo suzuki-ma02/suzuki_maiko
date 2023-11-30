@@ -1,42 +1,35 @@
 package jp.co.comture.chatbox.infra;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import okhttp3.*;
 
+import java.io.BufferedReader;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+import static jp.co.comture.chatbox.infra.Constant.*;
 
 
 public class OpenaiConfiguration {
 
-    private static final String HEADER_KEY = "Content-Type";
-    private static final String HEADER_VALUE = "application/json";
-    private static final MediaType JSON_MEDIA = MediaType.parse("application/json; charset=utf-8");
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper mapper = new ObjectMapper();
 
-    private final OkHttpClient client = new OkHttpClient.Builder()
-            .connectTimeout(60, TimeUnit.SECONDS)
-            .readTimeout(240, TimeUnit.SECONDS)
-            .build();
-
-    private Request getRequest(RequestBody requestBody) {
-        return new Request.Builder()
-                .url(Constant.URL)
-                .post(requestBody)
-                .addHeader(HEADER_KEY, HEADER_VALUE)
-                .addHeader("Authorization", "Bearer " + Constant.API_KEY)
-                .build();
-    }
     public ChatGPTResponse callChatGPTApi(ChatGPTRequest chatGPTRequest) throws IOException {
-        RequestBody requestBody = RequestBody.create(objectMapper.writeValueAsString(chatGPTRequest), JSON_MEDIA);
-        Request request = getRequest(requestBody);
-        try (Response response = client.newCall(request).execute()) {
-            String responseStr = response.body() != null ? response.body().string() : "";
-            if (!response.isSuccessful()) {
-                throw new RuntimeException(responseStr);
-            }
-            return objectMapper.readValue(responseStr, ChatGPTResponse.class);
+
+        HttpURLConnection con = (HttpURLConnection) new URL(URL).openConnection();
+        con.setRequestMethod(POST);
+        con.setRequestProperty(HEADER_KEY, HEADER_VALUE);
+        con.setRequestProperty(HEADER_AUTH, "Bearer " + API_KEY);
+        String requestBody = mapper.writeValueAsString(chatGPTRequest);
+        con.setDoOutput(true);
+        con.getOutputStream().write(requestBody.getBytes());
+        String apiResponse = new BufferedReader(new InputStreamReader(con.getInputStream())).lines()
+                .reduce((a, b) -> a + b).get();
+        if (apiResponse.equals("")) {
+            throw new RuntimeException(apiResponse);
         }
+        return mapper.readValue(apiResponse, ChatGPTResponse.class);
     }
 
 }

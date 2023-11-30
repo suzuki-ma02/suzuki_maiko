@@ -6,11 +6,7 @@ plugins {
 dependencies {
 	compileOnly group: "biz.aQute.bnd", name: "biz.aQute.bndlib", version: "3.1.0"
 	compileOnly group: "com.liferay.portal", name: "release.dxp.api"
-	implementation 'org.projectlombok:lombok:1.16.4'
-	implementation "com.squareup.okhttp3:okhttp:4.10.0"
-	implementation 'com.fasterxml.jackson.core:jackson-core:2.13.0'
-	implementation 'com.fasterxml.jackson.core:jackson-databind:2.13.0'
-	implementation 'com.fasterxml.jackson.core:jackson-annotations:2.13.0'
+	compileOnly 'org.projectlombok:lombok:1.16.4'
 }
 
 java {
@@ -28,5 +24,5 @@ configurations {
 }
 
 dependencies {
-	annotationProcessor 'org.projectlombok:lombok:1.18.22'
+	annotationProcessor 'org.projectlombok:lombok:1.16.4'
 }
