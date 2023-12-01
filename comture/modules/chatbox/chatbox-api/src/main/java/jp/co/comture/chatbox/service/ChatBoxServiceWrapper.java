@@ -30,6 +30,11 @@ public class ChatBoxServiceWrapper
 		_chatBoxService = chatBoxService;
 	}
 
+	@Override
+	public String callChatGPTApi(String userInput) {
+		return _chatBoxService.callChatGPTApi(userInput);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

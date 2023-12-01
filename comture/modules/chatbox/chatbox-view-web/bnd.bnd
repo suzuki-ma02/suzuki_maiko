@@ -3,5 +3,3 @@ Bundle-SymbolicName: jp.co.comture.chatbox.view.web
 Bundle-Version: 1.0.0
 Export-Package: jp.co.comture.chatbox.view.web.constants
 Web-ContextPath: /chatbox-view-web
-
--metatype: *

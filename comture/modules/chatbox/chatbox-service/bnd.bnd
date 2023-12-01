@@ -5,28 +5,5 @@ Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
 
-#Include-Resource:\
-	#@azure-ai-openai-1.0.0-beta.5.jar,\
-	#@azure-core-1.43.0.jar,\
-	#@azure-json-1.1.0.jar,\
-	#@jackson-annotations-2.13.5.jar,\
-	#@jackson-core-2.13.5.jar,\
-	#@jackson-databind-2.13.5.jar,\
-	#@jackson-datatype-jsr310-2.13.5.jar,\
-	#@reactive-streams-1.0.4.jar,\
-	#@reactor-core-3.4.31.jar
-	#@micrometer-core-1.9.2.jar,\
-	#@logback-classic-1.2.0.jar,\
-	#@logback-core-1.2.0.jar,\
-	#@metrics-core-3.0.2.jar,\
-	#@caffeine-2.6.2.jar,\
-	#@guava-32.0.1-jre.jar,\
-	#@failureaccess-1.0.1.jar,\
-	#@error_prone_annotations-2.18.0.jar,\
-	#@hazelcast-5.3.1.jar,\
-	#@metrics-healthchecks-3.0.2.jar,\
-	#@metrics-jvm-3.0.2.jar,\
-	#@handy-uri-templates-2.1.8.jar,\
-	#@re2j-1.7.jar,\
-	#@hazelcast-client-1.9.2.2.jar,\
-	#@hazelcast-jet-examples-spring-4.1.1.jar
+Export-Package:\
+	jp.co.comture.chatbox.service.configuration

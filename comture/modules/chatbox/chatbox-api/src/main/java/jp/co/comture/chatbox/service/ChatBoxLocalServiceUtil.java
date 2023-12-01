@@ -59,6 +59,10 @@ public class ChatBoxLocalServiceUtil {
 		return getService().addChatBox(chatBox);
 	}
 
+	public static String callChatGPTApi(String userInput) {
+		return getService().callChatGPTApi(userInput);
+	}
+
 	/**
 	 * Creates a new chat box with the primary key. Does not add the chat box to the database.
 	 *

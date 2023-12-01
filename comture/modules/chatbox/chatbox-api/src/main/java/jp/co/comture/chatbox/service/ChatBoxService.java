@@ -47,6 +47,7 @@ public interface ChatBoxService extends BaseService {
 	 *
 	 * Never modify this interface directly. Add custom service methods to <code>jp.co.comture.chatbox.service.impl.ChatBoxServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the chat box remote service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link ChatBoxServiceUtil} if injection and service tracking are not available.
 	 */
+	public String callChatGPTApi(String userInput);
 
 	/**
 	 * Returns the OSGi service identifier.

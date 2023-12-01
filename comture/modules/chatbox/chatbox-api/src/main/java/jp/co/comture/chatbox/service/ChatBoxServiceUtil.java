@@ -33,6 +33,9 @@ public class ChatBoxServiceUtil {
 	 *
 	 * Never modify this class directly. Add custom service methods to <code>jp.co.comture.chatbox.service.impl.ChatBoxServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
 	 */
+	public static java.lang.String callChatGPTApi(java.lang.String userInput) {
+		return getService().callChatGPTApi(userInput);
+	}
 
 	/**
 	 * Returns the OSGi service identifier.

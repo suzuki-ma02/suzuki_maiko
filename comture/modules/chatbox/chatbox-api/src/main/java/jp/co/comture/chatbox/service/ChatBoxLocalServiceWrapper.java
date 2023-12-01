@@ -47,6 +47,11 @@ public class ChatBoxLocalServiceWrapper
 		return _chatBoxLocalService.addChatBox(chatBox);
 	}
 
+	@Override
+	public String callChatGPTApi(String userInput) {
+		return _chatBoxLocalService.callChatGPTApi(userInput);
+	}
+
 	/**
 	 * Creates a new chat box with the primary key. Does not add the chat box to the database.
 	 *

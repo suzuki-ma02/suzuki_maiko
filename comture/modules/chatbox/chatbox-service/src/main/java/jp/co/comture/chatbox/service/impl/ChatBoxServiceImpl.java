@@ -32,17 +32,9 @@ import org.osgi.service.component.annotations.Component;
 )
 public class ChatBoxServiceImpl extends ChatBoxServiceBaseImpl {
 	
-//	String OPENAI_SECRET_KEY = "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";
-//	String MODEL_NAME = "gpt-3.5-turbo";
-//	
-//	
-//	@Override
-//	public String getChatAnswer(String ques) {
-//		OpenAIClient client = new OpenAIClientBuilder()
-//			    .credential(new KeyCredential(OPENAI_SECRET_KEY))
-//			    .buildClient();
-//		
-//		
-//		return "***";
-//	}
+	@Override
+	public String callChatGPTApi(String userInput) {
+		
+		return chatBoxLocalService.callChatGPTApi(userInput);
+	}
 }

@@ -75,6 +75,8 @@ public interface ChatBoxLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public ChatBox addChatBox(ChatBox chatBox);
 
+	public String callChatGPTApi(String userInput);
+
 	/**
 	 * Creates a new chat box with the primary key. Does not add the chat box to the database.
 	 *

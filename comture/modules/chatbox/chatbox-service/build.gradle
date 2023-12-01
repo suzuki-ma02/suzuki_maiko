@@ -1,21 +1,7 @@
 dependencies {
 	compile project(":modules:chatbox:chatbox-api")
-
 	compileOnly group: "com.liferay.portal", name: "release.dxp.api"
-	//compileOnly group: 'com.azure', name: 'azure-ai-openai', version: '1.0.0-beta.5'
-	//compileOnly group: 'io.micrometer', name: 'micrometer-core', version: '1.9.2'
-	//compileOnly group: 'ch.qos.logback', name: 'logback-classic', version: '1.2.0'
-	//compileOnly group: 'com.codahale.metrics', name: 'metrics-core', version: '3.0.2'
-	//compileOnly group: 'com.github.ben-manes.caffeine', name: 'caffeine', version: '2.6.2'
-	//compileOnly group: 'com.google.guava', name: 'guava', version: '10.0.1'
-	//compileOnly group: 'com.hazelcast', name: 'hazelcast', version: '5.3.1'
-	//compileOnly group: 'com.codahale.metrics', name: 'metrics-healthchecks', version: '3.0.2'
-	//compileOnly group: 'com.codahale.metrics', name: 'metrics-jvm', version: '3.0.2'
-	//compileOnly group: 'com.damnhandy', name: 'handy-uri-templates', version: '2.1.8'
-	//compileOnly group: 'com.google.re2j', name: 're2j', version: '1.7'
-	//compileOnly group: 'com.hazelcast', name: 'hazelcast-monitor', version: '1.9.2.2'
-	//compileOnly group: 'com.hazelcast.jet.examples', name: 'hazelcast-jet-examples-spring', version: '4.1.1'
-	
+	compileOnly group: "biz.aQute.bnd", name: "biz.aQute.bndlib", version: "3.1.0"
 }
 
 buildService {

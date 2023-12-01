@@ -1,28 +1,5 @@
-plugins {
-	id 'java'
-	id 'io.freefair.lombok' version '5.0.0' // Apply the Lombok plugin
-}
-
 dependencies {
 	compileOnly group: "biz.aQute.bnd", name: "biz.aQute.bndlib", version: "3.1.0"
 	compileOnly group: "com.liferay.portal", name: "release.dxp.api"
-	compileOnly 'org.projectlombok:lombok:1.16.4'
-}
-
-java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(8) // Set your Java version
-	}
-}
-
-compileJava {
-	options.annotationProcessorPath = configurations.annotationProcessor
-}
-
-configurations {
-	annotationProcessor
-}
-
-dependencies {
-	annotationProcessor 'org.projectlombok:lombok:1.16.4'
+	compile project(":modules:chatbox:chatbox-service")
 }

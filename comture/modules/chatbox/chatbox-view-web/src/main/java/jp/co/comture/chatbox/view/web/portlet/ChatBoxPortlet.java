@@ -1,6 +1,6 @@
 package jp.co.comture.chatbox.view.web.portlet;
 
-import jp.co.comture.chatbox.configuration.ChatBoxConfiguration;
+import jp.co.comture.chatbox.service.configuration.ChatBoxConfiguration;
 import jp.co.comture.chatbox.view.web.constants.ChatBoxPortletKeys;
 
 import com.liferay.frontend.js.loader.modules.extender.npm.NPMResolver;
@@ -25,7 +25,7 @@ import org.osgi.service.component.annotations.Reference;
  * @author zhou xinyang
  */
 @Component(
-	configurationPid = "jp.co.comture.chatbox.configuration.ChatBoxConfiguration",
+	configurationPid = "jp.co.comture.chatbox.service.configuration.ChatBoxConfiguration",
 	immediate = true,
 	property = {
 		"com.liferay.portlet.display-category=category.sample",

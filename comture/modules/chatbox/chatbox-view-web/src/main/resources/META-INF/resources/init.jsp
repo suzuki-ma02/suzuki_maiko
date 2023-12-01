@@ -1,5 +1,5 @@
 <%@page import="com.liferay.petra.string.StringPool"%>
-<%@page import="jp.co.comture.chatbox.configuration.ChatBoxConfiguration"%>
+<%@page import="jp.co.comture.chatbox.service.configuration.ChatBoxConfiguration"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <%@ taglib uri="http://java.sun.com/portlet_2_0" prefix="portlet" %>
@@ -18,15 +18,9 @@ String mainRequire = (String)renderRequest.getAttribute("mainRequire");
 
 ChatBoxConfiguration chatBoxConfiguration = (ChatBoxConfiguration)renderRequest.getAttribute(ChatBoxConfiguration.class.getName());
 
-String chatGptApiKey = StringPool.BLANK;
-String endPoint = StringPool.BLANK;
-String modelName = StringPool.BLANK;
+String charactorIcon = StringPool.BLANK;
 
 if (chatBoxConfiguration != null) {
-	chatGptApiKey = chatBoxConfiguration.chatGptApiKey();
-	
-	endPoint = chatBoxConfiguration.endPoint();
-
-	modelName = chatBoxConfiguration.modelName();
+	charactorIcon = chatBoxConfiguration.charactorIcon();
 }
 %>

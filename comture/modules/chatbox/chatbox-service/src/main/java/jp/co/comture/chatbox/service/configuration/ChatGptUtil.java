@@ -1,4 +1,4 @@
-package jp.co.comture.chatbox.infra;
+package jp.co.comture.chatbox.service.configuration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -8,19 +8,18 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-import static jp.co.comture.chatbox.infra.Constant.*;
+import static jp.co.comture.chatbox.service.configuration.ChatGptConstant.*;
 
+public class ChatGptUtil {
 
-public class OpenaiConfiguration {
+    private static final ObjectMapper mapper = new ObjectMapper();
 
-    private final ObjectMapper mapper = new ObjectMapper();
+    public static ChatGPTResponse callChatGPTApi(ChatGPTRequest chatGPTRequest, String chatGptApiKey, String chatGptEndoPoint) throws IOException {
 
-    public ChatGPTResponse callChatGPTApi(ChatGPTRequest chatGPTRequest) throws IOException {
-
-        HttpURLConnection con = (HttpURLConnection) new URL(URL).openConnection();
+        HttpURLConnection con = (HttpURLConnection) new URL(chatGptEndoPoint).openConnection();
         con.setRequestMethod(POST);
         con.setRequestProperty(HEADER_KEY, HEADER_VALUE);
-        con.setRequestProperty(HEADER_AUTH, "Bearer " + API_KEY);
+        con.setRequestProperty(HEADER_AUTH, "Bearer " + chatGptApiKey);
         String requestBody = mapper.writeValueAsString(chatGPTRequest);
         con.setDoOutput(true);
         con.getOutputStream().write(requestBody.getBytes());
@@ -31,5 +30,4 @@ public class OpenaiConfiguration {
         }
         return mapper.readValue(apiResponse, ChatGPTResponse.class);
     }
-
 }

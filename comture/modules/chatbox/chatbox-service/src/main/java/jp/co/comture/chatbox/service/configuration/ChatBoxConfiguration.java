@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package jp.co.comture.chatbox.configuration;
+package jp.co.comture.chatbox.service.configuration;
 
 import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition;
 import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition.Scope;
@@ -26,7 +26,7 @@ import aQute.bnd.annotation.metatype.Meta;
  */
 @ExtendedObjectClassDefinition(category = "comture-chatbox", scope = Scope.SYSTEM)
 @Meta.OCD(
-	id = "jp.co.comture.chatbox.configuration.ChatBoxConfiguration",
+	id = "jp.co.comture.chatbox.service.configuration.ChatBoxConfiguration",
 	name = "chat-gpt-configuration"
 )
 public interface ChatBoxConfiguration {
@@ -51,5 +51,12 @@ public interface ChatBoxConfiguration {
 		required = true
 	)
 	public String modelName();
+	
+	@Meta.AD(
+		name = "charactor-icon",
+		deflt = "https://static.vecteezy.com/system/resources/thumbnails/004/996/790/small/robot-chatbot-icon-sign-free-vector.jpg",
+		required = true
+	)
+	public String charactorIcon();
 
 }
