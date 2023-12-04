@@ -6,6 +6,9 @@
 main.default(
 	'<portlet:namespace />-root',
 	{
+		chatGptApiKey: "<%=chatGptApiKey %>",
+		endPoint: "<%=endPoint %>",
+		modelName: "<%=modelName %>",
 		charactorIcon: "<%=charactorIcon %>"
 	}
 );

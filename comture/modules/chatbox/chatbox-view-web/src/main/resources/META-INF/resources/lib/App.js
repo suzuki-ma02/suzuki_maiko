@@ -35,14 +35,53 @@ export default class App extends Component {
 	}
 	
 	sendChat(userInput) {
+		const {chatGptApiKey, endPoint, modelName} = this.props;
 		
-		Liferay.Service(
-			'/comture.chatbox/call-chat-gpt-api',
+		// チャットの初期メッセージを定義
+		const messages = [
 			{
-				userInput
+				role: "system", //役割
+				content: '人工知能として振る舞ってください。'
 			},
-			resp=>this.chatCallBack(resp)
-		);
+			{
+				role: "assistant", //AIからの回答
+				content: "こんにちは、私はスマート人工知能です。"
+			},
+			{
+				role: "user", // ユーザーからのメッセージ 
+				content: userInput
+			}
+		];
+		
+		// リクエストオプション
+		const requestOptions = {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${chatGptApiKey}`
+				},
+				body: JSON.stringify({
+					model: modelName,
+					messages: messages,
+					max_tokens: 700 //レスポンスのトークンの最大数
+				})
+		};
+		
+	    // Requestオブジェクトを作成。
+	    const myRequest = new Request(endPoint, requestOptions);
+
+	    // fetch APIを使用してリクエストを送信
+		fetch(myRequest)
+		.then(res => res.json()) // レスポンスをJSONとしてパース
+		.then(json => {
+		    // JSONレスポンスからメッセージを取得してコンソールに出力
+		    let responseText = json.choices[0].message.content;
+		    console.log(responseText);
+		    this.chatCallBack(responseText);
+		})
+		.catch(err => {
+		  // エラー発生時の処理をここに書く
+		});
 	}
 
 	chatCallBack(responseText) {
@@ -63,7 +102,6 @@ export default class App extends Component {
 	
 	render(){
 		const {charactorIcon} = this.props;
-		
 		return (
 			<div className="chatgpt-div">
 				<button className="btn btn-primary btn-sm open-chat" onClick={()=>this.openChat()}>

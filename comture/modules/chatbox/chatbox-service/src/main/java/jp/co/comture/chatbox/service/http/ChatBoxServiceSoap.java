@@ -14,16 +14,9 @@
 
 package jp.co.comture.chatbox.service.http;
 
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-import java.rmi.RemoteException;
-
-import jp.co.comture.chatbox.service.ChatBoxServiceUtil;
-
 /**
  * Provides the SOAP utility for the
- * <code>ChatBoxServiceUtil</code> service
+ * <code>jp.co.comture.chatbox.service.ChatBoxServiceUtil</code> service
  * utility. The static methods of this class call the same methods of the
  * service utility. However, the signatures are different because it is
  * difficult for SOAP to support certain types.
@@ -63,22 +56,4 @@ import jp.co.comture.chatbox.service.ChatBoxServiceUtil;
  */
 @Deprecated
 public class ChatBoxServiceSoap {
-
-	public static String callChatGPTApi(String userInput)
-		throws RemoteException {
-
-		try {
-			String returnValue = ChatBoxServiceUtil.callChatGPTApi(userInput);
-
-			return returnValue;
-		}
-		catch (Exception exception) {
-			_log.error(exception, exception);
-
-			throw new RemoteException(exception.getMessage());
-		}
-	}
-
-	private static Log _log = LogFactoryUtil.getLog(ChatBoxServiceSoap.class);
-
 }

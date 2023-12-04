@@ -31,10 +31,5 @@ import org.osgi.service.component.annotations.Component;
 	service = AopService.class
 )
 public class ChatBoxServiceImpl extends ChatBoxServiceBaseImpl {
-	
-	@Override
-	public String callChatGPTApi(String userInput) {
-		
-		return chatBoxLocalService.callChatGPTApi(userInput);
-	}
+
 }

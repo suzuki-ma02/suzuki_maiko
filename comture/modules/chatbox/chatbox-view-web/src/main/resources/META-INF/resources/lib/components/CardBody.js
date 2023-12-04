@@ -4,7 +4,6 @@ import React, {Component} from 'react';
 export default class CardBody extends Component {
 	
 	render(){
-		
 		const {charactorIcon} = this.props;
 		
 		return (

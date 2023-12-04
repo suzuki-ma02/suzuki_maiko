@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package jp.co.comture.chatbox.service.configuration;
+package jp.co.comture.chatbox.configuration;
 
 import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition;
 import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition.Scope;
@@ -26,7 +26,7 @@ import aQute.bnd.annotation.metatype.Meta;
  */
 @ExtendedObjectClassDefinition(category = "comture-chatbox", scope = Scope.SYSTEM)
 @Meta.OCD(
-	id = "jp.co.comture.chatbox.service.configuration.ChatBoxConfiguration",
+	id = "jp.co.comture.chatbox.configuration.ChatBoxConfiguration",
 	name = "chat-gpt-configuration"
 )
 public interface ChatBoxConfiguration {
@@ -58,5 +58,4 @@ public interface ChatBoxConfiguration {
 		required = true
 	)
 	public String charactorIcon();
-
 }
