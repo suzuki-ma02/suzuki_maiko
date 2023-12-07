@@ -38,18 +38,12 @@
 }
 .chatgpt-div .bg-primary-bl {
     background-color: #3b71ca !important;
-	  width: fit-content;
+	width: fit-content;
     float: right;
     clear: both;
-	  max-width: 80%;
-	  border-radius: 0.25rem;
+	max-width: 80%;
+	border-radius: 0.25rem;
 }
-
-.chatgpt-div .user-chat-div > div {
-	background-color: #3b71ca;
-	color: white;
-}
-
 .chatgpt-div .chat-area p{
     border-radius: 0.25rem;
     word-wrap: break-word;
@@ -84,13 +78,25 @@
 	width: 45px;
 	height: 100%;
 }
-.chatgpt-div .card-body p {
-	backgroundColor: #f5f6f7;
-	borderRadius: 0.25rem;
+.chatgpt-div .card-body .justify-content-start > div {
+	margin-left: 0.25rem;
+}
+.chatgpt-div .card-body .justify-content-start p {
+	background-color: #f5f6f7;
+	border-radius: 0.25rem;
+	white-space: pre-line;
+}
+.chatgpt-div .card-body .justify-content-end {
+	margin-bottom: 0.25rem;
+}
+.chatgpt-div .card-body .justify-content-end p {
+	background-color: #3b71ca;
+	border-radius: 0.25rem;
+	color: white;
 }
 .chatgpt-div .card-footer input {
-	fontSize: 0.875rem;
-	marginRight: 5px;
+	font-size: 0.875rem;
+	margin-right: 5px;
 }
 .chatgpt-div .card-header .top-right-btn {
 	position: flex;

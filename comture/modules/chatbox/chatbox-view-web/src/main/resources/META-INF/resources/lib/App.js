@@ -22,7 +22,7 @@ export default class App extends Component {
 	    const {chatArea} = this.cardBody;
 
         $(chatArea).append(`
-	        <div class="d-flex flex-row justify-content-end pt-1 user-chat-div">
+	        <div class="d-flex flex-row justify-content-end pt-1">
 				<div>
 					<p class="small p-2 ms-3 mb-1 rounded-3">${userInput}</p>
 				</div>
@@ -34,7 +34,7 @@ export default class App extends Component {
 		this.sendChat(userInput);
 	}
 	
-	sendChat(userInput) {
+	async sendChat(userInput) {
 		const {chatGptApiKey, endPoint, modelName} = this.props;
 		
 		// チャットの初期メッセージを定義
@@ -63,45 +63,71 @@ export default class App extends Component {
 				body: JSON.stringify({
 					model: modelName,
 					messages: messages,
-					max_tokens: 700 //レスポンスのトークンの最大数
+					max_tokens: 700, //レスポンスのトークンの最大数
+					stream: true
 				})
 		};
 		
-	    // Requestオブジェクトを作成。
-	    const myRequest = new Request(endPoint, requestOptions);
-
 	    // fetch APIを使用してリクエストを送信
-		fetch(myRequest)
-		.then(res => res.json()) // レスポンスをJSONとしてパース
-		.then(json => {
-		    // JSONレスポンスからメッセージを取得してコンソールに出力
-		    let responseText = json.choices[0].message.content;
-		    console.log(responseText);
-		    this.chatCallBack(responseText);
-		})
-		.catch(err => {
-		  // エラー発生時の処理をここに書く
-		});
+		const resp = await fetch(endPoint, requestOptions)
+		
+		const reader = resp.body.getReader();
+		
+		const decoder = new TextDecoder('utf-8');
+		
+		let responseText = "";
+		
+		const _this = this;
+		
+		const chatArea = this.cardBody.chatArea;
+		let $p = null;
+		
+		reader.read().then(function process({done, value}) {
+			if (done) return;
+
+			const lineStrs = decoder.decode(value)
+									.split("\n")
+									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]")
+			
+			lineStrs.forEach(lineStr=>{
+				const lineJson = JSON.parse(lineStr.slice(6));
+				if(!lineJson.choices[0].finish_reason) {
+					const {content} = lineJson.choices[0].delta;
+					responseText = responseText.concat(content);
+					_this.chatCallBack(responseText, chatArea, $p);
+					  
+					if(!$p) $p = $(chatArea).children(':last-child').find("div > p");
+				}
+			});
+			  
+			return reader.read().then(process);
+		    
+		}).catch(console.error);
 	}
 
-	chatCallBack(responseText) {
-    	const {chatArea} = this.cardBody;
-    	const {charactorIcon} = this.props;
-
-        $(chatArea).append(`
-	        <div class="d-flex flex-row justify-content-start">
-				<img src="${charactorIcon}" alt="avatar 1" />
-				<div>
-					<p class="small p-2 ms-3 mb-1 rounded-3">${responseText}</p>
-				</div>
-			</div>`
-        );
+	chatCallBack(responseText, chatArea, $p) {
+    	
+    	if($p){
+    		$p.text(responseText);
+    	}else {
+    		const {charactorIcon} = this.props;
+    		
+    		$(chatArea).append(`
+				<div class="d-flex flex-row justify-content-start">
+					<img src="${charactorIcon}" alt="avatar 1" />
+					<div>
+						<p class="small p-2 ms-3 mb-1 rounded-3">${responseText}</p>
+					</div>
+				</div>`
+    		);
+    	}
         
         chatArea.scrollTop = chatArea.scrollHeight;
 	}
 	
 	render(){
 		const {charactorIcon} = this.props;
+		
 		return (
 			<div className="chatgpt-div">
 				<button className="btn btn-primary btn-sm open-chat" onClick={()=>this.openChat()}>
