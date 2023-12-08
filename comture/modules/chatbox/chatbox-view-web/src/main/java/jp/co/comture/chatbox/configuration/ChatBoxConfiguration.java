@@ -20,6 +20,7 @@ import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClass
 import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition.Scope;
 
 import aQute.bnd.annotation.metatype.Meta;
+import aQute.bnd.annotation.metatype.Meta.Type;
 
 /**
  * @author Liferay
@@ -34,6 +35,7 @@ public interface ChatBoxConfiguration {
 	@Meta.AD(
 		name = "chat-gpt-api-key",
 		deflt = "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",
+		type = Type.Password,
 		required = true
 	)
 	public String chatGptApiKey();
@@ -51,6 +53,13 @@ public interface ChatBoxConfiguration {
 		required = true
 	)
 	public String modelName();
+	
+	@Meta.AD(
+			name = "chat-title",
+			deflt = "ComGPT",
+			required = true
+	)
+	public String chatTitle();
 	
 	@Meta.AD(
 		name = "charactor-icon",

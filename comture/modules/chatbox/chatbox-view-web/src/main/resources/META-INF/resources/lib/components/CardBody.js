@@ -1,19 +1,25 @@
 import React, {Component} from 'react';
+import BotMessage from "./BotMessage";
+import HumanMessage from "./HumanMessage";
 
 
 export default class CardBody extends Component {
 	
+	componentDidUpdate() {
+		 this.chatArea.scrollTop = this.chatArea.scrollHeight
+	}
+	
 	render(){
-		const {charactorIcon} = this.props;
+		const {charactorIcon, messages} = this.props;
 		
 		return (
 			<div className="card-body" ref={c=>this.chatArea=c} data-mdb-perfect-scrollbar="true">
-				<div className="d-flex flex-row justify-content-start">
-					<img src={charactorIcon} alt="avatar 1" />
-					<div>
-						<p className="small p-2 ms-3 mb-1 rounded-3">Hi, What can I do for you?</p>
-					</div>
-				</div>
+				{
+					messages.map((message, index) => {
+						if(message.messager == "bot") return <BotMessage key={index} charactorIcon={charactorIcon} content={message.content} />
+						else return <HumanMessage key={index} content={message.content} />
+					})
+				}
 			</div>
 		)
 	}

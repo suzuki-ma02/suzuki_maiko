@@ -9,6 +9,7 @@ main.default(
 		chatGptApiKey: "<%=chatGptApiKey %>",
 		endPoint: "<%=endPoint %>",
 		modelName: "<%=modelName %>",
+		chatTitle: "<%=chatTitle %>",
 		charactorIcon: "<%=charactorIcon %>"
 	}
 );

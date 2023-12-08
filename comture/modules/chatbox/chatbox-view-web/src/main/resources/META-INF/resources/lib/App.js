@@ -6,6 +6,13 @@ import CardPrivacy from "./components/CardPrivacy";
 
 export default class App extends Component {
 	
+	constructor(props) {
+		super(props);
+		this.state = {
+			messages: [{messager: "bot", content: Liferay.Language.get('chat-start-message')}]
+		};
+	}
+	
 	openChat() {
 		this.chatPopup.style.display = 'block';
 	}
@@ -18,27 +25,18 @@ export default class App extends Component {
 		this.chatPopup.classList.toggle('fullscreen');
 	}
 	
-	sendMessage(userInput) {
-	    const {chatArea} = this.cardBody;
-
-        $(chatArea).append(`
-	        <div class="d-flex flex-row justify-content-end pt-1">
-				<div>
-					<p class="small p-2 ms-3 mb-1 rounded-3">${userInput}</p>
-				</div>
-			</div>`
-        );
-        
-        chatArea.scrollTop = chatArea.scrollHeight;
-		
-		this.sendChat(userInput);
+	sendMessage(content) {
+		const {messages} = this.state;
+		messages.push({messager: "human", content});
+		this.setState(messages);
+		this.sendChat(content);
 	}
 	
-	async sendChat(userInput) {
+	async sendChat(content) {
 		const {chatGptApiKey, endPoint, modelName} = this.props;
 		
 		// チャットの初期メッセージを定義
-		const messages = [
+		const initMessages = [
 			{
 				role: "system", //役割
 				content: '人工知能として振る舞ってください。'
@@ -49,7 +47,7 @@ export default class App extends Component {
 			},
 			{
 				role: "user", // ユーザーからのメッセージ 
-				content: userInput
+				content
 			}
 		];
 		
@@ -62,7 +60,7 @@ export default class App extends Component {
 				},
 				body: JSON.stringify({
 					model: modelName,
-					messages: messages,
+					messages: initMessages,
 					max_tokens: 700, //レスポンスのトークンの最大数
 					stream: true
 				})
@@ -70,17 +68,14 @@ export default class App extends Component {
 		
 	    // fetch APIを使用してリクエストを送信
 		const resp = await fetch(endPoint, requestOptions)
-		
 		const reader = resp.body.getReader();
-		
 		const decoder = new TextDecoder('utf-8');
-		
+		const _this = this;
 		let responseText = "";
 		
-		const _this = this;
-		
-		const chatArea = this.cardBody.chatArea;
-		let $p = null;
+		const {messages} = this.state;
+		messages.push({messager: "bot"});
+		const lastIndex = messages.length - 1;
 		
 		reader.read().then(function process({done, value}) {
 			if (done) return;
@@ -90,13 +85,16 @@ export default class App extends Component {
 									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]")
 			
 			lineStrs.forEach(lineStr=>{
-				const lineJson = JSON.parse(lineStr.slice(6));
-				if(!lineJson.choices[0].finish_reason) {
-					const {content} = lineJson.choices[0].delta;
-					responseText = responseText.concat(content);
-					_this.chatCallBack(responseText, chatArea, $p);
-					  
-					if(!$p) $p = $(chatArea).children(':last-child').find("div > p");
+				try{
+					const lineJson = JSON.parse(lineStr.slice(6));
+					if(!lineJson.choices[0].finish_reason) {
+						const {content} = lineJson.choices[0].delta;
+						responseText = responseText.concat(content);
+						messages[lastIndex].content = responseText;
+						_this.setState(messages);
+					}
+				}catch(e) {
+					console.error(e);
 				}
 			});
 			  
@@ -105,28 +103,9 @@ export default class App extends Component {
 		}).catch(console.error);
 	}
 
-	chatCallBack(responseText, chatArea, $p) {
-    	
-    	if($p){
-    		$p.text(responseText);
-    	}else {
-    		const {charactorIcon} = this.props;
-    		
-    		$(chatArea).append(`
-				<div class="d-flex flex-row justify-content-start">
-					<img src="${charactorIcon}" alt="avatar 1" />
-					<div>
-						<p class="small p-2 ms-3 mb-1 rounded-3">${responseText}</p>
-					</div>
-				</div>`
-    		);
-    	}
-        
-        chatArea.scrollTop = chatArea.scrollHeight;
-	}
-	
 	render(){
-		const {charactorIcon} = this.props;
+		const {chatTitle, charactorIcon} = this.props;
+		const {messages} = this.state;
 		
 		return (
 			<div className="chatgpt-div">
@@ -138,12 +117,13 @@ export default class App extends Component {
 						<div className="col-md-10 col-lg-8 col-xl-6">
 							<div className="card" id="chat2">
 								<CardHeader
+									chatTitle = {chatTitle}
 									closeChat = {()=>this.closeChat()}
 									enlargeChat = {()=>this.enlargeChat()}
 								/>
 								<CardBody
-									ref={c=>this.cardBody=c}
 									charactorIcon={charactorIcon}
+									messages={messages}
 								/>
 								<CardFooter
 									sendMessage = {userInput=>this.sendMessage(userInput)}

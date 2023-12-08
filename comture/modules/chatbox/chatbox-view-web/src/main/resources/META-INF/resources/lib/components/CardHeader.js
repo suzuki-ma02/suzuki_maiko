@@ -25,6 +25,7 @@ export default class CardHeader extends Component {
 	}
 	
 	render(){
+		const {chatTitle} = this.props;
 		
 		return (
 			<div className="card-header d-flex justify-content-between align-items-center p-3">
@@ -36,7 +37,7 @@ export default class CardHeader extends Component {
 						<li>How is the weather in Osaka today?</li>
 					</ol>
 				</div>
-				<h5 className="mb-0">ChatGPT</h5>
+				<h5 className="mb-0">{chatTitle}</h5>
 				<div className="top-right-btn">
 					<button onClick={()=>this.enlargeChat()} className="btn btn-primary btn-sm modal-fullscreen" data-mdb-ripple-color="dark"><i ref={c=>this.enlargeIcon=c} className="icon-resize-full"></i></button>
 					<button onClick={()=>this.closeChat()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark"><i className="icon-remove"></i></button>

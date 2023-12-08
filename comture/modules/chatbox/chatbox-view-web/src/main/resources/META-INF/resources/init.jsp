@@ -21,12 +21,14 @@ ChatBoxConfiguration chatBoxConfiguration = (ChatBoxConfiguration)renderRequest.
 String chatGptApiKey = StringPool.BLANK;
 String endPoint = StringPool.BLANK;
 String modelName = StringPool.BLANK;
+String chatTitle = StringPool.BLANK;
 String charactorIcon = StringPool.BLANK;
 
 if (chatBoxConfiguration != null) {
 	chatGptApiKey = chatBoxConfiguration.chatGptApiKey();
 	endPoint = chatBoxConfiguration.endPoint();
 	modelName = chatBoxConfiguration.modelName();
+	chatTitle = chatBoxConfiguration.chatTitle();
 	charactorIcon = chatBoxConfiguration.charactorIcon();
 }
 %>
