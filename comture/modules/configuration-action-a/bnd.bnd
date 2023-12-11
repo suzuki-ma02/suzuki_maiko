@@ -1,4 +1,0 @@
-Bundle-Name: configuration-action-a
-Bundle-SymbolicName: configuration.action.a
-Bundle-Version: 1.0.0
-Export-Package: configuration.action.a.constants
