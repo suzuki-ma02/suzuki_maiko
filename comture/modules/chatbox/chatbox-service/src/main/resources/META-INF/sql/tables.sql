@@ -1,0 +1,16 @@
+create table ai_chat (
+	chatId VARCHAR(75) not null primary key,
+	userId LONG,
+	title VARCHAR(75) null,
+	createDate DATE null
+);
+
+create table ai_message (
+	messageId VARCHAR(75) not null primary key,
+	openAiMessageId VARCHAR(75) null,
+	chatId VARCHAR(75) null,
+	isBot BOOLEAN,
+	content TEXT null,
+	token DOUBLE,
+	createDate DATE null
+);

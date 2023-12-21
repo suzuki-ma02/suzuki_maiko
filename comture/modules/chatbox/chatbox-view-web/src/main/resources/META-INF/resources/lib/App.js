@@ -4,12 +4,13 @@ import CardBody from "./components/CardBody";
 import CardFooter from "./components/CardFooter";
 import CardPrivacy from "./components/CardPrivacy";
 
+let currentChatId = null; 
 export default class App extends Component {
 	
 	constructor(props) {
 		super(props);
 		this.state = {
-			messages: [{messager: "bot", content: Liferay.Language.get('chat-start-message')}]
+			messages: [{isbot: true, content: Liferay.Language.get('chat-start-message')}]
 		};
 	}
 	
@@ -27,12 +28,41 @@ export default class App extends Component {
 	
 	sendMessage(content) {
 		const {messages} = this.state;
-		messages.push({messager: "human", content});
+		messages.push({isbot: false, content});
 		this.setState(messages);
-		this.sendChat(content);
+		
+		if(!currentChatId) {
+			Liferay.Service(
+				'/comture.chat/add-chat',
+				{
+				  userId: themeDisplay.getUserId(),
+				  title: content
+				}, chatId=>{
+					currentChatId = chatId;
+					this.sendChat(content);
+				}
+			);
+		}else {
+			this.sendChat(content);
+		}
 	}
 	
 	async sendChat(content) {
+		
+		Liferay.Service(
+			'/comture.message/add-message',
+			{
+				chatId: currentChatId,
+				openAiMessageId: null, // TODO 
+				isBot: false,
+				content,
+				token: 5 //TODO
+			}, messageId=>{
+				if(!messageId) console.error();
+			}
+		);
+
+		
 		const {chatGptApiKey, endPoint, modelName} = this.props;
 		
 		// チャットの初期メッセージを定義
@@ -71,10 +101,12 @@ export default class App extends Component {
 		const reader = resp.body.getReader();
 		const decoder = new TextDecoder('utf-8');
 		const _this = this;
+		let openAiMessageId = null;
 		let responseText = "";
 		
+		
 		const {messages} = this.state;
-		messages.push({messager: "bot"});
+		messages.push({isbot: true});
 		const lastIndex = messages.length - 1;
 		
 		reader.read().then(function process({done, value}) {
@@ -84,10 +116,18 @@ export default class App extends Component {
 									.split("\n")
 									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]")
 			
+			console.log(lineStrs);
+			
 			lineStrs.forEach(lineStr=>{
 				try{
 					const lineJson = JSON.parse(lineStr.slice(6));
+					
 					if(!lineJson.choices[0].finish_reason) {
+						
+						if(!openAiMessageId) {
+							openAiMessageId = lineJson.id;
+						}
+						
 						const {content} = lineJson.choices[0].delta;
 						responseText = responseText.concat(content);
 						messages[lastIndex].content = responseText;
@@ -100,7 +140,23 @@ export default class App extends Component {
 			  
 			return reader.read().then(process);
 		    
-		}).catch(console.error);
+		})
+		.catch(console.error)
+		.finally(()=>{
+			console.log(openAiMessageId);
+			Liferay.Service(
+				'/comture.message/add-message',
+				{
+					chatId: currentChatId,
+					openAiMessageId, //TODO
+					isBot: true,
+					content: responseText,
+					token: 5 //TODO
+				}, messageId=>{
+					if(!messageId) console.error();
+				}
+			);
+		});
 	}
 
 	render(){

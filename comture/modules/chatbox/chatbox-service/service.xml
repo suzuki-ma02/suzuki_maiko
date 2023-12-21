@@ -3,7 +3,19 @@
 
 <service-builder dependency-injector="ds" package-path="jp.co.comture.chatbox">
 	<namespace>Comture</namespace>
-	<entity local-service="true" name="ChatBox" remote-service="true" uuid="false" data-source="noDataSource" cache-enabled="false">
-		<column name="id" primary="true" type="long" />
+	<entity table="ai_chat" local-service="true" name="Chat" remote-service="true" uuid="false" cache-enabled="false">
+		<column name="chatId" primary="true" type="String" />
+		<column name="userId" type="long" />
+		<column name="title" type="String" />
+		<column name="createDate" type="Date" />
+	</entity>
+	<entity table="ai_message" local-service="true" name="Message" remote-service="true" uuid="false" cache-enabled="false">
+		<column name="messageId" primary="true" type="String" />
+		<column name="openAiMessageId" type="String" />
+		<column name="chatId" type="String" />
+		<column name="isBot" type="Boolean" />
+		<column name="content" type="String"  />
+		<column name="token" type="double" />
+		<column name="createDate" type="Date" />
 	</entity>
 </service-builder>

@@ -1,7 +1,21 @@
 <?xml version="1.0"?>
 
 <model-hints>
-	<model name="jp.co.comture.chatbox.model.ChatBox">
-		<field name="id" type="long" />
+	<model name="jp.co.comture.chatbox.model.Chat">
+		<field name="chatId" type="String" />
+		<field name="userId" type="long" />
+		<field name="title" type="String" />
+		<field name="createDate" type="Date" />
+	</model>
+	<model name="jp.co.comture.chatbox.model.Message">
+		<field name="messageId" type="String" />
+		<field name="openAiMessageId" type="String" />
+		<field name="chatId" type="String" />
+		<field name="isBot" type="Boolean" />
+		<field name="content" type="String">
+			<hint name="max-length">20000</hint>
+		</field>
+		<field name="token" type="double" />
+		<field name="createDate" type="Date" />
 	</model>
 </model-hints>
