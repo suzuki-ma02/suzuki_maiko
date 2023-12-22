@@ -39,6 +39,18 @@ export default class App extends Component {
 				  title: content
 				}, chatId=>{
 					currentChatId = chatId;
+					Liferay.Service(
+						'/comture.message/add-message',
+						{
+							chatId,
+							openAiMessageId: 0,
+							isBot: true,
+							content: Liferay.Language.get('chat-start-message'),
+							token: 0
+						}, messageId=>{
+							if(!messageId) console.error();
+						}
+					);
 					this.sendChat(content);
 				}
 			);
