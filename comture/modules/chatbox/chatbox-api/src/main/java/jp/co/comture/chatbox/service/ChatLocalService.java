@@ -225,6 +225,9 @@ public interface ChatLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getChatsCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getHistoryChats(long userId);
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

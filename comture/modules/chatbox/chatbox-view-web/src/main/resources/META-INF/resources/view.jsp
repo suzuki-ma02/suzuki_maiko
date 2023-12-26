@@ -1,3 +1,4 @@
+<%@page import="jp.co.comture.chatbox.constants.Constants"%>
 <%@ include file="/init.jsp" %>
 
 <div id="<portlet:namespace />-root"></div>
@@ -10,7 +11,8 @@ main.default(
 		endPoint: "<%=endPoint %>",
 		modelName: "<%=modelName %>",
 		chatTitle: "<%=chatTitle %>",
-		charactorIcon: "<%=charactorIcon %>"
+		charactorIcon: "<%=charactorIcon %>",
+		historyChats: JSON.parse('<%=historyChatsStr %>')
 	}
 );
 </aui:script>

@@ -37,6 +37,7 @@ public class ChatSoap implements Serializable {
 		soapModel.setUserId(model.getUserId());
 		soapModel.setTitle(model.getTitle());
 		soapModel.setCreateDate(model.getCreateDate());
+		soapModel.setModifiedDate(model.getModifiedDate());
 
 		return soapModel;
 	}
@@ -121,9 +122,18 @@ public class ChatSoap implements Serializable {
 		_createDate = createDate;
 	}
 
+	public Date getModifiedDate() {
+		return _modifiedDate;
+	}
+
+	public void setModifiedDate(Date modifiedDate) {
+		_modifiedDate = modifiedDate;
+	}
+
 	private String _chatId;
 	private long _userId;
 	private String _title;
 	private Date _createDate;
+	private Date _modifiedDate;
 
 }

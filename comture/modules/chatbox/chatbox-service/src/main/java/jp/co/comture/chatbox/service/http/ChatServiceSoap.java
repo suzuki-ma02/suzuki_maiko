@@ -79,6 +79,19 @@ public class ChatServiceSoap {
 		}
 	}
 
+	public static String getHistoryChats(long userId) throws RemoteException {
+		try {
+			String returnValue = ChatServiceUtil.getHistoryChats(userId);
+
+			return returnValue;
+		}
+		catch (Exception exception) {
+			_log.error(exception, exception);
+
+			throw new RemoteException(exception.getMessage());
+		}
+	}
+
 	private static Log _log = LogFactoryUtil.getLog(ChatServiceSoap.class);
 
 }

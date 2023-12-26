@@ -35,4 +35,9 @@ public class ChatServiceImpl extends ChatServiceBaseImpl {
 	public String addChat(long userId, String title) {
 		return chatLocalService.addChat(userId, title);
 	}
+	
+	@Override
+	public String getHistoryChats(long userId) {
+		return chatLocalService.getHistoryChats(userId);
+	}
 }

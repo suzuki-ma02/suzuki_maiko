@@ -25,7 +25,7 @@ export default class CardHeader extends Component {
 	}
 	
 	render(){
-		const {chatTitle} = this.props;
+		const {chatTitle, historyChats} = this.props;
 		
 		return (
 			<div className="card-header d-flex justify-content-between align-items-center p-3">
@@ -33,8 +33,9 @@ export default class CardHeader extends Component {
 				<div className="drawer p-3" ref={c=>this.drawer=c}>
 					<h5>History</h5>
 					<ol>
-						<li>What's the weather like in Tokyo today?</li>
-						<li>How is the weather in Osaka today?</li>
+					{
+						historyChats.map(chat => <li key={chat.chatId}>{chat.title}</li>)
+					}
 					</ol>
 				</div>
 				<h5 className="mb-0">{chatTitle}</h5>

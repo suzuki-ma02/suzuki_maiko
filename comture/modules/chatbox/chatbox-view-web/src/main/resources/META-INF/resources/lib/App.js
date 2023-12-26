@@ -10,7 +10,8 @@ export default class App extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
-			messages: [{isbot: true, content: Liferay.Language.get('chat-start-message')}]
+			messages: [{isbot: true, content: Liferay.Language.get('chat-start-message')}],
+			historyChats: props.historyChats
 		};
 	}
 	
@@ -71,6 +72,7 @@ export default class App extends Component {
 				token: 5 //TODO
 			}, messageId=>{
 				if(!messageId) console.error();
+				this.refreshHistoryChats();
 			}
 		);
 
@@ -128,7 +130,7 @@ export default class App extends Component {
 									.split("\n")
 									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]")
 			
-			console.log(lineStrs);
+			//console.log(lineStrs);
 			
 			lineStrs.forEach(lineStr=>{
 				try{
@@ -155,7 +157,6 @@ export default class App extends Component {
 		})
 		.catch(console.error)
 		.finally(()=>{
-			console.log(openAiMessageId);
 			Liferay.Service(
 				'/comture.message/add-message',
 				{
@@ -166,14 +167,29 @@ export default class App extends Component {
 					token: 5 //TODO
 				}, messageId=>{
 					if(!messageId) console.error();
+					this.refreshHistoryChats();
 				}
 			);
 		});
 	}
+	
+	refreshHistoryChats() {
+		Liferay.Service(
+			'/comture.chat/get-history-chats',
+			{
+				userId: themeDisplay.getUserId()
+			}, historyChatsStr=>{
+				const historyChats = JSON.parse(historyChatsStr);
+				this.setState({
+					historyChats
+				});
+			}
+		);
+	}
 
 	render(){
 		const {chatTitle, charactorIcon} = this.props;
-		const {messages} = this.state;
+		const {messages, historyChats} = this.state;
 		
 		return (
 			<div className="chatgpt-div">
@@ -186,6 +202,7 @@ export default class App extends Component {
 							<div className="card" id="chat2">
 								<CardHeader
 									chatTitle = {chatTitle}
+									historyChats = {historyChats}
 									closeChat = {()=>this.closeChat()}
 									enlargeChat = {()=>this.enlargeChat()}
 								/>

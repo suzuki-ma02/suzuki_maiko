@@ -8,6 +8,7 @@
 		<column name="userId" type="long" />
 		<column name="title" type="String" />
 		<column name="createDate" type="Date" />
+		<column name="modifiedDate" type="Date" />
 	</entity>
 	<entity table="ai_message" local-service="true" name="Message" remote-service="true" uuid="false" cache-enabled="false">
 		<column name="messageId" primary="true" type="String" />

@@ -71,7 +71,8 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 
 	public static final Object[][] TABLE_COLUMNS = {
 		{"chatId", Types.VARCHAR}, {"userId", Types.BIGINT},
-		{"title", Types.VARCHAR}, {"createDate", Types.TIMESTAMP}
+		{"title", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
+		{"modifiedDate", Types.TIMESTAMP}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -82,10 +83,11 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		TABLE_COLUMNS_MAP.put("userId", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("title", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("createDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("modifiedDate", Types.TIMESTAMP);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table ai_chat (chatId VARCHAR(75) not null primary key,userId LONG,title VARCHAR(75) null,createDate DATE null)";
+		"create table ai_chat (chatId VARCHAR(75) not null primary key,userId LONG,title VARCHAR(75) null,createDate DATE null,modifiedDate DATE null)";
 
 	public static final String TABLE_SQL_DROP = "drop table ai_chat";
 
@@ -139,6 +141,7 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		model.setUserId(soapModel.getUserId());
 		model.setTitle(soapModel.getTitle());
 		model.setCreateDate(soapModel.getCreateDate());
+		model.setModifiedDate(soapModel.getModifiedDate());
 
 		return model;
 	}
@@ -268,6 +271,9 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		attributeGetterFunctions.put("createDate", Chat::getCreateDate);
 		attributeSetterBiConsumers.put(
 			"createDate", (BiConsumer<Chat, Date>)Chat::setCreateDate);
+		attributeGetterFunctions.put("modifiedDate", Chat::getModifiedDate);
+		attributeSetterBiConsumers.put(
+			"modifiedDate", (BiConsumer<Chat, Date>)Chat::setModifiedDate);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -361,6 +367,27 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		_createDate = createDate;
 	}
 
+	@JSON
+	@Override
+	public Date getModifiedDate() {
+		return _modifiedDate;
+	}
+
+	public boolean hasSetModifiedDate() {
+		return _setModifiedDate;
+	}
+
+	@Override
+	public void setModifiedDate(Date modifiedDate) {
+		_setModifiedDate = true;
+
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_modifiedDate = modifiedDate;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -408,6 +435,7 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		chatImpl.setUserId(getUserId());
 		chatImpl.setTitle(getTitle());
 		chatImpl.setCreateDate(getCreateDate());
+		chatImpl.setModifiedDate(getModifiedDate());
 
 		chatImpl.resetOriginalValues();
 
@@ -470,6 +498,8 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 	public void resetOriginalValues() {
 		_columnOriginalValues = Collections.emptyMap();
 
+		_setModifiedDate = false;
+
 		_columnBitmask = 0;
 	}
 
@@ -502,6 +532,15 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		}
 		else {
 			chatCacheModel.createDate = Long.MIN_VALUE;
+		}
+
+		Date modifiedDate = getModifiedDate();
+
+		if (modifiedDate != null) {
+			chatCacheModel.modifiedDate = modifiedDate.getTime();
+		}
+		else {
+			chatCacheModel.modifiedDate = Long.MIN_VALUE;
 		}
 
 		return chatCacheModel;
@@ -598,6 +637,8 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 	private long _userId;
 	private String _title;
 	private Date _createDate;
+	private Date _modifiedDate;
+	private boolean _setModifiedDate;
 
 	public <T> T getColumnValue(String columnName) {
 		Function<Chat, Object> function = _attributeGetterFunctions.get(
@@ -630,6 +671,7 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		_columnOriginalValues.put("userId", _userId);
 		_columnOriginalValues.put("title", _title);
 		_columnOriginalValues.put("createDate", _createDate);
+		_columnOriginalValues.put("modifiedDate", _modifiedDate);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -650,6 +692,8 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		columnBitmasks.put("title", 4L);
 
 		columnBitmasks.put("createDate", 8L);
+
+		columnBitmasks.put("modifiedDate", 16L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

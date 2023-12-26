@@ -83,10 +83,43 @@ public class ChatServiceHttp {
 		}
 	}
 
+	public static String getHistoryChats(
+		HttpPrincipal httpPrincipal, long userId) {
+
+		try {
+			MethodKey methodKey = new MethodKey(
+				ChatServiceUtil.class, "getHistoryChats",
+				_getHistoryChatsParameterTypes1);
+
+			MethodHandler methodHandler = new MethodHandler(methodKey, userId);
+
+			Object returnObj = null;
+
+			try {
+				returnObj = TunnelUtil.invoke(httpPrincipal, methodHandler);
+			}
+			catch (Exception exception) {
+				throw new com.liferay.portal.kernel.exception.SystemException(
+					exception);
+			}
+
+			return (String)returnObj;
+		}
+		catch (com.liferay.portal.kernel.exception.SystemException
+					systemException) {
+
+			_log.error(systemException, systemException);
+
+			throw systemException;
+		}
+	}
+
 	private static Log _log = LogFactoryUtil.getLog(ChatServiceHttp.class);
 
 	private static final Class<?>[] _addChatParameterTypes0 = new Class[] {
 		long.class, String.class
 	};
+	private static final Class<?>[] _getHistoryChatsParameterTypes1 =
+		new Class[] {long.class};
 
 }

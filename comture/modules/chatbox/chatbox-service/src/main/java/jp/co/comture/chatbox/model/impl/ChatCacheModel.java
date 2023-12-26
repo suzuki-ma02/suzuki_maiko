@@ -61,7 +61,7 @@ public class ChatCacheModel implements CacheModel<Chat>, Externalizable {
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(9);
+		StringBundler sb = new StringBundler(11);
 
 		sb.append("{chatId=");
 		sb.append(chatId);
@@ -71,6 +71,8 @@ public class ChatCacheModel implements CacheModel<Chat>, Externalizable {
 		sb.append(title);
 		sb.append(", createDate=");
 		sb.append(createDate);
+		sb.append(", modifiedDate=");
+		sb.append(modifiedDate);
 		sb.append("}");
 
 		return sb.toString();
@@ -103,6 +105,13 @@ public class ChatCacheModel implements CacheModel<Chat>, Externalizable {
 			chatImpl.setCreateDate(new Date(createDate));
 		}
 
+		if (modifiedDate == Long.MIN_VALUE) {
+			chatImpl.setModifiedDate(null);
+		}
+		else {
+			chatImpl.setModifiedDate(new Date(modifiedDate));
+		}
+
 		chatImpl.resetOriginalValues();
 
 		return chatImpl;
@@ -115,6 +124,7 @@ public class ChatCacheModel implements CacheModel<Chat>, Externalizable {
 		userId = objectInput.readLong();
 		title = objectInput.readUTF();
 		createDate = objectInput.readLong();
+		modifiedDate = objectInput.readLong();
 	}
 
 	@Override
@@ -136,11 +146,13 @@ public class ChatCacheModel implements CacheModel<Chat>, Externalizable {
 		}
 
 		objectOutput.writeLong(createDate);
+		objectOutput.writeLong(modifiedDate);
 	}
 
 	public String chatId;
 	public long userId;
 	public String title;
 	public long createDate;
+	public long modifiedDate;
 
 }

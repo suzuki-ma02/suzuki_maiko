@@ -1,3 +1,4 @@
+<%@page import="jp.co.comture.chatbox.constants.Constants"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@page import="jp.co.comture.chatbox.configuration.ChatBoxConfiguration"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
@@ -23,6 +24,7 @@ String endPoint = StringPool.BLANK;
 String modelName = StringPool.BLANK;
 String chatTitle = StringPool.BLANK;
 String charactorIcon = StringPool.BLANK;
+String historyChatsStr = (String)renderRequest.getAttribute(Constants.HISTORY_CHATS_STR);
 
 if (chatBoxConfiguration != null) {
 	chatGptApiKey = chatBoxConfiguration.chatGptApiKey();

@@ -35,6 +35,11 @@ public class ChatServiceWrapper
 		return _chatService.addChat(userId, title);
 	}
 
+	@Override
+	public String getHistoryChats(long userId) {
+		return _chatService.getHistoryChats(userId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

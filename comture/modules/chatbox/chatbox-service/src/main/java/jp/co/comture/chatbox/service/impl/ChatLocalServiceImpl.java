@@ -14,14 +14,22 @@
 
 package jp.co.comture.chatbox.service.impl;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.osgi.service.component.annotations.Component;
 
+import jp.co.comture.chatbox.constants.Constants;
 import jp.co.comture.chatbox.model.Chat;
+import jp.co.comture.chatbox.model.customize.ReturnChat;
 import jp.co.comture.chatbox.service.base.ChatLocalServiceBaseImpl;
 
 /**
@@ -42,4 +50,34 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 		
 		return this.addChat(chat).getChatId();
 	}
+	
+	@Override
+	public String getHistoryChats(long userId) {
+		
+		DynamicQuery dynamicQuery = this.dynamicQuery();
+		dynamicQuery.add(PropertyFactoryUtil.forName(Constants.COLUMN_USER_ID).eq(userId));
+		List<Chat> chatList = dynamicQuery(dynamicQuery, -1, -1);
+		List<ReturnChat> returnChatList = 
+			chatList.stream()
+					.sorted((o1,o2)->o2.getModifiedDate().compareTo(o1.getModifiedDate()))
+					.map(chat->{
+						ReturnChat returnChat = new ReturnChat();
+						returnChat.setChatId(chat.getChatId());
+						returnChat.setTitle(chat.getTitle());
+						returnChat.setModifiedDate(chat.getModifiedDate());
+		
+						return returnChat;
+		}).collect(Collectors.toList());
+	
+		ObjectMapper mapper = new ObjectMapper();
+		String resultStr = "";
+		try {
+			resultStr = mapper.writeValueAsString(returnChatList);
+		} catch (JsonProcessingException e) {
+			e.printStackTrace();
+		}
+		
+		return resultStr;
+	}
+
 }

@@ -4,6 +4,7 @@ Bundle-Version: 1.0.0
 Export-Package:\
 	jp.co.comture.chatbox.exception,\
 	jp.co.comture.chatbox.model,\
+	jp.co.comture.chatbox.model.customize,\
 	jp.co.comture.chatbox.service,\
 	jp.co.comture.chatbox.service.persistence
 -check: EXPORTS

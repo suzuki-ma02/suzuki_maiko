@@ -127,4 +127,18 @@ public interface ChatModel extends BaseModel<Chat> {
 	 */
 	public void setCreateDate(Date createDate);
 
+	/**
+	 * Returns the modified date of this chat.
+	 *
+	 * @return the modified date of this chat
+	 */
+	public Date getModifiedDate();
+
+	/**
+	 * Sets the modified date of this chat.
+	 *
+	 * @param modifiedDate the modified date of this chat
+	 */
+	public void setModifiedDate(Date modifiedDate);
+
 }

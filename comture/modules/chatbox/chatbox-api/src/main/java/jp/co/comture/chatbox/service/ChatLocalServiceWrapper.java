@@ -256,6 +256,11 @@ public class ChatLocalServiceWrapper
 		return _chatLocalService.getChatsCount();
 	}
 
+	@Override
+	public String getHistoryChats(long userId) {
+		return _chatLocalService.getHistoryChats(userId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

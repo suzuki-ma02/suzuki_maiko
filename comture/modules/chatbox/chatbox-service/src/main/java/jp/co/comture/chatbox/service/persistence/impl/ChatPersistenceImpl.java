@@ -303,17 +303,26 @@ public class ChatPersistenceImpl
 
 		ChatModelImpl chatModelImpl = (ChatModelImpl)chat;
 
+		ServiceContext serviceContext =
+			ServiceContextThreadLocal.getServiceContext();
+
+		Date date = new Date();
+
 		if (isNew && (chat.getCreateDate() == null)) {
-			ServiceContext serviceContext =
-				ServiceContextThreadLocal.getServiceContext();
-
-			Date date = new Date();
-
 			if (serviceContext == null) {
 				chat.setCreateDate(date);
 			}
 			else {
 				chat.setCreateDate(serviceContext.getCreateDate(date));
+			}
+		}
+
+		if (!chatModelImpl.hasSetModifiedDate()) {
+			if (serviceContext == null) {
+				chat.setModifiedDate(date);
+			}
+			else {
+				chat.setModifiedDate(serviceContext.getModifiedDate(date));
 			}
 		}
 

@@ -39,6 +39,10 @@ public class ChatServiceUtil {
 		return getService().addChat(userId, title);
 	}
 
+	public static java.lang.String getHistoryChats(long userId) {
+		return getService().getHistoryChats(userId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

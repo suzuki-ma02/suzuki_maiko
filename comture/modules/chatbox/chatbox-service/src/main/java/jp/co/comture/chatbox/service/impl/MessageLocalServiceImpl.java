@@ -20,8 +20,11 @@ import java.util.Date;
 import java.util.UUID;
 
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
+import jp.co.comture.chatbox.model.Chat;
 import jp.co.comture.chatbox.model.Message;
+import jp.co.comture.chatbox.service.ChatLocalService;
 import jp.co.comture.chatbox.service.base.MessageLocalServiceBaseImpl;
 
 /**
@@ -32,6 +35,9 @@ import jp.co.comture.chatbox.service.base.MessageLocalServiceBaseImpl;
 	service = AopService.class
 )
 public class MessageLocalServiceImpl extends MessageLocalServiceBaseImpl {
+	@Reference
+	protected ChatLocalService chatLocalService;
+	
 	@Override
 	public String addMessage(String chatId, String openAiMessageId, boolean isBot, String content, double token) {
 		String messageId = UUID.randomUUID().toString();
@@ -42,6 +48,10 @@ public class MessageLocalServiceImpl extends MessageLocalServiceBaseImpl {
 		message.setContent(content);
 		message.setToken(token);
 		message.setCreateDate(new Date());
+		
+		Chat chat = chatLocalService.fetchChat(chatId);
+		chat.setModifiedDate(new Date());
+		chatLocalService.updateChat(chat);
 		
 		return this.addMessage(message).getMessageId();
 	}

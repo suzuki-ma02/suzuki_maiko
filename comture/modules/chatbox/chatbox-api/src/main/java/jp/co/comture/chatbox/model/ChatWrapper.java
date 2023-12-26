@@ -45,6 +45,7 @@ public class ChatWrapper
 		attributes.put("userId", getUserId());
 		attributes.put("title", getTitle());
 		attributes.put("createDate", getCreateDate());
+		attributes.put("modifiedDate", getModifiedDate());
 
 		return attributes;
 	}
@@ -74,6 +75,12 @@ public class ChatWrapper
 		if (createDate != null) {
 			setCreateDate(createDate);
 		}
+
+		Date modifiedDate = (Date)attributes.get("modifiedDate");
+
+		if (modifiedDate != null) {
+			setModifiedDate(modifiedDate);
+		}
 	}
 
 	/**
@@ -94,6 +101,16 @@ public class ChatWrapper
 	@Override
 	public Date getCreateDate() {
 		return model.getCreateDate();
+	}
+
+	/**
+	 * Returns the modified date of this chat.
+	 *
+	 * @return the modified date of this chat
+	 */
+	@Override
+	public Date getModifiedDate() {
+		return model.getModifiedDate();
 	}
 
 	/**
@@ -159,6 +176,16 @@ public class ChatWrapper
 	@Override
 	public void setCreateDate(Date createDate) {
 		model.setCreateDate(createDate);
+	}
+
+	/**
+	 * Sets the modified date of this chat.
+	 *
+	 * @param modifiedDate the modified date of this chat
+	 */
+	@Override
+	public void setModifiedDate(Date modifiedDate) {
+		model.setModifiedDate(modifiedDate);
 	}
 
 	/**

@@ -2,7 +2,8 @@ create table ai_chat (
 	chatId VARCHAR(75) not null primary key,
 	userId LONG,
 	title VARCHAR(75) null,
-	createDate DATE null
+	createDate DATE null,
+	modifiedDate DATE null
 );
 
 create table ai_message (

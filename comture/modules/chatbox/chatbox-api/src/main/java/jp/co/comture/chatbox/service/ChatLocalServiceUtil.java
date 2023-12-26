@@ -238,6 +238,10 @@ public class ChatLocalServiceUtil {
 		return getService().getChatsCount();
 	}
 
+	public static String getHistoryChats(long userId) {
+		return getService().getHistoryChats(userId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

@@ -6,6 +6,7 @@
 		<field name="userId" type="long" />
 		<field name="title" type="String" />
 		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
 	</model>
 	<model name="jp.co.comture.chatbox.model.Message">
 		<field name="messageId" type="String" />

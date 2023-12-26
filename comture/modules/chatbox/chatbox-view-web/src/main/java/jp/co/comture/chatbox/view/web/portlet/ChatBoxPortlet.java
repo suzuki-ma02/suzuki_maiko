@@ -1,11 +1,10 @@
 package jp.co.comture.chatbox.view.web.portlet;
 
-import jp.co.comture.chatbox.configuration.ChatBoxConfiguration;
-import jp.co.comture.chatbox.view.web.constants.ChatBoxPortletKeys;
-
 import com.liferay.frontend.js.loader.modules.extender.npm.NPMResolver;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.WebKeys;
 
 import java.io.IOException;
 import java.util.Map;
@@ -19,6 +18,11 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
+
+import jp.co.comture.chatbox.configuration.ChatBoxConfiguration;
+import jp.co.comture.chatbox.constants.Constants;
+import jp.co.comture.chatbox.service.ChatLocalService;
+import jp.co.comture.chatbox.view.web.constants.ChatBoxPortletKeys;
 
 
 /**
@@ -45,13 +49,14 @@ public class ChatBoxPortlet extends MVCPortlet {
 	public void doView(
 			RenderRequest renderRequest, RenderResponse renderResponse)
 		throws IOException, PortletException {
-
-		renderRequest.setAttribute(
-				ChatBoxConfiguration.class.getName(), _chatBoxConfiguration);
 		
-		renderRequest.setAttribute(
-			"mainRequire",
-			_npmResolver.resolveModuleName("chatbox-view-web") + " as main");
+		ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
+
+		String historyChatsStr =chatLocalService.getHistoryChats(themeDisplay.getUserId()); 
+		
+		renderRequest.setAttribute(Constants.HISTORY_CHATS_STR, historyChatsStr);
+		renderRequest.setAttribute(ChatBoxConfiguration.class.getName(), _chatBoxConfiguration);
+		renderRequest.setAttribute("mainRequire", _npmResolver.resolveModuleName("chatbox-view-web") + " as main");
 
 		super.doView(renderRequest, renderResponse);
 	}
@@ -67,4 +72,7 @@ public class ChatBoxPortlet extends MVCPortlet {
 
 	@Reference
 	private NPMResolver _npmResolver;
+	
+	@Reference
+	private ChatLocalService chatLocalService;
 }
