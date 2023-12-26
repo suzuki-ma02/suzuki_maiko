@@ -34,7 +34,7 @@ public interface ChatBoxConfiguration {
 
 	@Meta.AD(
 		name = "chat-gpt-api-key",
-		deflt = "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",
+		deflt = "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",
 		type = Type.Password,
 		required = true
 	)
@@ -49,7 +49,7 @@ public interface ChatBoxConfiguration {
 
 	@Meta.AD(
 		name = "chat-gpt-model-name",
-		deflt = "gpt-3.5-turbo",
+		deflt = "gpt-4",
 		required = true
 	)
 	public String modelName();
