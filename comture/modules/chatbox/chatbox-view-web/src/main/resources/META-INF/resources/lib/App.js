@@ -33,28 +33,30 @@ export default class App extends Component {
 		this.setState(messages);
 		
 		if(!currentChatId) {
-			Liferay.Service(
-				'/comture.chat/add-chat',
-				{
-				  userId: themeDisplay.getUserId(),
-				  title: content
-				}, chatId=>{
-					currentChatId = chatId;
-					Liferay.Service(
-						'/comture.message/add-message',
-						{
-							chatId,
-							openAiMessageId: 0,
-							isBot: true,
-							content: Liferay.Language.get('chat-start-message'),
-							token: 0
-						}, messageId=>{
-							if(!messageId) console.error();
-						}
-					);
-					this.sendChat(content);
-				}
-			);
+			new Promise((resolve, reject)=>{
+				Liferay.Service(
+					'/comture.chat/add-chat',
+					{
+					  userId: themeDisplay.getUserId(),
+					  title: content
+					}, chatId=>resolve(chatId)
+				);
+			}).then(chatId=>{
+				currentChatId = chatId;
+				Liferay.Service(
+					'/comture.message/add-message',
+					{
+						chatId,
+						openAiMessageId: 0,
+						isBot: true,
+						content: Liferay.Language.get('chat-start-message'),
+						token: 0
+					}, messageId=>{
+						if(!messageId) console.error();
+					}
+				);
+				this.sendChat(content);
+			});
 		}else {
 			this.sendChat(content);
 		}
