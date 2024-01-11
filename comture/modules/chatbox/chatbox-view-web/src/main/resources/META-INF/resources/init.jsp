@@ -34,3 +34,12 @@ if (chatBoxConfiguration != null) {
 	charactorIcon = chatBoxConfiguration.charactorIcon();
 }
 %>
+
+<%--start test log --%>
+chatGptApiKey: <%=chatGptApiKey %><br>
+endPoint: <%=endPoint %><br>
+modelName: <%=modelName %><br>
+chatTitle: <%=chatTitle %><br>
+charactorIcon: <%=charactorIcon %><br>
+historyChatsStr: <%=historyChatsStr %><br><br>
+<%--end test log --%>
