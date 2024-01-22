@@ -85,10 +85,44 @@ public class MessageServiceHttp {
 		}
 	}
 
+	public static String getMessages(
+		HttpPrincipal httpPrincipal, String chatId) {
+
+		try {
+			MethodKey methodKey = new MethodKey(
+				MessageServiceUtil.class, "getMessages",
+				_getMessagesParameterTypes1);
+
+			MethodHandler methodHandler = new MethodHandler(methodKey, chatId);
+
+			Object returnObj = null;
+
+			try {
+				returnObj = TunnelUtil.invoke(httpPrincipal, methodHandler);
+			}
+			catch (Exception exception) {
+				throw new com.liferay.portal.kernel.exception.SystemException(
+					exception);
+			}
+
+			return (String)returnObj;
+		}
+		catch (com.liferay.portal.kernel.exception.SystemException
+					systemException) {
+
+			_log.error(systemException, systemException);
+
+			throw systemException;
+		}
+	}
+
 	private static Log _log = LogFactoryUtil.getLog(MessageServiceHttp.class);
 
 	private static final Class<?>[] _addMessageParameterTypes0 = new Class[] {
 		String.class, String.class, boolean.class, String.class, double.class
+	};
+	private static final Class<?>[] _getMessagesParameterTypes1 = new Class[] {
+		String.class
 	};
 
 }

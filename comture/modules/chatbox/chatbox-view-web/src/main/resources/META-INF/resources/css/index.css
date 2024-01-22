@@ -109,13 +109,15 @@
 	height: 100%;
 	background-color: #f1f1f1;
 	transition: left 0.2s ease;
-	z-index: -1;
+	display: none;
+	overflow-y: auto;
 }
 .chatgpt-div .drawer.open {
   	left: -200px;
 	border-radius: 0.25rem;
   	box-shadow: 0 1px 3px -1px rgba(0, 0, 0, 0.6);
 	background: #fff;
+	display: block;
 }
 .chatgpt-div .btn-primary:not(.dropdown-item) {
     background-color: #3b71ca !important;
@@ -128,7 +130,6 @@
 }
 .chatgpt-div .drawer h5 {
 	color: #333; 
-	margin-bottom: 10px; 
 	margin-top: 10px;
 	border-bottom: 2px solid #3b71ca;
 	padding-bottom: 20px;
@@ -138,9 +139,25 @@
     font-size: 0.875rem;
     margin-left: -15px;
 }
-.chatgpt-div ol li {
-    margin-bottom: 15px;
+.chatgpt-div ol li.view-chat {
 	border-bottom: 2px solid rgba(0, 0, 0, 0.05);
 	list-style-type: disclosure-closed;
+	padding-top: 10px;
 	padding-bottom: 10px;
+}
+.card-header .history li span:first-child{
+	cursor: pointer;
+	max-width: 85%;
+    white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.card-header .history li span svg{
+	cursor: pointer;
+	vertical-align: middle;
+}
+.card-header .history li.view-chat div{
+	display: flex;
+    justify-content: space-between;
+}
 }

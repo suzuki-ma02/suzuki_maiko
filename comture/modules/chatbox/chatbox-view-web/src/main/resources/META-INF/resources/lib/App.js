@@ -10,7 +10,7 @@ export default class App extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
-			messages: [{isbot: true, content: Liferay.Language.get('chat-start-message')}],
+			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
 			historyChats: props.historyChats
 		};
 	}
@@ -29,7 +29,7 @@ export default class App extends Component {
 	
 	sendMessage(content) {
 		const {messages} = this.state;
-		messages.push({isbot: false, content});
+		messages.push({isBot: false, content});
 		this.setState(messages);
 		
 		if(!currentChatId) {
@@ -122,7 +122,7 @@ export default class App extends Component {
 		
 		
 		const {messages} = this.state;
-		messages.push({isbot: true});
+		messages.push({isBot: true});
 		const lastIndex = messages.length - 1;
 		
 		reader.read().then(function process({done, value}) {
@@ -189,7 +189,22 @@ export default class App extends Component {
 		);
 	}
 
-	render(){
+	openDetail(chatId) {
+		currentChatId = chatId;
+		Liferay.Service(
+			'/comture.message/get-messages',
+			{
+				chatId
+			},messagesStr=>{
+				const messages = JSON.parse(messagesStr);
+				this.setState({
+					messages
+				});
+			}
+		);
+	}
+	
+	render() {
 		const {chatTitle, charactorIcon} = this.props;
 		const {messages, historyChats} = this.state;
 		
@@ -207,6 +222,8 @@ export default class App extends Component {
 									historyChats = {historyChats}
 									closeChat = {()=>this.closeChat()}
 									enlargeChat = {()=>this.enlargeChat()}
+									openDetail = {(chatId)=>this.openDetail(chatId)}
+									refreshHistoryChats = {()=>this.refreshHistoryChats()}
 								/>
 								<CardBody
 									charactorIcon={charactorIcon}

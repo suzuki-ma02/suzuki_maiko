@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.jsonwebservice.JSONWebService;
 import com.liferay.portal.kernel.security.access.control.AccessControlled;
 import com.liferay.portal.kernel.service.BaseService;
 import com.liferay.portal.kernel.transaction.Isolation;
+import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -50,6 +51,9 @@ public interface MessageService extends BaseService {
 	public String addMessage(
 		String chatId, String openAiMessageId, boolean isBot, String content,
 		double token);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getMessages(String chatId);
 
 	/**
 	 * Returns the OSGi service identifier.

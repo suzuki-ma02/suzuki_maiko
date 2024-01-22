@@ -62,14 +62,8 @@ public class ChatBoxPortlet extends MVCPortlet {
 		renderRequest.setAttribute(ChatBoxConfiguration.class.getName(), _chatBoxConfiguration);
 		renderRequest.setAttribute("mainRequire", _npmResolver.resolveModuleName("chatbox-view-web") + " as main");
 
-		//start test log
-		_log.info(_chatBoxConfiguration.chatGptApiKey());
-		_log.info(_chatBoxConfiguration.endPoint());
-		_log.info(_chatBoxConfiguration.modelName());
 		_log.info(_chatBoxConfiguration.chatTitle());
-		_log.info(_chatBoxConfiguration.charactorIcon());
 		_log.info(historyChatsStr);
-		//end test log
 		
 		super.doView(renderRequest, renderResponse);
 	}

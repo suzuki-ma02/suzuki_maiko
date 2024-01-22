@@ -36,35 +36,35 @@ public interface ChatBoxConfiguration {
 		name = "chat-gpt-api-key",
 		deflt = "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",
 		type = Type.Password,
-		required = false
+		required = true
 	)
 	public String chatGptApiKey();
 
 	@Meta.AD(
 		name = "chat-gpt-endo-point",
 		deflt = "https://api.openai.com/v1/chat/completions",
-		required = false
+		required = true
 	)
 	public String endPoint();
 
 	@Meta.AD(
 		name = "chat-gpt-model-name",
 		deflt = "gpt-4",
-		required = false
+		required = true
 	)
 	public String modelName();
 	
 	@Meta.AD(
 			name = "chat-title",
 			deflt = "ComGPT",
-			required = false
+			required = true
 	)
 	public String chatTitle();
 	
 	@Meta.AD(
 		name = "charactor-icon",
 		deflt = "https://static.vecteezy.com/system/resources/thumbnails/004/996/790/small/robot-chatbot-icon-sign-free-vector.jpg",
-		required = false
+		required = true
 	)
 	public String charactorIcon();
 }

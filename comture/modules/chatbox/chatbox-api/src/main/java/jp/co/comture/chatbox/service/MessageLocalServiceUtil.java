@@ -235,6 +235,10 @@ public class MessageLocalServiceUtil {
 		return getService().getMessages(start, end);
 	}
 
+	public static String getMessages(String chatId) {
+		return getService().getMessages(chatId);
+	}
+
 	/**
 	 * Returns the number of messages.
 	 *

@@ -1,4 +1,5 @@
 import React, {Component} from 'react';
+import HistoryItem from "./HistoryItem";
 
 export default class CardHeader extends Component {
 	
@@ -24,17 +25,24 @@ export default class CardHeader extends Component {
 		this.drawer.classList.toggle('open');
 	}
 	
+	openDetail(chatId) {
+		this.props.openDetail(chatId);
+	}
 	render(){
 		const {chatTitle, historyChats} = this.props;
 		
 		return (
 			<div className="card-header d-flex justify-content-between align-items-center p-3">
 				<button onClick={()=>this.toggleDrawer()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
-				<div className="drawer p-3" ref={c=>this.drawer=c}>
+				<div className="drawer p-3 history" ref={c=>this.drawer=c}>
 					<h5>History</h5>
 					<ol>
 					{
-						historyChats.map(chat => <li key={chat.chatId}>{chat.title}</li>)
+						historyChats.map(chat => <HistoryItem
+													key={chat.chatId}
+													chat={chat}
+													openDetail={chatId=>this.openDetail(chatId)} 
+												 />)
 					}
 					</ol>
 				</div>

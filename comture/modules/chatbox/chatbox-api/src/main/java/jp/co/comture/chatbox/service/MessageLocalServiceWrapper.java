@@ -250,6 +250,11 @@ public class MessageLocalServiceWrapper
 		return _messageLocalService.getMessages(start, end);
 	}
 
+	@Override
+	public String getMessages(String chatId) {
+		return _messageLocalService.getMessages(chatId);
+	}
+
 	/**
 	 * Returns the number of messages.
 	 *

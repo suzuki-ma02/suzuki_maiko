@@ -35,4 +35,9 @@ public class MessageServiceImpl extends MessageServiceBaseImpl {
 	public String addMessage(String chatId, String openAiMessageId, boolean isBot, String content, double token) {
 		return messageLocalService.addMessage(chatId, openAiMessageId, isBot, content, token);
 	}
+	
+	@Override
+	public String getMessages(String chatId) {
+		return messageLocalService.getMessages(chatId);
+	}
 }

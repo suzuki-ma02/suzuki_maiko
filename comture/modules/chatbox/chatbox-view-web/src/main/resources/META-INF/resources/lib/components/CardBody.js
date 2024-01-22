@@ -16,7 +16,7 @@ export default class CardBody extends Component {
 			<div className="card-body" ref={c=>this.chatArea=c} data-mdb-perfect-scrollbar="true">
 				{
 					messages.map((message, index) => {
-						if(message.isbot) return <BotMessage key={index} charactorIcon={charactorIcon} content={message.content} />
+						if(message.isBot) return <BotMessage key={index} charactorIcon={charactorIcon} content={message.content} />
 						else return <HumanMessage key={index} content={message.content} />
 					})
 				}

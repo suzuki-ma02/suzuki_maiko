@@ -39,6 +39,11 @@ public class MessageServiceWrapper
 			chatId, openAiMessageId, isBot, content, token);
 	}
 
+	@Override
+	public String getMessages(String chatId) {
+		return _messageService.getMessages(chatId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

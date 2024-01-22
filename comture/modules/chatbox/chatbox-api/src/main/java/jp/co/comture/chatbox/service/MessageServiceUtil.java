@@ -41,6 +41,10 @@ public class MessageServiceUtil {
 			chatId, openAiMessageId, isBot, content, token);
 	}
 
+	public static java.lang.String getMessages(java.lang.String chatId) {
+		return getService().getMessages(chatId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

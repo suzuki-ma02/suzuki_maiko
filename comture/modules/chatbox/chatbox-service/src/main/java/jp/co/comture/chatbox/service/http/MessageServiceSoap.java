@@ -82,6 +82,19 @@ public class MessageServiceSoap {
 		}
 	}
 
+	public static String getMessages(String chatId) throws RemoteException {
+		try {
+			String returnValue = MessageServiceUtil.getMessages(chatId);
+
+			return returnValue;
+		}
+		catch (Exception exception) {
+			_log.error(exception, exception);
+
+			throw new RemoteException(exception.getMessage());
+		}
+	}
+
 	private static Log _log = LogFactoryUtil.getLog(MessageServiceSoap.class);
 
 }

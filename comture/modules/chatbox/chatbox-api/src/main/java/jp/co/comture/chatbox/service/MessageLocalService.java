@@ -219,6 +219,9 @@ public interface MessageLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<Message> getMessages(int start, int end);
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getMessages(String chatId);
+
 	/**
 	 * Returns the number of messages.
 	 *
