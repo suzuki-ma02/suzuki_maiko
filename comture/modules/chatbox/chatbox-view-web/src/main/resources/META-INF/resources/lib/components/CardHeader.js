@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
 import HistoryItem from "./HistoryItem";
+import ChatMore from "./ChatMore";
 
 export default class CardHeader extends Component {
 	
@@ -28,11 +29,21 @@ export default class CardHeader extends Component {
 	openDetail(chatId) {
 		this.props.openDetail(chatId);
 	}
+	
+	displayChatMore(item, btnTop, chatId, title) {
+		const {top:divTop} = this.drawer.getBoundingClientRect();
+		const top = btnTop - divTop;
+		this.chatMore.displayChatMore(item, top, chatId, title);
+	}
+	
 	render(){
 		const {chatTitle, historyChats} = this.props;
 		
 		return (
 			<div className="card-header d-flex justify-content-between align-items-center p-3">
+				<ChatMore
+					ref={c=>this.chatMore=c}
+				/>
 				<button onClick={()=>this.toggleDrawer()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
 				<div className="drawer p-3 history" ref={c=>this.drawer=c}>
 					<h5>History</h5>
@@ -42,6 +53,7 @@ export default class CardHeader extends Component {
 													key={chat.chatId}
 													chat={chat}
 													openDetail={chatId=>this.openDetail(chatId)} 
+													displayChatMore={(item, btnTop, chatId, title)=>this.displayChatMore(item, btnTop, chatId, title)}
 												 />)
 					}
 					</ol>

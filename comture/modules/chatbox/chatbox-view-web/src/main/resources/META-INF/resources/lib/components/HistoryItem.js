@@ -25,7 +25,8 @@ export default class HistoryItem extends Component {
 	}
 	
 	displayChatMore(chatId, title) {
-		console.log(chatId + ", " + title);
+		const {top} = event.target.getBoundingClientRect();
+		this.props.displayChatMore(this, top, chatId, title);
 	}
 	
 	render(){
