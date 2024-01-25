@@ -21,6 +21,7 @@ import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClass
 
 import aQute.bnd.annotation.metatype.Meta;
 import aQute.bnd.annotation.metatype.Meta.Type;
+import jp.co.comture.chatbox.view.web.constants.ConfigConstants;
 
 /**
  * @author Liferay
@@ -34,7 +35,6 @@ public interface ChatBoxConfiguration {
 
 	@Meta.AD(
 		name = "chat-gpt-api-key",
-		deflt = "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",
 		type = Type.Password,
 		required = false
 	)
@@ -42,28 +42,28 @@ public interface ChatBoxConfiguration {
 
 	@Meta.AD(
 		name = "chat-gpt-endo-point",
-		deflt = "https://api.openai.com/v1/chat/completions",
+		deflt = ConfigConstants.endPointDefault,
 		required = false
 	)
 	public String endPoint();
 
 	@Meta.AD(
 		name = "chat-gpt-model-name",
-		deflt = "gpt-4",
+		deflt = ConfigConstants.modelNameDefault,
 		required = false
 	)
 	public String modelName();
 	
 	@Meta.AD(
 			name = "chat-title",
-			deflt = "ComGPT",
+			deflt = ConfigConstants.chatTitleDefault,
 			required = false
 	)
 	public String chatTitle();
 	
 	@Meta.AD(
 		name = "charactor-icon",
-		deflt = "https://static.vecteezy.com/system/resources/thumbnails/004/996/790/small/robot-chatbot-icon-sign-free-vector.jpg",
+		deflt = ConfigConstants.charactorIconDefault,
 		required = false
 	)
 	public String charactorIcon();

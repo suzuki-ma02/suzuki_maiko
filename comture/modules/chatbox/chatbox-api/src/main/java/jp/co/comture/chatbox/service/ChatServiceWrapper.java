@@ -36,6 +36,16 @@ public class ChatServiceWrapper
 	}
 
 	@Override
+	public boolean deleteChatAndMessages(String chatId) {
+		return _chatService.deleteChatAndMessages(chatId);
+	}
+
+	@Override
+	public boolean editTitle(String chatId, String title) {
+		return _chatService.editTitle(chatId, title);
+	}
+
+	@Override
 	public String getHistoryChats(long userId) {
 		return _chatService.getHistoryChats(userId);
 	}

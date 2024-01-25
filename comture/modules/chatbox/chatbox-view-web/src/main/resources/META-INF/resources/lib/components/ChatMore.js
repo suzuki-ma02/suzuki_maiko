@@ -23,12 +23,31 @@ export default class ChatMore extends Component {
 		historyItem = item;
 	}
 	
+	hideChatMore() {
+		this.setState({display: "none"});
+	}
+	
 	deleteChat(chatId, title) {
-		console.log(chatId + ", " + title);
+		const isConfirm = confirm(Liferay.Language.get('are-you-sure-to-delete-chat').replace("{0}", title));
+		if(isConfirm) {
+			this.hideChatMore();
+			Liferay.Service(
+				'/comture.chat/delete-chat-and-messages',
+				{
+					chatId
+				}, deleteSuccess=>{
+					if(deleteSuccess) {
+						this.props.refreshHistoryChats();
+					}
+				}
+			);
+		}
 	}
 	
 	editChatTitle(chatId, title) {
-		console.log(chatId + ", " + title);
+		this.hideChatMore();
+		historyItem.setState({edit: true});
+		this.props.setEditingItem(historyItem);
 	}
 	
 	render(){

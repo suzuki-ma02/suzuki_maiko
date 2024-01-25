@@ -117,6 +117,8 @@ public interface ChatLocalService
 	@Indexable(type = IndexableType.DELETE)
 	public Chat deleteChat(String chatId) throws PortalException;
 
+	public boolean deleteChatAndMessages(String chatId);
+
 	/**
 	 * @throws PortalException
 	 */
@@ -189,6 +191,8 @@ public interface ChatLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public long dynamicQueryCount(
 		DynamicQuery dynamicQuery, Projection projection);
+
+	public boolean editTitle(String chatId, String title);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Chat fetchChat(String chatId);

@@ -5,8 +5,10 @@ import App from "./App";
 export default function(elementId, propsMap) {
 	ReactDOM.render(
 			<React.StrictMode>
-				<App {...propsMap} />
+				<App {...propsMap} ref={c=>this.chatApp=c}/>
 			</React.StrictMode>, 
 			document.getElementById(elementId)
 	);
+	
+	return this.chatApp;
 }

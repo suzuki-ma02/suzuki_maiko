@@ -40,4 +40,14 @@ public class ChatServiceImpl extends ChatServiceBaseImpl {
 	public String getHistoryChats(long userId) {
 		return chatLocalService.getHistoryChats(userId);
 	}
+	
+	@Override
+	public boolean deleteChatAndMessages(String chatId) {
+		return chatLocalService.deleteChatAndMessages(chatId);
+	}
+	
+	@Override
+	public boolean editTitle(String chatId, String title) {
+		return chatLocalService.editTitle(chatId, title);
+	}
 }

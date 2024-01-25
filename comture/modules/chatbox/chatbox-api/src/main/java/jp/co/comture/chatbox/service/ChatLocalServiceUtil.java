@@ -112,6 +112,10 @@ public class ChatLocalServiceUtil {
 		return getService().deleteChat(chatId);
 	}
 
+	public static boolean deleteChatAndMessages(String chatId) {
+		return getService().deleteChatAndMessages(chatId);
+	}
+
 	/**
 	 * @throws PortalException
 	 */
@@ -197,6 +201,10 @@ public class ChatLocalServiceUtil {
 		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
 		return getService().dynamicQueryCount(dynamicQuery, projection);
+	}
+
+	public static boolean editTitle(String chatId, String title) {
+		return getService().editTitle(chatId, title);
 	}
 
 	public static Chat fetchChat(String chatId) {

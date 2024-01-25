@@ -109,6 +109,11 @@ public class ChatLocalServiceWrapper
 		return _chatLocalService.deleteChat(chatId);
 	}
 
+	@Override
+	public boolean deleteChatAndMessages(String chatId) {
+		return _chatLocalService.deleteChatAndMessages(chatId);
+	}
+
 	/**
 	 * @throws PortalException
 	 */
@@ -207,6 +212,11 @@ public class ChatLocalServiceWrapper
 		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
 		return _chatLocalService.dynamicQueryCount(dynamicQuery, projection);
+	}
+
+	@Override
+	public boolean editTitle(String chatId, String title) {
+		return _chatLocalService.editTitle(chatId, title);
 	}
 
 	@Override

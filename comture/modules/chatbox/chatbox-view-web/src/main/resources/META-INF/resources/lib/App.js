@@ -218,6 +218,7 @@ export default class App extends Component {
 						<div className="col-md-10 col-lg-8 col-xl-6">
 							<div className="card" id="chat2">
 								<CardHeader
+									ref={c=>this.cardHeader=c}
 									chatTitle = {chatTitle}
 									historyChats = {historyChats}
 									closeChat = {()=>this.closeChat()}

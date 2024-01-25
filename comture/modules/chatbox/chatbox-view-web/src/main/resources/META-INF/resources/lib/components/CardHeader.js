@@ -4,8 +4,19 @@ import ChatMore from "./ChatMore";
 
 export default class CardHeader extends Component {
 	
+	constructor(props) {
+		super(props);
+		this.state = {
+			editingItem: null
+		};
+	}
+	
 	closeChat() {
 		this.props.closeChat();
+	}
+	
+	setEditingItem(editingItem) {
+		this.setState({editingItem});
 	}
 	
 	enlargeChat() {
@@ -43,6 +54,8 @@ export default class CardHeader extends Component {
 			<div className="card-header d-flex justify-content-between align-items-center p-3">
 				<ChatMore
 					ref={c=>this.chatMore=c}
+					refreshHistoryChats={()=>this.props.refreshHistoryChats()}
+					setEditingItem={(editingItem)=>this.setEditingItem(editingItem)}
 				/>
 				<button onClick={()=>this.toggleDrawer()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
 				<div className="drawer p-3 history" ref={c=>this.drawer=c}>
@@ -54,7 +67,8 @@ export default class CardHeader extends Component {
 													chat={chat}
 													openDetail={chatId=>this.openDetail(chatId)} 
 													displayChatMore={(item, btnTop, chatId, title)=>this.displayChatMore(item, btnTop, chatId, title)}
-												 />)
+													setEditingItem={(item)=>this.setEditingItem(item)}
+												/>)
 					}
 					</ol>
 				</div>

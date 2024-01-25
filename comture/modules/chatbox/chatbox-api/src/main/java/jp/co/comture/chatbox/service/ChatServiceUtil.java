@@ -39,6 +39,16 @@ public class ChatServiceUtil {
 		return getService().addChat(userId, title);
 	}
 
+	public static boolean deleteChatAndMessages(java.lang.String chatId) {
+		return getService().deleteChatAndMessages(chatId);
+	}
+
+	public static boolean editTitle(
+		java.lang.String chatId, java.lang.String title) {
+
+		return getService().editTitle(chatId, title);
+	}
+
 	public static java.lang.String getHistoryChats(long userId) {
 		return getService().getHistoryChats(userId);
 	}

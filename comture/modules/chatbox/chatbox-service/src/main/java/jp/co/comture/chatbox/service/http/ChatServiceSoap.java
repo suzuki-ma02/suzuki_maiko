@@ -92,6 +92,36 @@ public class ChatServiceSoap {
 		}
 	}
 
+	public static boolean deleteChatAndMessages(String chatId)
+		throws RemoteException {
+
+		try {
+			boolean returnValue = ChatServiceUtil.deleteChatAndMessages(chatId);
+
+			return returnValue;
+		}
+		catch (Exception exception) {
+			_log.error(exception, exception);
+
+			throw new RemoteException(exception.getMessage());
+		}
+	}
+
+	public static boolean editTitle(String chatId, String title)
+		throws RemoteException {
+
+		try {
+			boolean returnValue = ChatServiceUtil.editTitle(chatId, title);
+
+			return returnValue;
+		}
+		catch (Exception exception) {
+			_log.error(exception, exception);
+
+			throw new RemoteException(exception.getMessage());
+		}
+	}
+
 	private static Log _log = LogFactoryUtil.getLog(ChatServiceSoap.class);
 
 }

@@ -50,6 +50,10 @@ public interface ChatService extends BaseService {
 	 */
 	public String addChat(long userId, String title);
 
+	public boolean deleteChatAndMessages(String chatId);
+
+	public boolean editTitle(String chatId, String title);
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public String getHistoryChats(long userId);
 

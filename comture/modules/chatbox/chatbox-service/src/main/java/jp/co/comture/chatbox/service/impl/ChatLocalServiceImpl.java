@@ -19,6 +19,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
 
 import java.util.Date;
 import java.util.List;
@@ -29,7 +30,9 @@ import org.osgi.service.component.annotations.Component;
 
 import jp.co.comture.chatbox.constants.Constants;
 import jp.co.comture.chatbox.model.Chat;
+import jp.co.comture.chatbox.model.Message;
 import jp.co.comture.chatbox.model.customize.ReturnChat;
+import jp.co.comture.chatbox.service.MessageLocalServiceUtil;
 import jp.co.comture.chatbox.service.base.ChatLocalServiceBaseImpl;
 
 /**
@@ -79,5 +82,30 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 		
 		return resultStr;
 	}
-
+	
+	@Override
+	public boolean deleteChatAndMessages(String chatId) {
+		DynamicQuery dynamicQuery = MessageLocalServiceUtil.dynamicQuery();
+		dynamicQuery.add(PropertyFactoryUtil.forName(Constants.COLUMN_CHAT_ID).eq(chatId));
+		List<Message> messageList = dynamicQuery(dynamicQuery, -1, -1);
+		
+		try {
+			messageList.forEach(message->MessageLocalServiceUtil.deleteMessage(message));
+			this.deleteChat(chatId);
+			return true;
+		} catch (PortalException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		return false;
+	}
+	
+	@Override
+	public boolean editTitle(String chatId, String title) {
+		Chat chat = this.fetchChat(chatId);
+		chat.setTitle(title);
+		this.updateChat(chat);
+		return true;
+	}
 }

@@ -114,6 +114,68 @@ public class ChatServiceHttp {
 		}
 	}
 
+	public static boolean deleteChatAndMessages(
+		HttpPrincipal httpPrincipal, String chatId) {
+
+		try {
+			MethodKey methodKey = new MethodKey(
+				ChatServiceUtil.class, "deleteChatAndMessages",
+				_deleteChatAndMessagesParameterTypes2);
+
+			MethodHandler methodHandler = new MethodHandler(methodKey, chatId);
+
+			Object returnObj = null;
+
+			try {
+				returnObj = TunnelUtil.invoke(httpPrincipal, methodHandler);
+			}
+			catch (Exception exception) {
+				throw new com.liferay.portal.kernel.exception.SystemException(
+					exception);
+			}
+
+			return ((Boolean)returnObj).booleanValue();
+		}
+		catch (com.liferay.portal.kernel.exception.SystemException
+					systemException) {
+
+			_log.error(systemException, systemException);
+
+			throw systemException;
+		}
+	}
+
+	public static boolean editTitle(
+		HttpPrincipal httpPrincipal, String chatId, String title) {
+
+		try {
+			MethodKey methodKey = new MethodKey(
+				ChatServiceUtil.class, "editTitle", _editTitleParameterTypes3);
+
+			MethodHandler methodHandler = new MethodHandler(
+				methodKey, chatId, title);
+
+			Object returnObj = null;
+
+			try {
+				returnObj = TunnelUtil.invoke(httpPrincipal, methodHandler);
+			}
+			catch (Exception exception) {
+				throw new com.liferay.portal.kernel.exception.SystemException(
+					exception);
+			}
+
+			return ((Boolean)returnObj).booleanValue();
+		}
+		catch (com.liferay.portal.kernel.exception.SystemException
+					systemException) {
+
+			_log.error(systemException, systemException);
+
+			throw systemException;
+		}
+	}
+
 	private static Log _log = LogFactoryUtil.getLog(ChatServiceHttp.class);
 
 	private static final Class<?>[] _addChatParameterTypes0 = new Class[] {
@@ -121,5 +183,10 @@ public class ChatServiceHttp {
 	};
 	private static final Class<?>[] _getHistoryChatsParameterTypes1 =
 		new Class[] {long.class};
+	private static final Class<?>[] _deleteChatAndMessagesParameterTypes2 =
+		new Class[] {String.class};
+	private static final Class<?>[] _editTitleParameterTypes3 = new Class[] {
+		String.class, String.class
+	};
 
 }

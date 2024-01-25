@@ -145,6 +145,12 @@
 	padding-top: 10px;
 	padding-bottom: 10px;
 }
+.chatgpt-div ol li.edit-chat {
+	border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+	list-style-type: disclosure-closed;
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
 .card-header .history li span:first-child{
 	cursor: pointer;
 	max-width: 85%;
@@ -160,4 +166,9 @@
 	display: flex;
     justify-content: space-between;
 }
+.card-header .chat-more ul{
+	min-width: 170px;
+}
+.card-header .history li.edit-chat input {
+	max-width: 90%;
 }
