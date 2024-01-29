@@ -6,7 +6,13 @@ import HumanMessage from "./HumanMessage";
 export default class CardBody extends Component {
 	
 	componentDidUpdate() {
-		 this.chatArea.scrollTop = this.chatArea.scrollHeight
+		const {fromTop} = this.props;
+		
+		if(fromTop) {
+			this.chatArea.scrollTop = 0;
+		}else {
+			this.chatArea.scrollTop = this.chatArea.scrollHeight
+		}
 	}
 	
 	render(){

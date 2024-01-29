@@ -59,7 +59,7 @@ export default class CardHeader extends Component {
 				/>
 				<button onClick={()=>this.toggleDrawer()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
 				<div className="drawer p-3 history" ref={c=>this.drawer=c}>
-					<h5>History</h5>
+					<h5>{Liferay.Language.get("chat-history")}</h5>
 					<ol>
 					{
 						historyChats.map(chat => <HistoryItem

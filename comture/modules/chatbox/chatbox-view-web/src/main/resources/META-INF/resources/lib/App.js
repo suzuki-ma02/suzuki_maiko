@@ -11,7 +11,8 @@ export default class App extends Component {
 		super(props);
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
-			historyChats: props.historyChats
+			historyChats: props.historyChats,
+			fromTop: false
 		};
 	}
 	
@@ -30,9 +31,10 @@ export default class App extends Component {
 	sendMessage(content) {
 		const {messages} = this.state;
 		messages.push({isBot: false, content});
-		this.setState(messages);
+		this.setState({messages, fromTop: false});
+		let runningChatId = currentChatId;
 		
-		if(!currentChatId) {
+		if(!runningChatId) {
 			new Promise((resolve, reject)=>{
 				Liferay.Service(
 					'/comture.chat/add-chat',
@@ -43,6 +45,8 @@ export default class App extends Component {
 				);
 			}).then(chatId=>{
 				currentChatId = chatId;
+				runningChatId = chatId;
+				
 				Liferay.Service(
 					'/comture.message/add-message',
 					{
@@ -55,19 +59,19 @@ export default class App extends Component {
 						if(!messageId) console.error();
 					}
 				);
-				this.sendChat(content);
+				this.sendChat(content, runningChatId);
 			});
 		}else {
-			this.sendChat(content);
+			this.sendChat(content, runningChatId);
 		}
 	}
 	
-	async sendChat(content) {
+	async sendChat(content, runningChatId) {
 		
 		Liferay.Service(
 			'/comture.message/add-message',
 			{
-				chatId: currentChatId,
+				chatId: runningChatId,
 				openAiMessageId: null, // TODO 
 				isBot: false,
 				content,
@@ -147,7 +151,7 @@ export default class App extends Component {
 						const {content} = lineJson.choices[0].delta;
 						responseText = responseText.concat(content);
 						messages[lastIndex].content = responseText;
-						_this.setState(messages);
+						if(runningChatId == currentChatId) _this.setState({messages, fromTop:false});
 					}
 				}catch(e) {
 					console.error(e);
@@ -162,7 +166,7 @@ export default class App extends Component {
 			Liferay.Service(
 				'/comture.message/add-message',
 				{
-					chatId: currentChatId,
+					chatId: runningChatId,
 					openAiMessageId, //TODO
 					isBot: true,
 					content: responseText,
@@ -198,7 +202,8 @@ export default class App extends Component {
 			},messagesStr=>{
 				const messages = JSON.parse(messagesStr);
 				this.setState({
-					messages
+					messages,
+					fromTop: true
 				});
 			}
 		);
@@ -206,7 +211,7 @@ export default class App extends Component {
 	
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
-		const {messages, historyChats} = this.state;
+		const {messages, historyChats, fromTop} = this.state;
 		
 		return (
 			<div className="chatgpt-div">
@@ -229,6 +234,7 @@ export default class App extends Component {
 								<CardBody
 									charactorIcon={charactorIcon}
 									messages={messages}
+									fromTop={fromTop}
 								/>
 								<CardFooter
 									sendMessage = {userInput=>this.sendMessage(userInput)}
