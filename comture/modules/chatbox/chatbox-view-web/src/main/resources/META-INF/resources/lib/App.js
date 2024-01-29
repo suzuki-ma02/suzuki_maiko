@@ -57,9 +57,9 @@ export default class App extends Component {
 						token: 0
 					}, messageId=>{
 						if(!messageId) console.error();
+						this.sendChat(content, runningChatId);
 					}
 				);
-				this.sendChat(content, runningChatId);
 			});
 		}else {
 			this.sendChat(content, runningChatId);
