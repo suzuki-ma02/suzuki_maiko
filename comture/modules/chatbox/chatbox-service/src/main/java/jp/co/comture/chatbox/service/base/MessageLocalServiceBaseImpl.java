@@ -1,19 +1,11 @@
 /**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * SPDX-FileCopyrightText: (c) 2024 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
  */
 
 package jp.co.comture.chatbox.service.base;
 
+import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -38,8 +30,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
-
-import java.lang.reflect.Field;
 
 import java.util.List;
 
@@ -136,6 +126,18 @@ public abstract class MessageLocalServiceBaseImpl
 	@Override
 	public Message deleteMessage(Message message) {
 		return messagePersistence.remove(message);
+	}
+
+	@Override
+	public <T> T dslQuery(DSLQuery dslQuery) {
+		return messagePersistence.dslQuery(dslQuery);
+	}
+
+	@Override
+	public int dslQueryCount(DSLQuery dslQuery) {
+		Long count = dslQuery(dslQuery);
+
+		return count.intValue();
 	}
 
 	@Override
@@ -245,6 +247,7 @@ public abstract class MessageLocalServiceBaseImpl
 	/**
 	 * @throws PortalException
 	 */
+	@Override
 	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
 		throws PortalException {
 
@@ -258,9 +261,15 @@ public abstract class MessageLocalServiceBaseImpl
 	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
 		throws PortalException {
 
+		if (_log.isWarnEnabled()) {
+			_log.warn(
+				"Implement MessageLocalServiceImpl#deleteMessage(Message) to avoid orphaned data");
+		}
+
 		return messageLocalService.deleteMessage((Message)persistedModel);
 	}
 
+	@Override
 	public BasePersistence<Message> getBasePersistence() {
 		return messagePersistence;
 	}
@@ -319,7 +328,7 @@ public abstract class MessageLocalServiceBaseImpl
 
 	@Deactivate
 	protected void deactivate() {
-		_setLocalServiceUtilService(null);
+		MessageLocalServiceUtil.setService(null);
 	}
 
 	@Override
@@ -334,7 +343,7 @@ public abstract class MessageLocalServiceBaseImpl
 	public void setAopProxy(Object aopProxy) {
 		messageLocalService = (MessageLocalService)aopProxy;
 
-		_setLocalServiceUtilService(messageLocalService);
+		MessageLocalServiceUtil.setService(messageLocalService);
 	}
 
 	/**
@@ -376,22 +385,6 @@ public abstract class MessageLocalServiceBaseImpl
 		}
 		catch (Exception exception) {
 			throw new SystemException(exception);
-		}
-	}
-
-	private void _setLocalServiceUtilService(
-		MessageLocalService messageLocalService) {
-
-		try {
-			Field field = MessageLocalServiceUtil.class.getDeclaredField(
-				"_service");
-
-			field.setAccessible(true);
-
-			field.set(null, messageLocalService);
-		}
-		catch (ReflectiveOperationException reflectiveOperationException) {
-			throw new RuntimeException(reflectiveOperationException);
 		}
 	}
 

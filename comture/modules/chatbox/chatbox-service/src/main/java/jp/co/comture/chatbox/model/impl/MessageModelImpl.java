@@ -1,15 +1,6 @@
 /**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * SPDX-FileCopyrightText: (c) 2024 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
  */
 
 package jp.co.comture.chatbox.model.impl;
@@ -30,12 +21,10 @@ import java.lang.reflect.InvocationHandler;
 import java.sql.Blob;
 import java.sql.Types;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiConsumer;
@@ -43,7 +32,6 @@ import java.util.function.Function;
 
 import jp.co.comture.chatbox.model.Message;
 import jp.co.comture.chatbox.model.MessageModel;
-import jp.co.comture.chatbox.model.MessageSoap;
 
 /**
  * The base model implementation for the Message service. Represents a row in the &quot;ai_message&quot; database table, with each column mapped to a property of this class.
@@ -125,54 +113,6 @@ public class MessageModelImpl
 	public static void setFinderCacheEnabled(boolean finderCacheEnabled) {
 	}
 
-	/**
-	 * Converts the soap model instance into a normal model instance.
-	 *
-	 * @param soapModel the soap model instance to convert
-	 * @return the normal model instance
-	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
-	 */
-	@Deprecated
-	public static Message toModel(MessageSoap soapModel) {
-		if (soapModel == null) {
-			return null;
-		}
-
-		Message model = new MessageImpl();
-
-		model.setMessageId(soapModel.getMessageId());
-		model.setOpenAiMessageId(soapModel.getOpenAiMessageId());
-		model.setChatId(soapModel.getChatId());
-		model.setIsBot(soapModel.getIsBot());
-		model.setContent(soapModel.getContent());
-		model.setToken(soapModel.getToken());
-		model.setCreateDate(soapModel.getCreateDate());
-
-		return model;
-	}
-
-	/**
-	 * Converts the soap model instances into normal model instances.
-	 *
-	 * @param soapModels the soap model instances to convert
-	 * @return the normal model instances
-	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
-	 */
-	@Deprecated
-	public static List<Message> toModels(MessageSoap[] soapModels) {
-		if (soapModels == null) {
-			return null;
-		}
-
-		List<Message> models = new ArrayList<Message>(soapModels.length);
-
-		for (MessageSoap soapModel : soapModels) {
-			models.add(toModel(soapModel));
-		}
-
-		return models;
-	}
-
 	public MessageModelImpl() {
 	}
 
@@ -248,54 +188,70 @@ public class MessageModelImpl
 	public Map<String, Function<Message, Object>>
 		getAttributeGetterFunctions() {
 
-		return _attributeGetterFunctions;
+		return AttributeGetterFunctionsHolder._attributeGetterFunctions;
 	}
 
 	public Map<String, BiConsumer<Message, Object>>
 		getAttributeSetterBiConsumers() {
 
-		return _attributeSetterBiConsumers;
+		return AttributeSetterBiConsumersHolder._attributeSetterBiConsumers;
 	}
 
-	private static final Map<String, Function<Message, Object>>
-		_attributeGetterFunctions;
-	private static final Map<String, BiConsumer<Message, Object>>
-		_attributeSetterBiConsumers;
+	private static class AttributeGetterFunctionsHolder {
 
-	static {
-		Map<String, Function<Message, Object>> attributeGetterFunctions =
-			new LinkedHashMap<String, Function<Message, Object>>();
-		Map<String, BiConsumer<Message, ?>> attributeSetterBiConsumers =
-			new LinkedHashMap<String, BiConsumer<Message, ?>>();
+		private static final Map<String, Function<Message, Object>>
+			_attributeGetterFunctions;
 
-		attributeGetterFunctions.put("messageId", Message::getMessageId);
-		attributeSetterBiConsumers.put(
-			"messageId", (BiConsumer<Message, String>)Message::setMessageId);
-		attributeGetterFunctions.put(
-			"openAiMessageId", Message::getOpenAiMessageId);
-		attributeSetterBiConsumers.put(
-			"openAiMessageId",
-			(BiConsumer<Message, String>)Message::setOpenAiMessageId);
-		attributeGetterFunctions.put("chatId", Message::getChatId);
-		attributeSetterBiConsumers.put(
-			"chatId", (BiConsumer<Message, String>)Message::setChatId);
-		attributeGetterFunctions.put("isBot", Message::getIsBot);
-		attributeSetterBiConsumers.put(
-			"isBot", (BiConsumer<Message, Boolean>)Message::setIsBot);
-		attributeGetterFunctions.put("content", Message::getContent);
-		attributeSetterBiConsumers.put(
-			"content", (BiConsumer<Message, String>)Message::setContent);
-		attributeGetterFunctions.put("token", Message::getToken);
-		attributeSetterBiConsumers.put(
-			"token", (BiConsumer<Message, Double>)Message::setToken);
-		attributeGetterFunctions.put("createDate", Message::getCreateDate);
-		attributeSetterBiConsumers.put(
-			"createDate", (BiConsumer<Message, Date>)Message::setCreateDate);
+		static {
+			Map<String, Function<Message, Object>> attributeGetterFunctions =
+				new LinkedHashMap<String, Function<Message, Object>>();
 
-		_attributeGetterFunctions = Collections.unmodifiableMap(
-			attributeGetterFunctions);
-		_attributeSetterBiConsumers = Collections.unmodifiableMap(
-			(Map)attributeSetterBiConsumers);
+			attributeGetterFunctions.put("messageId", Message::getMessageId);
+			attributeGetterFunctions.put(
+				"openAiMessageId", Message::getOpenAiMessageId);
+			attributeGetterFunctions.put("chatId", Message::getChatId);
+			attributeGetterFunctions.put("isBot", Message::getIsBot);
+			attributeGetterFunctions.put("content", Message::getContent);
+			attributeGetterFunctions.put("token", Message::getToken);
+			attributeGetterFunctions.put("createDate", Message::getCreateDate);
+
+			_attributeGetterFunctions = Collections.unmodifiableMap(
+				attributeGetterFunctions);
+		}
+
+	}
+
+	private static class AttributeSetterBiConsumersHolder {
+
+		private static final Map<String, BiConsumer<Message, Object>>
+			_attributeSetterBiConsumers;
+
+		static {
+			Map<String, BiConsumer<Message, ?>> attributeSetterBiConsumers =
+				new LinkedHashMap<String, BiConsumer<Message, ?>>();
+
+			attributeSetterBiConsumers.put(
+				"messageId",
+				(BiConsumer<Message, String>)Message::setMessageId);
+			attributeSetterBiConsumers.put(
+				"openAiMessageId",
+				(BiConsumer<Message, String>)Message::setOpenAiMessageId);
+			attributeSetterBiConsumers.put(
+				"chatId", (BiConsumer<Message, String>)Message::setChatId);
+			attributeSetterBiConsumers.put(
+				"isBot", (BiConsumer<Message, Boolean>)Message::setIsBot);
+			attributeSetterBiConsumers.put(
+				"content", (BiConsumer<Message, String>)Message::setContent);
+			attributeSetterBiConsumers.put(
+				"token", (BiConsumer<Message, Double>)Message::setToken);
+			attributeSetterBiConsumers.put(
+				"createDate",
+				(BiConsumer<Message, Date>)Message::setCreateDate);
+
+			_attributeSetterBiConsumers = Collections.unmodifiableMap(
+				(Map)attributeSetterBiConsumers);
+		}
+
 	}
 
 	@JSON
@@ -480,6 +436,24 @@ public class MessageModelImpl
 	}
 
 	@Override
+	public Message cloneWithOriginalValues() {
+		MessageImpl messageImpl = new MessageImpl();
+
+		messageImpl.setMessageId(
+			this.<String>getColumnOriginalValue("messageId"));
+		messageImpl.setOpenAiMessageId(
+			this.<String>getColumnOriginalValue("openAiMessageId"));
+		messageImpl.setChatId(this.<String>getColumnOriginalValue("chatId"));
+		messageImpl.setIsBot(this.<Boolean>getColumnOriginalValue("isBot"));
+		messageImpl.setContent(this.<String>getColumnOriginalValue("content"));
+		messageImpl.setToken(this.<Double>getColumnOriginalValue("token"));
+		messageImpl.setCreateDate(
+			this.<Date>getColumnOriginalValue("createDate"));
+
+		return messageImpl;
+	}
+
+	@Override
 	public int compareTo(Message message) {
 		String primaryKey = message.getPrimaryKey();
 
@@ -643,37 +617,6 @@ public class MessageModelImpl
 		return sb.toString();
 	}
 
-	@Override
-	public String toXmlString() {
-		Map<String, Function<Message, Object>> attributeGetterFunctions =
-			getAttributeGetterFunctions();
-
-		StringBundler sb = new StringBundler(
-			(5 * attributeGetterFunctions.size()) + 4);
-
-		sb.append("<model><model-name>");
-		sb.append(getModelClassName());
-		sb.append("</model-name>");
-
-		for (Map.Entry<String, Function<Message, Object>> entry :
-				attributeGetterFunctions.entrySet()) {
-
-			String attributeName = entry.getKey();
-			Function<Message, Object> attributeGetterFunction =
-				entry.getValue();
-
-			sb.append("<column><column-name>");
-			sb.append(attributeName);
-			sb.append("</column-name><column-value><![CDATA[");
-			sb.append(attributeGetterFunction.apply((Message)this));
-			sb.append("]]></column-value></column>");
-		}
-
-		sb.append("</model>");
-
-		return sb.toString();
-	}
-
 	private static class EscapedModelProxyProviderFunctionHolder {
 
 		private static final Function<InvocationHandler, Message>
@@ -692,8 +635,9 @@ public class MessageModelImpl
 	private Date _createDate;
 
 	public <T> T getColumnValue(String columnName) {
-		Function<Message, Object> function = _attributeGetterFunctions.get(
-			columnName);
+		Function<Message, Object> function =
+			AttributeGetterFunctionsHolder._attributeGetterFunctions.get(
+				columnName);
 
 		if (function == null) {
 			throw new IllegalArgumentException(

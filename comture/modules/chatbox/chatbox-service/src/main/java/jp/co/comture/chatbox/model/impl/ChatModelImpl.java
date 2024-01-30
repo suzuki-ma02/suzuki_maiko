@@ -1,15 +1,6 @@
 /**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * SPDX-FileCopyrightText: (c) 2024 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
  */
 
 package jp.co.comture.chatbox.model.impl;
@@ -33,12 +24,10 @@ import java.lang.reflect.InvocationHandler;
 import java.sql.Blob;
 import java.sql.Types;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiConsumer;
@@ -46,7 +35,6 @@ import java.util.function.Function;
 
 import jp.co.comture.chatbox.model.Chat;
 import jp.co.comture.chatbox.model.ChatModel;
-import jp.co.comture.chatbox.model.ChatSoap;
 
 /**
  * The base model implementation for the Chat service. Represents a row in the &quot;ai_chat&quot; database table, with each column mapped to a property of this class.
@@ -122,52 +110,6 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 	public static void setFinderCacheEnabled(boolean finderCacheEnabled) {
 	}
 
-	/**
-	 * Converts the soap model instance into a normal model instance.
-	 *
-	 * @param soapModel the soap model instance to convert
-	 * @return the normal model instance
-	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
-	 */
-	@Deprecated
-	public static Chat toModel(ChatSoap soapModel) {
-		if (soapModel == null) {
-			return null;
-		}
-
-		Chat model = new ChatImpl();
-
-		model.setChatId(soapModel.getChatId());
-		model.setUserId(soapModel.getUserId());
-		model.setTitle(soapModel.getTitle());
-		model.setCreateDate(soapModel.getCreateDate());
-		model.setModifiedDate(soapModel.getModifiedDate());
-
-		return model;
-	}
-
-	/**
-	 * Converts the soap model instances into normal model instances.
-	 *
-	 * @param soapModels the soap model instances to convert
-	 * @return the normal model instances
-	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
-	 */
-	@Deprecated
-	public static List<Chat> toModels(ChatSoap[] soapModels) {
-		if (soapModels == null) {
-			return null;
-		}
-
-		List<Chat> models = new ArrayList<Chat>(soapModels.length);
-
-		for (ChatSoap soapModel : soapModels) {
-			models.add(toModel(soapModel));
-		}
-
-		return models;
-	}
-
 	public ChatModelImpl() {
 	}
 
@@ -239,46 +181,60 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 	}
 
 	public Map<String, Function<Chat, Object>> getAttributeGetterFunctions() {
-		return _attributeGetterFunctions;
+		return AttributeGetterFunctionsHolder._attributeGetterFunctions;
 	}
 
 	public Map<String, BiConsumer<Chat, Object>>
 		getAttributeSetterBiConsumers() {
 
-		return _attributeSetterBiConsumers;
+		return AttributeSetterBiConsumersHolder._attributeSetterBiConsumers;
 	}
 
-	private static final Map<String, Function<Chat, Object>>
-		_attributeGetterFunctions;
-	private static final Map<String, BiConsumer<Chat, Object>>
-		_attributeSetterBiConsumers;
+	private static class AttributeGetterFunctionsHolder {
 
-	static {
-		Map<String, Function<Chat, Object>> attributeGetterFunctions =
-			new LinkedHashMap<String, Function<Chat, Object>>();
-		Map<String, BiConsumer<Chat, ?>> attributeSetterBiConsumers =
-			new LinkedHashMap<String, BiConsumer<Chat, ?>>();
+		private static final Map<String, Function<Chat, Object>>
+			_attributeGetterFunctions;
 
-		attributeGetterFunctions.put("chatId", Chat::getChatId);
-		attributeSetterBiConsumers.put(
-			"chatId", (BiConsumer<Chat, String>)Chat::setChatId);
-		attributeGetterFunctions.put("userId", Chat::getUserId);
-		attributeSetterBiConsumers.put(
-			"userId", (BiConsumer<Chat, Long>)Chat::setUserId);
-		attributeGetterFunctions.put("title", Chat::getTitle);
-		attributeSetterBiConsumers.put(
-			"title", (BiConsumer<Chat, String>)Chat::setTitle);
-		attributeGetterFunctions.put("createDate", Chat::getCreateDate);
-		attributeSetterBiConsumers.put(
-			"createDate", (BiConsumer<Chat, Date>)Chat::setCreateDate);
-		attributeGetterFunctions.put("modifiedDate", Chat::getModifiedDate);
-		attributeSetterBiConsumers.put(
-			"modifiedDate", (BiConsumer<Chat, Date>)Chat::setModifiedDate);
+		static {
+			Map<String, Function<Chat, Object>> attributeGetterFunctions =
+				new LinkedHashMap<String, Function<Chat, Object>>();
 
-		_attributeGetterFunctions = Collections.unmodifiableMap(
-			attributeGetterFunctions);
-		_attributeSetterBiConsumers = Collections.unmodifiableMap(
-			(Map)attributeSetterBiConsumers);
+			attributeGetterFunctions.put("chatId", Chat::getChatId);
+			attributeGetterFunctions.put("userId", Chat::getUserId);
+			attributeGetterFunctions.put("title", Chat::getTitle);
+			attributeGetterFunctions.put("createDate", Chat::getCreateDate);
+			attributeGetterFunctions.put("modifiedDate", Chat::getModifiedDate);
+
+			_attributeGetterFunctions = Collections.unmodifiableMap(
+				attributeGetterFunctions);
+		}
+
+	}
+
+	private static class AttributeSetterBiConsumersHolder {
+
+		private static final Map<String, BiConsumer<Chat, Object>>
+			_attributeSetterBiConsumers;
+
+		static {
+			Map<String, BiConsumer<Chat, ?>> attributeSetterBiConsumers =
+				new LinkedHashMap<String, BiConsumer<Chat, ?>>();
+
+			attributeSetterBiConsumers.put(
+				"chatId", (BiConsumer<Chat, String>)Chat::setChatId);
+			attributeSetterBiConsumers.put(
+				"userId", (BiConsumer<Chat, Long>)Chat::setUserId);
+			attributeSetterBiConsumers.put(
+				"title", (BiConsumer<Chat, String>)Chat::setTitle);
+			attributeSetterBiConsumers.put(
+				"createDate", (BiConsumer<Chat, Date>)Chat::setCreateDate);
+			attributeSetterBiConsumers.put(
+				"modifiedDate", (BiConsumer<Chat, Date>)Chat::setModifiedDate);
+
+			_attributeSetterBiConsumers = Collections.unmodifiableMap(
+				(Map)attributeSetterBiConsumers);
+		}
+
 	}
 
 	@JSON
@@ -443,6 +399,20 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 	}
 
 	@Override
+	public Chat cloneWithOriginalValues() {
+		ChatImpl chatImpl = new ChatImpl();
+
+		chatImpl.setChatId(this.<String>getColumnOriginalValue("chatId"));
+		chatImpl.setUserId(this.<Long>getColumnOriginalValue("userId"));
+		chatImpl.setTitle(this.<String>getColumnOriginalValue("title"));
+		chatImpl.setCreateDate(this.<Date>getColumnOriginalValue("createDate"));
+		chatImpl.setModifiedDate(
+			this.<Date>getColumnOriginalValue("modifiedDate"));
+
+		return chatImpl;
+	}
+
+	@Override
 	public int compareTo(Chat chat) {
 		String primaryKey = chat.getPrimaryKey();
 
@@ -594,36 +564,6 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 		return sb.toString();
 	}
 
-	@Override
-	public String toXmlString() {
-		Map<String, Function<Chat, Object>> attributeGetterFunctions =
-			getAttributeGetterFunctions();
-
-		StringBundler sb = new StringBundler(
-			(5 * attributeGetterFunctions.size()) + 4);
-
-		sb.append("<model><model-name>");
-		sb.append(getModelClassName());
-		sb.append("</model-name>");
-
-		for (Map.Entry<String, Function<Chat, Object>> entry :
-				attributeGetterFunctions.entrySet()) {
-
-			String attributeName = entry.getKey();
-			Function<Chat, Object> attributeGetterFunction = entry.getValue();
-
-			sb.append("<column><column-name>");
-			sb.append(attributeName);
-			sb.append("</column-name><column-value><![CDATA[");
-			sb.append(attributeGetterFunction.apply((Chat)this));
-			sb.append("]]></column-value></column>");
-		}
-
-		sb.append("</model>");
-
-		return sb.toString();
-	}
-
 	private static class EscapedModelProxyProviderFunctionHolder {
 
 		private static final Function<InvocationHandler, Chat>
@@ -641,8 +581,9 @@ public class ChatModelImpl extends BaseModelImpl<Chat> implements ChatModel {
 	private boolean _setModifiedDate;
 
 	public <T> T getColumnValue(String columnName) {
-		Function<Chat, Object> function = _attributeGetterFunctions.get(
-			columnName);
+		Function<Chat, Object> function =
+			AttributeGetterFunctionsHolder._attributeGetterFunctions.get(
+				columnName);
 
 		if (function == null) {
 			throw new IllegalArgumentException(

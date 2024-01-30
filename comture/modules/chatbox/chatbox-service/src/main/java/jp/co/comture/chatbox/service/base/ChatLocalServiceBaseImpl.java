@@ -1,19 +1,11 @@
 /**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * SPDX-FileCopyrightText: (c) 2024 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
  */
 
 package jp.co.comture.chatbox.service.base;
 
+import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -38,8 +30,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
-
-import java.lang.reflect.Field;
 
 import java.util.List;
 
@@ -136,6 +126,18 @@ public abstract class ChatLocalServiceBaseImpl
 	@Override
 	public Chat deleteChat(Chat chat) {
 		return chatPersistence.remove(chat);
+	}
+
+	@Override
+	public <T> T dslQuery(DSLQuery dslQuery) {
+		return chatPersistence.dslQuery(dslQuery);
+	}
+
+	@Override
+	public int dslQueryCount(DSLQuery dslQuery) {
+		Long count = dslQuery(dslQuery);
+
+		return count.intValue();
 	}
 
 	@Override
@@ -243,6 +245,7 @@ public abstract class ChatLocalServiceBaseImpl
 	/**
 	 * @throws PortalException
 	 */
+	@Override
 	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
 		throws PortalException {
 
@@ -256,9 +259,15 @@ public abstract class ChatLocalServiceBaseImpl
 	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
 		throws PortalException {
 
+		if (_log.isWarnEnabled()) {
+			_log.warn(
+				"Implement ChatLocalServiceImpl#deleteChat(Chat) to avoid orphaned data");
+		}
+
 		return chatLocalService.deleteChat((Chat)persistedModel);
 	}
 
+	@Override
 	public BasePersistence<Chat> getBasePersistence() {
 		return chatPersistence;
 	}
@@ -317,7 +326,7 @@ public abstract class ChatLocalServiceBaseImpl
 
 	@Deactivate
 	protected void deactivate() {
-		_setLocalServiceUtilService(null);
+		ChatLocalServiceUtil.setService(null);
 	}
 
 	@Override
@@ -332,7 +341,7 @@ public abstract class ChatLocalServiceBaseImpl
 	public void setAopProxy(Object aopProxy) {
 		chatLocalService = (ChatLocalService)aopProxy;
 
-		_setLocalServiceUtilService(chatLocalService);
+		ChatLocalServiceUtil.setService(chatLocalService);
 	}
 
 	/**
@@ -374,22 +383,6 @@ public abstract class ChatLocalServiceBaseImpl
 		}
 		catch (Exception exception) {
 			throw new SystemException(exception);
-		}
-	}
-
-	private void _setLocalServiceUtilService(
-		ChatLocalService chatLocalService) {
-
-		try {
-			Field field = ChatLocalServiceUtil.class.getDeclaredField(
-				"_service");
-
-			field.setAccessible(true);
-
-			field.set(null, chatLocalService);
-		}
-		catch (ReflectiveOperationException reflectiveOperationException) {
-			throw new RuntimeException(reflectiveOperationException);
 		}
 	}
 
