@@ -38,6 +38,9 @@ export default class ChatMore extends Component {
 				}, deleteSuccess=>{
 					if(deleteSuccess) {
 						this.props.refreshHistoryChats();
+						
+						const {currentChatId, newChat} = this.props;
+						if(chatId == currentChatId) newChat();
 					}
 				}
 			);
@@ -52,7 +55,7 @@ export default class ChatMore extends Component {
 	
 	render(){
 		const {chatId, title, top} = this.state;
-
+		
 		return (
 			<div className="yui3-widget overlay yui3-widget-positioned yui3-widget-modal yui3-widget-stacked overlay-focused chat-more" style={{display:this.state.display, left: "2px", top, zIndex: "5000", height: "90px", width: "170px"}}>
 				<div className="overlay-content yui3-widget-stdmod yui3-widget-content-expanded">

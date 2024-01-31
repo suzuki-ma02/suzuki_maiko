@@ -2,7 +2,6 @@ import React, {Component} from 'react';
 import BotMessage from "./BotMessage";
 import HumanMessage from "./HumanMessage";
 
-
 export default class CardBody extends Component {
 	
 	componentDidUpdate() {
