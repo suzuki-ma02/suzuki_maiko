@@ -51,28 +51,23 @@ export default class ChatMore extends Component {
 	}
 	
 	render(){
-		const {chatId, title, top} = this.state;
+		const {chatId, title, top, display} = this.state;
 
 		return (
-			<div className="yui3-widget overlay yui3-widget-positioned yui3-widget-modal yui3-widget-stacked overlay-focused chat-more" style={{display:this.state.display, left: "2px", top, zIndex: "5000", height: "90px", width: "170px"}}>
-				<div className="overlay-content yui3-widget-stdmod yui3-widget-content-expanded">
-					<div className="yui3-widget-bd" style={{height: "90px"}}>
-						<div className="open lfr-icon-menu-open">
-							<ul className="dropdown-menu dropdown-menu-left-side">
-								<li>
-									<a href="javascript:void(0);" onClick={()=>this.editChatTitle(chatId, title)} className="lfr-icon-item taglib-icon focus edit-chat-btn">
-										<span className="taglib-text-icon">{Liferay.Language.get('edit-chat-title')}</span>
-									</a>
-								</li>
-								<li>
-									<a href="javascript:void(0);" onClick={()=>this.deleteChat(chatId, title)} className="lfr-icon-item taglib-icon">
-										<span className="taglib-text-icon">{Liferay.Language.get('delete-chat')}</span>
-									</a>	
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
+			<div className="dropdown-menu dropdown-menu-indicator-start show chat-more" style={{display, top}}>
+				<ul className="list-unstyled">
+					<li><ul className="list-unstyled"><li>
+						<a className="dropdown-item edit-chat-btn" href="javascript:void(0);" onClick={()=>this.editChatTitle(chatId, title)}>
+							{Liferay.Language.get('edit-chat-title')}
+						</a>
+					</li></ul></li>
+					<li className="dropdown-divider"></li>
+					<li><ul className="list-unstyled"><li>
+						<a className="dropdown-item" href="javascript:void(0);" onClick={()=>this.deleteChat(chatId, title)}>
+							{Liferay.Language.get('delete-chat')}
+						</a>
+					</li></ul></li>
+				</ul>
 			</div>
 		)
 	}

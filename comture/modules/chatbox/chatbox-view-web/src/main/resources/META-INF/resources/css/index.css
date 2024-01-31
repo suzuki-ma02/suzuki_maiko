@@ -172,3 +172,12 @@
 .card-header .history li.edit-chat input {
 	max-width: 90%;
 }
+.card-header .chat-more{
+	min-width: 190px;
+	height: 93px;
+	left: 2px;
+	z-index: 5000;
+}
+.card-header .chat-more a{
+	padding-left: 20px
+}
