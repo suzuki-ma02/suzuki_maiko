@@ -47,8 +47,15 @@ export default class CardHeader extends Component {
 		this.chatMore.displayChatMore(item, top, chatId, title);
 	}
 	
+	newChat() {
+		this.props.newChat();
+	}
+	
 	render(){
-		const {chatTitle, historyChats} = this.props;
+		const {chatTitle, historyChats, currentChatId} = this.props;
+		let displayNewChat = "none";
+		
+		if(currentChatId) displayNewChat = "";
 		
 		return (
 			<div className="card-header d-flex justify-content-between align-items-center p-3">
@@ -56,8 +63,15 @@ export default class CardHeader extends Component {
 					ref={c=>this.chatMore=c}
 					refreshHistoryChats={()=>this.props.refreshHistoryChats()}
 					setEditingItem={(editingItem)=>this.setEditingItem(editingItem)}
+					newChat={()=>this.newChat()}
+					currentChatId={currentChatId}
 				/>
-				<button onClick={()=>this.toggleDrawer()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
+				
+				<div className="top-left-btn">
+					<button onClick={()=>this.toggleDrawer()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
+					<button onClick={()=>this.newChat()} className="btn btn-primary btn-sm" data-mdb-ripple-color="dark" style={{display: displayNewChat}}><i className="icon-plus"></i></button>
+				</div>
+				
 				<div className="drawer p-3 history" ref={c=>this.drawer=c}>
 					<h5>{Liferay.Language.get("chat-history")}</h5>
 					<ol>

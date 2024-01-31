@@ -38,6 +38,9 @@ export default class ChatMore extends Component {
 				}, deleteSuccess=>{
 					if(deleteSuccess) {
 						this.props.refreshHistoryChats();
+						
+						const {currentChatId, newChat} = this.props;
+						if(chatId == currentChatId) newChat();
 					}
 				}
 			);

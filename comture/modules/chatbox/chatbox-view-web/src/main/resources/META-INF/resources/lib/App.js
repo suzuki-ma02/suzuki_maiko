@@ -4,7 +4,6 @@ import CardBody from "./components/CardBody";
 import CardFooter from "./components/CardFooter";
 import CardPrivacy from "./components/CardPrivacy";
 
-let currentChatId = null; 
 export default class App extends Component {
 	
 	constructor(props) {
@@ -12,7 +11,8 @@ export default class App extends Component {
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
 			historyChats: props.historyChats,
-			fromTop: false
+			fromTop: false,
+			currentChatId: null
 		};
 	}
 	
@@ -29,7 +29,7 @@ export default class App extends Component {
 	}
 	
 	sendMessage(content) {
-		const {messages} = this.state;
+		const {messages, currentChatId} = this.state;
 		messages.push({isBot: false, content});
 		this.setState({messages, fromTop: false});
 		let runningChatId = currentChatId;
@@ -44,7 +44,7 @@ export default class App extends Component {
 					}, chatId=>resolve(chatId)
 				);
 			}).then(chatId=>{
-				currentChatId = chatId;
+				this.setState({currentChatId: chatId});
 				runningChatId = chatId;
 				
 				Liferay.Service(
@@ -131,7 +131,7 @@ export default class App extends Component {
 		
 		reader.read().then(function process({done, value}) {
 			if (done) return;
-
+			
 			const lineStrs = decoder.decode(value)
 									.split("\n")
 									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]")
@@ -151,6 +151,8 @@ export default class App extends Component {
 						const {content} = lineJson.choices[0].delta;
 						responseText = responseText.concat(content);
 						messages[lastIndex].content = responseText;
+						
+						const {currentChatId} = _this.state;
 						if(runningChatId == currentChatId) _this.setState({messages, fromTop:false});
 					}
 				}catch(e) {
@@ -194,7 +196,8 @@ export default class App extends Component {
 	}
 
 	openDetail(chatId) {
-		currentChatId = chatId;
+		this.setState({currentChatId: chatId});
+		
 		Liferay.Service(
 			'/comture.message/get-messages',
 			{
@@ -209,9 +212,17 @@ export default class App extends Component {
 		);
 	}
 	
+	newChat() {
+		this.setState({
+			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
+			fromTop: false,
+			currentChatId: null
+		});
+	}
+	
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
-		const {messages, historyChats, fromTop} = this.state;
+		const {messages, historyChats, fromTop, currentChatId} = this.state;
 		
 		return (
 			<div className="chatgpt-div">
@@ -230,6 +241,8 @@ export default class App extends Component {
 									enlargeChat = {()=>this.enlargeChat()}
 									openDetail = {(chatId)=>this.openDetail(chatId)}
 									refreshHistoryChats = {()=>this.refreshHistoryChats()}
+									newChat = {()=>this.newChat()}
+									currentChatId = {currentChatId}
 								/>
 								<CardBody
 									charactorIcon={charactorIcon}

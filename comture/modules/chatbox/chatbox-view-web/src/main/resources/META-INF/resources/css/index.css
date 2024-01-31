@@ -101,6 +101,9 @@
 .chatgpt-div .card-header .top-right-btn {
 	position: flex;
 }
+.chatgpt-div .card-header .top-left-btn {
+	position: flex;
+}
 .chatgpt-div .drawer {
 	position: absolute;
 	top: 0;
