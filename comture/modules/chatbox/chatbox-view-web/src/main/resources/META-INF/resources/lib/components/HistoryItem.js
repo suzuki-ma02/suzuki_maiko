@@ -65,24 +65,30 @@ export default class HistoryItem extends Component {
 	
 	render(){
 		const {hover, edit, chatId, title} = this.state;
+		const {isShowDetail} = this.props;
 		
 		let display = "";
+		let backgroundColor = "#F0F5FF";
 		
 		if(!hover) {
 			display = "none";
 		}
 		
+		if(!isShowDetail) {
+			backgroundColor ="#FFF";
+		}
+		
 		if(edit) {
 			return (
-				<li className="edit-chat">
+				<li className="edit-chat" style={{backgroundColor}}>
 					<div>
-						<input ref={c=>this.input=c} defaultValue={title} autoFocus onKeyDown={(e)=>this.handleKeyDown(e)}></input>
+						<textarea ref={c=>this.textarea=c} defaultValue={title} autoFocus onKeyDown={(e)=>this.handleKeyDown(e)} />
 					</div>
 				</li>
 				)
 		} else {
 			return (
-				<li className="view-chat" onMouseEnter={()=>this.handleMouseEnter()} onMouseLeave={()=>this.handleMouseLeave()}>
+				<li className="view-chat" onMouseEnter={()=>this.handleMouseEnter()} onMouseLeave={()=>this.handleMouseLeave()} style={{backgroundColor}}>
 					<div>
 						<span onClick={()=>this.openDetail(chatId)} title={title}>{title}</span>
 						<span style={{display}} className="three-dot">

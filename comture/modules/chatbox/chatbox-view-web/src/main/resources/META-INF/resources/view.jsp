@@ -20,7 +20,7 @@ const chatApp = main.default(
 		modelName: "<%=modelName %>",
 		chatTitle: "<%=chatTitle %>",
 		charactorIcon: "<%=charactorIcon %>",
-		historyChats: JSON.parse('<%=historyChatsStr %>')
+		historyChats: JSON.parse('<%=historyChatsStr %>'.replaceAll("\n", "\\n"))
 	}
 );
 
@@ -38,10 +38,10 @@ document.addEventListener('click', e=>{
 	}
 	
 	if(!target.closest(".edit-chat-btn") && cardHeader.state.editingItem) {
-		if(!target.closest(".edit-chat input")) {
+		if(!target.closest(".edit-chat textarea")) {
 			const {editingItem} = cardHeader.state;
-			const {input} = editingItem;
-			const {value, defaultValue} = input;
+			const {textarea} = editingItem;
+			const {value, defaultValue} = textarea;
 			
 			if(value && value.trim() != "") {
 				if(value != defaultValue) {
@@ -52,8 +52,8 @@ document.addEventListener('click', e=>{
 				cardHeader.setEditingItem(null);
 			}else {
 				alert(enterChatTitle);
-				input.value = defaultValue;
-				input.focus();
+				textarea.value = defaultValue;
+				textarea.focus();
 			}
 		}
 	}
