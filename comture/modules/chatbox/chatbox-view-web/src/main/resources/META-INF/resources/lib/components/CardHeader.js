@@ -82,6 +82,7 @@ export default class CardHeader extends Component {
 													openDetail={chatId=>this.openDetail(chatId)} 
 													displayChatMore={(item, btnTop, chatId, title)=>this.displayChatMore(item, btnTop, chatId, title)}
 													setEditingItem={(item)=>this.setEditingItem(item)}
+													isShowDetail={chat.chatId==currentChatId}
 												/>)
 					}
 					</ol>
