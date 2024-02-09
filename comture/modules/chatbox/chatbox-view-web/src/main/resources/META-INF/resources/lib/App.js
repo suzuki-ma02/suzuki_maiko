@@ -28,6 +28,19 @@ export default class App extends Component {
 		this.chatPopup.classList.toggle('fullscreen');
 	}
 	
+	caculateTokensFromPrompt(messages, encoding) {
+		let numTokens = 0;
+		for (const message of messages) {
+			numTokens += 4; // every message follows <im_start>{role/name}\n{content}<im_end>\n
+		    for (const [key, value] of Object.entries(message)) {
+		    	numTokens += encoding.encode(value).length;
+		    	if (key === "name") numTokens -= 1; // role is always required and always 1 token
+		    }
+		}
+	  		
+		return numTokens;
+	}
+	
 	sendMessage(content) {
 		const {messages, currentChatId} = this.state;
 		messages.push({isBot: false, content});
@@ -68,21 +81,6 @@ export default class App extends Component {
 	
 	async sendChat(content, runningChatId) {
 		
-		Liferay.Service(
-			'/comture.message/add-message',
-			{
-				chatId: runningChatId,
-				openAiMessageId: null, // TODO 
-				isBot: false,
-				content,
-				token: 5 //TODO
-			}, messageId=>{
-				if(!messageId) console.error();
-				this.refreshHistoryChats();
-			}
-		);
-
-		
 		const {chatGptApiKey, endPoint, modelName} = this.props;
 		
 		// チャットの初期メッセージを定義
@@ -100,6 +98,24 @@ export default class App extends Component {
 				content
 			}
 		];
+		
+		const {encodingForModel} = customElements.get("liferay-custom-element");
+		const encoding = encodingForModel(modelName);
+		const promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
+		
+		Liferay.Service(
+				'/comture.message/add-message',
+				{
+					chatId: runningChatId,
+					openAiMessageId: null, // TODO 
+					isBot: false,
+					content,
+					token: promptTokens
+				}, messageId=>{
+					if(!messageId) console.error();
+					this.refreshHistoryChats();
+				}
+		);
 		
 		// リクエストオプション
 		const requestOptions = {
@@ -131,10 +147,10 @@ export default class App extends Component {
 		
 		reader.read().then(function process({done, value}) {
 			if (done) return;
-			
+
 			const lineStrs = decoder.decode(value)
 									.split("\n")
-									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]")
+									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]");
 			
 			//console.log(lineStrs);
 			
@@ -165,6 +181,9 @@ export default class App extends Component {
 		})
 		.catch(console.error)
 		.finally(()=>{
+			
+			const completionTokens = encoding.encode(responseText).length;
+			
 			Liferay.Service(
 				'/comture.message/add-message',
 				{
@@ -172,7 +191,7 @@ export default class App extends Component {
 					openAiMessageId, //TODO
 					isBot: true,
 					content: responseText,
-					token: 5 //TODO
+					token: completionTokens
 				}, messageId=>{
 					if(!messageId) console.error();
 					this.refreshHistoryChats();
