@@ -3,8 +3,8 @@ import React, {Component} from 'react';
 let historyItem = null;
 export default class ChatMore extends Component {
 	
-	constructor(props) {
-		super(props);
+	constructor() {
+		super();
 		this.state = {
 			display:"none",
 			top:0,
