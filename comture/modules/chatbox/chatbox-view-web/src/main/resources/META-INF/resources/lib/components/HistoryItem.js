@@ -45,6 +45,7 @@ export default class HistoryItem extends Component {
 	
 	handleKeyDown(e) {
 		if(e.keyCode == 13) {
+			event.preventDefault();
 			const {target} = event;
 			const {value, defaultValue} = target;
 			
