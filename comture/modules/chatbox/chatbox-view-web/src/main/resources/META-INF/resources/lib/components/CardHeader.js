@@ -4,8 +4,8 @@ import ChatMore from "./ChatMore";
 
 export default class CardHeader extends Component {
 	
-	constructor(props) {
-		super(props);
+	constructor() {
+		super();
 		this.state = {
 			editingItem: null
 		};

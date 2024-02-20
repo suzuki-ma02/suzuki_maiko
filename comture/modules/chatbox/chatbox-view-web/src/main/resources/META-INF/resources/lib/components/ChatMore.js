@@ -3,8 +3,8 @@ import React, {Component} from 'react';
 let historyItem = null;
 export default class ChatMore extends Component {
 	
-	constructor(props) {
-		super(props);
+	constructor() {
+		super();
 		this.state = {
 			display:"none",
 			top:0,
@@ -54,10 +54,10 @@ export default class ChatMore extends Component {
 	}
 	
 	render(){
-		const {chatId, title, top} = this.state;
-		
+		const {chatId, title, top, display} = this.state;
+
 		return (
-			<div className="yui3-widget overlay yui3-widget-positioned yui3-widget-modal yui3-widget-stacked overlay-focused chat-more" style={{display:this.state.display, left: "2px", top, zIndex: "5000", height: "90px", width: "170px"}}>
+			<div className="yui3-widget overlay yui3-widget-positioned yui3-widget-modal yui3-widget-stacked overlay-focused chat-more" style={{display, left: "2px", top, zIndex: "5000", height: "90px", width: "170px"}}>
 				<div className="overlay-content yui3-widget-stdmod yui3-widget-content-expanded">
 					<div className="yui3-widget-bd" style={{height: "90px"}}>
 						<div className="open lfr-icon-menu-open">
