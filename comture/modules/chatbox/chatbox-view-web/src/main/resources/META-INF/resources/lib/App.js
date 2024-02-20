@@ -40,7 +40,7 @@ export default class App extends Component {
 					'/comture.chat/add-chat',
 					{
 					  userId: themeDisplay.getUserId(),
-					  title: content
+					  title: content.substring(0, 75)
 					}, chatId=>resolve(chatId)
 				);
 			}).then(chatId=>{
@@ -131,10 +131,10 @@ export default class App extends Component {
 		
 		reader.read().then(function process({done, value}) {
 			if (done) return;
-			
+
 			const lineStrs = decoder.decode(value)
 									.split("\n")
-									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]")
+									.filter(line=>line.trim().startsWith("data: ") && line.trim() != "data: [DONE]");
 			
 			//console.log(lineStrs);
 			
