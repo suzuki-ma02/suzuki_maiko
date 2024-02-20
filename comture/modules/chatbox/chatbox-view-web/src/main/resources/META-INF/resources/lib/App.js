@@ -53,7 +53,7 @@ export default class App extends Component {
 					'/comture.chat/add-chat',
 					{
 					  userId: themeDisplay.getUserId(),
-					  title: content
+					  title: content.substring(0, 75)
 					}, chatId=>resolve(chatId)
 				);
 			}).then(chatId=>{
