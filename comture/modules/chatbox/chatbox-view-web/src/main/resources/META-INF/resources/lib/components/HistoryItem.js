@@ -51,11 +51,17 @@ export default class HistoryItem extends Component {
 			
 			if(value && value.trim() != "") {
 				if(value != defaultValue) {
-					this.saveTitle(value);
+					if(value.length > 75) {
+						alert(Liferay.Language.get('please-enter-a-title-within-75-characters'));
+						target.focus();
+					}else {
+						this.saveTitle(value);
+						this.props.setEditingItem(null);
+					}
 				}else {
 					this.setState({edit:false});
+					this.props.setEditingItem(null);
 				}
-				this.props.setEditingItem(null);
 			}else {
 				alert(Liferay.Language.get('please-enter-chat-title'));
 				target.value = defaultValue;
