@@ -50,7 +50,6 @@ export default class HistoryItem extends Component {
 			const {value, defaultValue} = target;
 			
 			if(value && value.trim() != "") {
-				console.log(value.length);
 				if(value != defaultValue) {
 					if(value.length > 75) {
 						alert(Liferay.Language.get('please-enter-a-title-within-75-characters'));
