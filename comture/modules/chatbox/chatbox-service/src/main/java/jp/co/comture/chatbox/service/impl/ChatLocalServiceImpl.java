@@ -48,7 +48,7 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 		String chatId = UUID.randomUUID().toString();
 		Chat chat = this.createChat(chatId);
 		chat.setUserId(userId);
-		chat.setTitle(title);
+		chat.setTitle(title.substring(0, 75));
 		chat.setCreateDate(new Date());
 		
 		return this.addChat(chat).getChatId();
@@ -104,7 +104,7 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 	@Override
 	public boolean editTitle(String chatId, String title) {
 		Chat chat = this.fetchChat(chatId);
-		chat.setTitle(title);
+		chat.setTitle(title.substring(0, 75));
 		this.updateChat(chat);
 		return true;
 	}
