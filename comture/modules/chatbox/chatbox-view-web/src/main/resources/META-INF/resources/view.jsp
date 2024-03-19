@@ -25,6 +25,7 @@ const chatApp = main.default(
 );
 
 const enterChatTitle = '<liferay-ui:message key="please-enter-chat-title" />';
+const exceedCharacters = '<liferay-ui:message key="please-enter-a-title-within-75-characters" />';
 document.addEventListener('click', e=>{
 	const {cardHeader} = chatApp;
 	const {chatMore} = cardHeader;
@@ -45,11 +46,17 @@ document.addEventListener('click', e=>{
 			
 			if(value && value.trim() != "") {
 				if(value != defaultValue) {
-					editingItem.saveTitle(value);
+					if(value.length > 75) {
+						alert(exceedCharacters);
+						textarea.focus();
+					}else {
+						editingItem.saveTitle(value);
+						cardHeader.setEditingItem(null);
+					}
 				}else {
 					editingItem.setState({edit:false});
+					cardHeader.setEditingItem(null);
 				}
-				cardHeader.setEditingItem(null);
 			}else {
 				alert(enterChatTitle);
 				textarea.value = defaultValue;
