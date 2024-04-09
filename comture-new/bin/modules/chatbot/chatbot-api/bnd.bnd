@@ -1,0 +1,10 @@
+Bundle-Name: chatbot-api
+Bundle-SymbolicName: jp.co.comture.chatbot.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	jp.co.comture.chatbot.exception,\
+	jp.co.comture.chatbot.model,\
+	jp.co.comture.chatbot.service,\
+	jp.co.comture.chatbot.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../chatbot-service/service.xml

@@ -1,0 +1,5 @@
+Bundle-Name: chatbot-view-web
+Bundle-SymbolicName: jp.co.comture.chatbot.view.web
+Bundle-Version: 1.0.0
+Export-Package: jp.co.comture.chatbot.view.web.constants
+Web-ContextPath: /chatbot-view-web
