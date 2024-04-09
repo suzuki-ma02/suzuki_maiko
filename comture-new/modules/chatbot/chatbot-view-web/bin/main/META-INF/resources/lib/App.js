@@ -277,7 +277,7 @@ export default class App extends Component {
 	}
 	
 	newChat() {
-		this.chatHeader.setState({isDisplayHistory: "none"});
+		this.chatHeader.setState({displayHistory: "none"});
 		this.setState({
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
 			fromTop: false,

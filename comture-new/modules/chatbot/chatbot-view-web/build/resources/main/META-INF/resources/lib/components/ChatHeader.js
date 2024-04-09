@@ -98,7 +98,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
         _classCallCheck(this, ChatHeader);
         _this = _callSuper(this, ChatHeader);
         _this.state = {
-          isDisplayHistory: 'none'
+          displayHistory: 'none'
         };
         return _this;
       }
@@ -119,7 +119,6 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
           var _event$target = event.target,
               classList = _event$target.classList,
               tagName = _event$target.tagName;
-          console.log(tagName);
           if (classList.contains("card-header") || tagName == "H5") {
             var _event = event,
                 pageX = _event.pageX,
@@ -137,9 +136,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
         value: function openDetail(chatId) {
           this.props.openDetail(chatId);
           this.setState({
-            isDisplayHistory: "none"
+            displayHistory: "none"
           });
-          this.displayHistoryBtn.classList.toggle("display-history");
         }
       }, {
         key: "displayChatMore",
@@ -160,11 +158,10 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
       }, {
         key: "displayHistory",
         value: function displayHistory() {
-          var isDisplayHistory = this.state.isDisplayHistory;
+          var displayHistory = this.state.displayHistory;
           this.setState({
-            isDisplayHistory: isDisplayHistory == "none" ? "" : "none"
+            displayHistory: displayHistory == "none" ? "" : "none"
           });
-          this.displayHistoryBtn.classList.toggle("display-history");
         }
       }, {
         key: "render",
@@ -175,9 +172,11 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
               isFull = _this$props.isFull,
               historyChats = _this$props.historyChats,
               currentChatId = _this$props.currentChatId;
-          var isDisplayHistory = this.state.isDisplayHistory;
+          var displayHistory = this.state.displayHistory;
           var displayNewChat = "none";
+          var displayHistoryClass = "btn btn-primary btn-sm";
           if (currentChatId) displayNewChat = "";
+          if (displayHistory == "") displayHistoryClass += " display-history";
           return (/*#__PURE__*/_react["default"].createElement("div", {
               className: "title card-header d-flex justify-content-between align-items-center p-3",
               onMouseDown: function onMouseDown() {
@@ -192,7 +191,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
               onClick: function onClick() {
                 return _this2.displayHistory();
               },
-              className: "btn btn-primary btn-sm",
+              className: displayHistoryClass,
               ref: function ref(c) {
                 return _this2.displayHistoryBtn = c;
               },
@@ -213,7 +212,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
             })), /*#__PURE__*/_react["default"].createElement("div", {
               className: "dropdown-menu dropdown-menu-indicator-start show chat-history",
               style: {
-                display: isDisplayHistory
+                display: displayHistory
               }
             }, /*#__PURE__*/_react["default"].createElement("ul", {
               className: "list-unstyled",

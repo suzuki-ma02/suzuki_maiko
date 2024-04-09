@@ -13,11 +13,6 @@
             "esModule": true
           }
         },
-        "lib/App2.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
         "lib/components/BotMessage.js": {
           "flags": {
             "esModule": true
@@ -59,51 +54,6 @@
           }
         },
         "lib/components/HumanMessage.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/BotMessage.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/ChatBody.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/ChatChange.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/ChatFooter.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/ChatHeader.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/ChatMore.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/ChatPrivacy.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/HistoryItem.js": {
-          "flags": {
-            "esModule": true
-          }
-        },
-        "lib/components2/HumanMessage.js": {
           "flags": {
             "esModule": true
           }

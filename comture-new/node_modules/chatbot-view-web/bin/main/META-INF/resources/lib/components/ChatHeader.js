@@ -21,7 +21,6 @@ export default class ChatHeader extends Component {
 	
 	handleMoveMouseDown() {
 		const {classList, tagName} = event.target;
-		console.log(tagName);
 		if(classList.contains("card-header") || tagName == "H5") {
 			const {pageX, pageY} = event;
 			this.props.handleMoveMouseDown(pageX, pageY);
@@ -57,13 +56,10 @@ export default class ChatHeader extends Component {
 		const {chatTitle, isFull, historyChats, currentChatId} = this.props;
 		const {displayHistory} = this.state;
 		let displayNewChat = "none";
+		let displayHistoryClass = "btn btn-primary btn-sm";
 		
 		if(currentChatId) displayNewChat = "";
-		
-		if(displayHistory == "none")
-			this.displayHistoryBtn.classList.remove("display-history");
-		else
-			this.displayHistoryBtn.classList.add("display-history");
+		if(displayHistory == "") displayHistoryClass += " display-history";
 			
 		return (
 			<div 
@@ -71,7 +67,7 @@ export default class ChatHeader extends Component {
 				onMouseDown={()=>this.handleMoveMouseDown()}
 			>
 				<div className="dropdown" ref={c=>this.dropdownDiv=c}>
-					<button onClick={()=>this.displayHistory()} className="btn btn-primary btn-sm" ref={c=>this.displayHistoryBtn=c} data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
+					<button onClick={()=>this.displayHistory()} className={displayHistoryClass} ref={c=>this.displayHistoryBtn=c} data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
 					<button onClick={()=>this.newChat()} className="addChat btn btn-primary btn-sm" data-mdb-ripple-color="dark" style={{display: displayNewChat}}><i className="icon-plus"></i></button>
 					
 					<div className="dropdown-menu dropdown-menu-indicator-start show chat-history" style={{display: displayHistory}}>

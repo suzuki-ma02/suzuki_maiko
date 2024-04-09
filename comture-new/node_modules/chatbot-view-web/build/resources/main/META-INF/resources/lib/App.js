@@ -645,9 +645,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         key: "newChat",
         value: function newChat() {
           this.chatHeader.setState({
-            isDisplayHistory: "none"
+            displayHistory: "none"
           });
-          this.chatHeader.displayHistoryBtn.classList.toggle("display-history");
           this.setState({
             messages: [{
               isBot: true,
