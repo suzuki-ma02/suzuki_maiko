@@ -1,0 +1,58 @@
+jp/co/comture/chatbot/service/ChatServiceUtil.java
+ jp.co.comture.chatbot.service.ChatServiceUtil
+jp/co/comture/chatbot/service/persistence/ChatPersistence.java
+ jp.co.comture.chatbot.service.persistence.ChatPersistence
+jp/co/comture/chatbot/service/ChatLocalServiceUtil.java
+ jp.co.comture.chatbot.service.ChatLocalServiceUtil
+jp/co/comture/chatbot/model/customize/ReturnChat.java
+ jp.co.comture.chatbot.model.customize.ReturnChat
+jp/co/comture/chatbot/model/MessageTable.java
+ jp.co.comture.chatbot.model.MessageTable
+jp/co/comture/chatbot/model/ChatWrapper.java
+ jp.co.comture.chatbot.model.ChatWrapper
+jp/co/comture/chatbot/model/ChatTable.java
+ jp.co.comture.chatbot.model.ChatTable
+jp/co/comture/chatbot/service/MessageLocalServiceWrapper.java
+ jp.co.comture.chatbot.service.MessageLocalServiceWrapper
+jp/co/comture/chatbot/service/ChatLocalServiceWrapper.java
+ jp.co.comture.chatbot.service.ChatLocalServiceWrapper
+jp/co/comture/chatbot/service/MessageServiceWrapper.java
+ jp.co.comture.chatbot.service.MessageServiceWrapper
+jp/co/comture/chatbot/service/MessageServiceUtil.java
+ jp.co.comture.chatbot.service.MessageServiceUtil
+jp/co/comture/chatbot/exception/NoSuchChatException.java
+ jp.co.comture.chatbot.exception.NoSuchChatException
+jp/co/comture/chatbot/model/Message.java
+ jp.co.comture.chatbot.model.Message
+ jp.co.comture.chatbot.model.Message$1
+jp/co/comture/chatbot/model/ChatModel.java
+ jp.co.comture.chatbot.model.ChatModel
+jp/co/comture/chatbot/exception/NoSuchMessageException.java
+ jp.co.comture.chatbot.exception.NoSuchMessageException
+jp/co/comture/chatbot/service/MessageLocalServiceUtil.java
+ jp.co.comture.chatbot.service.MessageLocalServiceUtil
+jp/co/comture/chatbot/model/Chat.java
+ jp.co.comture.chatbot.model.Chat
+ jp.co.comture.chatbot.model.Chat$1
+jp/co/comture/chatbot/service/persistence/ChatUtil.java
+ jp.co.comture.chatbot.service.persistence.ChatUtil
+jp/co/comture/chatbot/service/ChatService.java
+ jp.co.comture.chatbot.service.ChatService
+jp/co/comture/chatbot/service/MessageService.java
+ jp.co.comture.chatbot.service.MessageService
+jp/co/comture/chatbot/service/ChatServiceWrapper.java
+ jp.co.comture.chatbot.service.ChatServiceWrapper
+jp/co/comture/chatbot/model/MessageWrapper.java
+ jp.co.comture.chatbot.model.MessageWrapper
+jp/co/comture/chatbot/service/persistence/MessagePersistence.java
+ jp.co.comture.chatbot.service.persistence.MessagePersistence
+jp/co/comture/chatbot/service/MessageLocalService.java
+ jp.co.comture.chatbot.service.MessageLocalService
+jp/co/comture/chatbot/service/persistence/MessageUtil.java
+ jp.co.comture.chatbot.service.persistence.MessageUtil
+jp/co/comture/chatbot/model/customize/ReturnMessage.java
+ jp.co.comture.chatbot.model.customize.ReturnMessage
+jp/co/comture/chatbot/model/MessageModel.java
+ jp.co.comture.chatbot.model.MessageModel
+jp/co/comture/chatbot/service/ChatLocalService.java
+ jp.co.comture.chatbot.service.ChatLocalService

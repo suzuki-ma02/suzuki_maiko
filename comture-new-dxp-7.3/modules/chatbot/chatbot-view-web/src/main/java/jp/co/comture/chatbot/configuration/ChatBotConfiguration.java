@@ -1,0 +1,70 @@
+/**
+ * Copyright 2000-present Liferay, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package jp.co.comture.chatbot.configuration;
+
+import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition;
+import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClassDefinition.Scope;
+
+import aQute.bnd.annotation.metatype.Meta;
+import aQute.bnd.annotation.metatype.Meta.Type;
+import jp.co.comture.chatbot.configuration.constants.ConfigConstants;
+
+/**
+ * @author Liferay
+ */
+@ExtendedObjectClassDefinition(category = "comture-chatbox", scope = Scope.SYSTEM)
+@Meta.OCD(
+	id = "jp.co.comture.chatbot.configuration.ChatBotConfiguration",
+	name = "chat-gpt-configuration"
+)
+public interface ChatBotConfiguration {
+
+	@Meta.AD(
+		name = "chat-gpt-api-key",
+		type = Type.Password,
+		required = false
+	)
+	public String chatGptApiKey();
+
+	@Meta.AD(
+		name = "chat-gpt-endo-point",
+		deflt = ConfigConstants.endPointDefault,
+		required = false
+	)
+	public String endPoint();
+
+	@Meta.AD(
+		name = "chat-gpt-model-name",
+		deflt = ConfigConstants.modelNameDefault,
+		required = false
+	)
+	public String modelName();
+	
+	@Meta.AD(
+			name = "chat-title",
+			deflt = ConfigConstants.chatTitleDefault,
+			required = false
+	)
+	public String chatTitle();
+	
+	@Meta.AD(
+		name = "charactor-icon",
+		deflt = ConfigConstants.charactorIconDefault,
+		required = false
+	)
+	public String charactorIcon();
+}

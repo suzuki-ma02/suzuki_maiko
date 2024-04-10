@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:chatbot:chatbot-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.dxp.api"
+}
+
+buildService {
+	apiDir = "../chatbot-api/src/main/java"
+}
+
+group = "jp.co.comture.chatbot"

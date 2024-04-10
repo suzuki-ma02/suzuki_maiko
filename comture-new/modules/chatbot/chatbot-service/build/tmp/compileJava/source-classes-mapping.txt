@@ -1,0 +1,50 @@
+jp/co/comture/chatbot/service/http/MessageServiceHttp.java
+ jp.co.comture.chatbot.service.http.MessageServiceHttp
+jp/co/comture/chatbot/model/impl/MessageModelImpl.java
+ jp.co.comture.chatbot.model.impl.MessageModelImpl
+ jp.co.comture.chatbot.model.impl.MessageModelImpl$EscapedModelProxyProviderFunctionHolder
+jp/co/comture/chatbot/service/impl/ChatLocalServiceImpl.java
+ jp.co.comture.chatbot.service.impl.ChatLocalServiceImpl
+jp/co/comture/chatbot/service/impl/MessageLocalServiceImpl.java
+ jp.co.comture.chatbot.service.impl.MessageLocalServiceImpl
+jp/co/comture/chatbot/service/base/ChatLocalServiceBaseImpl.java
+ jp.co.comture.chatbot.service.base.ChatLocalServiceBaseImpl
+jp/co/comture/chatbot/service/impl/MessageServiceImpl.java
+ jp.co.comture.chatbot.service.impl.MessageServiceImpl
+jp/co/comture/chatbot/service/impl/ChatServiceImpl.java
+ jp.co.comture.chatbot.service.impl.ChatServiceImpl
+jp/co/comture/chatbot/service/persistence/impl/constants/ComturePersistenceConstants.java
+ jp.co.comture.chatbot.service.persistence.impl.constants.ComturePersistenceConstants
+jp/co/comture/chatbot/service/persistence/impl/ChatPersistenceImpl.java
+ jp.co.comture.chatbot.service.persistence.impl.ChatPersistenceImpl
+jp/co/comture/chatbot/service/persistence/impl/MessageModelArgumentsResolver.java
+ jp.co.comture.chatbot.service.persistence.impl.MessageModelArgumentsResolver
+jp/co/comture/chatbot/model/impl/ChatImpl.java
+ jp.co.comture.chatbot.model.impl.ChatImpl
+jp/co/comture/chatbot/service/persistence/impl/ChatModelArgumentsResolver.java
+ jp.co.comture.chatbot.service.persistence.impl.ChatModelArgumentsResolver
+jp/co/comture/chatbot/service/base/MessageLocalServiceBaseImpl.java
+ jp.co.comture.chatbot.service.base.MessageLocalServiceBaseImpl
+jp/co/comture/chatbot/service/persistence/impl/MessagePersistenceImpl.java
+ jp.co.comture.chatbot.service.persistence.impl.MessagePersistenceImpl
+jp/co/comture/chatbot/model/impl/MessageCacheModel.java
+ jp.co.comture.chatbot.model.impl.MessageCacheModel
+jp/co/comture/chatbot/model/impl/ChatModelImpl.java
+ jp.co.comture.chatbot.model.impl.ChatModelImpl
+ jp.co.comture.chatbot.model.impl.ChatModelImpl$EscapedModelProxyProviderFunctionHolder
+jp/co/comture/chatbot/model/impl/MessageImpl.java
+ jp.co.comture.chatbot.model.impl.MessageImpl
+jp/co/comture/chatbot/model/impl/MessageBaseImpl.java
+ jp.co.comture.chatbot.model.impl.MessageBaseImpl
+jp/co/comture/chatbot/service/base/ChatServiceBaseImpl.java
+ jp.co.comture.chatbot.service.base.ChatServiceBaseImpl
+jp/co/comture/chatbot/constants/Constants.java
+ jp.co.comture.chatbot.constants.Constants
+jp/co/comture/chatbot/service/base/MessageServiceBaseImpl.java
+ jp.co.comture.chatbot.service.base.MessageServiceBaseImpl
+jp/co/comture/chatbot/model/impl/ChatCacheModel.java
+ jp.co.comture.chatbot.model.impl.ChatCacheModel
+jp/co/comture/chatbot/model/impl/ChatBaseImpl.java
+ jp.co.comture.chatbot.model.impl.ChatBaseImpl
+jp/co/comture/chatbot/service/http/ChatServiceHttp.java
+ jp.co.comture.chatbot.service.http.ChatServiceHttp

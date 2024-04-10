@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.3.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_3_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="jp.co.comture.chatbot">
+	<namespace>Comture</namespace>
+	<entity table="ai_chat" local-service="true" name="Chat" remote-service="true" uuid="false" cache-enabled="false">
+		<column name="chatId" primary="true" type="String" />
+		<column name="userId" type="long" />
+		<column name="title" type="String" />
+		<column name="sortNumber" type="int" />
+		<column name="createDate" type="Date" />
+		<column name="modifiedDate" type="Date" />
+	</entity>
+	<entity table="ai_message" local-service="true" name="Message" remote-service="true" uuid="false" cache-enabled="false">
+		<column name="messageId" primary="true" type="String" />
+		<column name="openAiMessageId" type="String" />
+		<column name="chatId" type="String" />
+		<column name="isBot" type="Boolean" />
+		<column name="content" type="String"  />
+		<column name="token" type="double" />
+		<column name="createDate" type="Date" />
+	</entity>
+</service-builder>
