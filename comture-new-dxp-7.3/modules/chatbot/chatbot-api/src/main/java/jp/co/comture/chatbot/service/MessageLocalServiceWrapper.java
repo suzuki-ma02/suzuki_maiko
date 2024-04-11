@@ -48,11 +48,11 @@ public class MessageLocalServiceWrapper
 	}
 
 	@Override
-	public String addMessage(
+	public String addMessageNew(
 		String chatId, String openAiMessageId, boolean isBot, String content,
 		double token) {
 
-		return _messageLocalService.addMessage(
+		return _messageLocalService.addMessageNew(
 			chatId, openAiMessageId, isBot, content, token);
 	}
 
@@ -250,11 +250,6 @@ public class MessageLocalServiceWrapper
 		return _messageLocalService.getMessages(start, end);
 	}
 
-	@Override
-	public String getMessages(String chatId) {
-		return _messageLocalService.getMessages(chatId);
-	}
-
 	/**
 	 * Returns the number of messages.
 	 *
@@ -263,6 +258,11 @@ public class MessageLocalServiceWrapper
 	@Override
 	public int getMessagesCount() {
 		return _messageLocalService.getMessagesCount();
+	}
+
+	@Override
+	public String getMessagesNew(String chatId) {
+		return _messageLocalService.getMessagesNew(chatId);
 	}
 
 	/**

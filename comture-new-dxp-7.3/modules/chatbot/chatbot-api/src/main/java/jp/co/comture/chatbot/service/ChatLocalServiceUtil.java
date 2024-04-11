@@ -59,8 +59,8 @@ public class ChatLocalServiceUtil {
 		return getService().addChat(chat);
 	}
 
-	public static String addChat(long userId, String title) {
-		return getService().addChat(userId, title);
+	public static String addChatNew(long userId, String title) {
+		return getService().addChatNew(userId, title);
 	}
 
 	/**
@@ -112,8 +112,8 @@ public class ChatLocalServiceUtil {
 		return getService().deleteChat(chatId);
 	}
 
-	public static boolean deleteChatAndMessages(String chatId) {
-		return getService().deleteChatAndMessages(chatId);
+	public static boolean deleteChatAndMessagesNew(String chatId) {
+		return getService().deleteChatAndMessagesNew(chatId);
 	}
 
 	/**
@@ -203,8 +203,8 @@ public class ChatLocalServiceUtil {
 		return getService().dynamicQueryCount(dynamicQuery, projection);
 	}
 
-	public static boolean editTitle(String chatId, String title) {
-		return getService().editTitle(chatId, title);
+	public static boolean editTitleNew(String chatId, String title) {
+		return getService().editTitleNew(chatId, title);
 	}
 
 	public static Chat fetchChat(String chatId) {
@@ -246,8 +246,8 @@ public class ChatLocalServiceUtil {
 		return getService().getChatsCount();
 	}
 
-	public static String getHistoryChats(long userId) {
-		return getService().getHistoryChats(userId);
+	public static String getHistoryChatsNew(long userId) {
+		return getService().getHistoryChatsNew(userId);
 	}
 
 	/**
@@ -282,10 +282,10 @@ public class ChatLocalServiceUtil {
 		return getService().updateChat(chat);
 	}
 
-	public static boolean updateSortNumber(
+	public static boolean updateSortNumberNew(
 		List<String> sortChatIdList, long userId) {
 
-		return getService().updateSortNumber(sortChatIdList, userId);
+		return getService().updateSortNumberNew(sortChatIdList, userId);
 	}
 
 	public static ChatLocalService getService() {

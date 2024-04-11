@@ -34,7 +34,7 @@ export default class ChatMore extends Component {
 		if(isConfirm) {
 			this.hideChatMore();
 			Liferay.Service(
-				'/comture.chat/delete-chat-and-messages',
+				'/comture.chat/delete-chat-and-messages-new',
 				{
 					chatId
 				}, deleteSuccess=>{

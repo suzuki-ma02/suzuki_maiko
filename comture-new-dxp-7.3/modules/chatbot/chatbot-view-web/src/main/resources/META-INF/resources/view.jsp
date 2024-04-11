@@ -83,7 +83,7 @@ new Sortable(historySort, {
 		let sortChatIdList = $(e.to).find( "li.sort-info" ).map((index, li) => li.dataset.chatId).get();
 		
 		Liferay.Service(
-			'/comture.chat/update-sort-number',
+			'/comture.chat/update-sort-number-new',
 			{
 			    sortChatIdList
 			}

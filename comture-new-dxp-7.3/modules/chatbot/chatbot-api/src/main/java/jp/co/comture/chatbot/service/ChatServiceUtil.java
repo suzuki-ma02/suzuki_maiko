@@ -35,20 +35,20 @@ public class ChatServiceUtil {
 	 *
 	 * Never modify this class directly. Add custom service methods to <code>jp.co.comture.chatbot.service.impl.ChatServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
 	 */
-	public static String addChat(long userId, String title) {
-		return getService().addChat(userId, title);
+	public static String addChatNew(long userId, String title) {
+		return getService().addChatNew(userId, title);
 	}
 
-	public static boolean deleteChatAndMessages(String chatId) {
-		return getService().deleteChatAndMessages(chatId);
+	public static boolean deleteChatAndMessagesNew(String chatId) {
+		return getService().deleteChatAndMessagesNew(chatId);
 	}
 
-	public static boolean editTitle(String chatId, String title) {
-		return getService().editTitle(chatId, title);
+	public static boolean editTitleNew(String chatId, String title) {
+		return getService().editTitleNew(chatId, title);
 	}
 
-	public static String getHistoryChats(long userId) {
-		return getService().getHistoryChats(userId);
+	public static String getHistoryChatsNew(long userId) {
+		return getService().getHistoryChatsNew(userId);
 	}
 
 	/**
@@ -60,11 +60,11 @@ public class ChatServiceUtil {
 		return getService().getOSGiServiceIdentifier();
 	}
 
-	public static boolean updateSortNumber(
+	public static boolean updateSortNumberNew(
 		List<String> sortChatIdList,
 		com.liferay.portal.kernel.service.ServiceContext serviceContext) {
 
-		return getService().updateSortNumber(sortChatIdList, serviceContext);
+		return getService().updateSortNumberNew(sortChatIdList, serviceContext);
 	}
 
 	public static ChatService getService() {

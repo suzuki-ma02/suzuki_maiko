@@ -64,13 +64,13 @@ import jp.co.comture.chatbot.service.MessageServiceUtil;
 @Deprecated
 public class MessageServiceSoap {
 
-	public static String addMessage(
+	public static String addMessageNew(
 			String chatId, String openAiMessageId, boolean isBot,
 			String content, double token)
 		throws RemoteException {
 
 		try {
-			String returnValue = MessageServiceUtil.addMessage(
+			String returnValue = MessageServiceUtil.addMessageNew(
 				chatId, openAiMessageId, isBot, content, token);
 
 			return returnValue;
@@ -82,9 +82,9 @@ public class MessageServiceSoap {
 		}
 	}
 
-	public static String getMessages(String chatId) throws RemoteException {
+	public static String getMessagesNew(String chatId) throws RemoteException {
 		try {
-			String returnValue = MessageServiceUtil.getMessages(chatId);
+			String returnValue = MessageServiceUtil.getMessagesNew(chatId);
 
 			return returnValue;
 		}

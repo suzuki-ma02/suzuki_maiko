@@ -64,11 +64,11 @@ import jp.co.comture.chatbot.service.ChatServiceUtil;
 @Deprecated
 public class ChatServiceSoap {
 
-	public static String addChat(long userId, String title)
+	public static String addChatNew(long userId, String title)
 		throws RemoteException {
 
 		try {
-			String returnValue = ChatServiceUtil.addChat(userId, title);
+			String returnValue = ChatServiceUtil.addChatNew(userId, title);
 
 			return returnValue;
 		}
@@ -79,24 +79,11 @@ public class ChatServiceSoap {
 		}
 	}
 
-	public static String getHistoryChats(long userId) throws RemoteException {
-		try {
-			String returnValue = ChatServiceUtil.getHistoryChats(userId);
-
-			return returnValue;
-		}
-		catch (Exception exception) {
-			_log.error(exception, exception);
-
-			throw new RemoteException(exception.getMessage());
-		}
-	}
-
-	public static boolean deleteChatAndMessages(String chatId)
+	public static String getHistoryChatsNew(long userId)
 		throws RemoteException {
 
 		try {
-			boolean returnValue = ChatServiceUtil.deleteChatAndMessages(chatId);
+			String returnValue = ChatServiceUtil.getHistoryChatsNew(userId);
 
 			return returnValue;
 		}
@@ -107,11 +94,12 @@ public class ChatServiceSoap {
 		}
 	}
 
-	public static boolean editTitle(String chatId, String title)
+	public static boolean deleteChatAndMessagesNew(String chatId)
 		throws RemoteException {
 
 		try {
-			boolean returnValue = ChatServiceUtil.editTitle(chatId, title);
+			boolean returnValue = ChatServiceUtil.deleteChatAndMessagesNew(
+				chatId);
 
 			return returnValue;
 		}
@@ -122,13 +110,28 @@ public class ChatServiceSoap {
 		}
 	}
 
-	public static boolean updateSortNumber(
+	public static boolean editTitleNew(String chatId, String title)
+		throws RemoteException {
+
+		try {
+			boolean returnValue = ChatServiceUtil.editTitleNew(chatId, title);
+
+			return returnValue;
+		}
+		catch (Exception exception) {
+			_log.error(exception, exception);
+
+			throw new RemoteException(exception.getMessage());
+		}
+	}
+
+	public static boolean updateSortNumberNew(
 			java.util.List<String> sortChatIdList,
 			com.liferay.portal.kernel.service.ServiceContext serviceContext)
 		throws RemoteException {
 
 		try {
-			boolean returnValue = ChatServiceUtil.updateSortNumber(
+			boolean returnValue = ChatServiceUtil.updateSortNumberNew(
 				sortChatIdList, serviceContext);
 
 			return returnValue;

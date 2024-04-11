@@ -48,8 +48,8 @@ public class ChatLocalServiceWrapper
 	}
 
 	@Override
-	public String addChat(long userId, String title) {
-		return _chatLocalService.addChat(userId, title);
+	public String addChatNew(long userId, String title) {
+		return _chatLocalService.addChatNew(userId, title);
 	}
 
 	/**
@@ -110,8 +110,8 @@ public class ChatLocalServiceWrapper
 	}
 
 	@Override
-	public boolean deleteChatAndMessages(String chatId) {
-		return _chatLocalService.deleteChatAndMessages(chatId);
+	public boolean deleteChatAndMessagesNew(String chatId) {
+		return _chatLocalService.deleteChatAndMessagesNew(chatId);
 	}
 
 	/**
@@ -215,8 +215,8 @@ public class ChatLocalServiceWrapper
 	}
 
 	@Override
-	public boolean editTitle(String chatId, String title) {
-		return _chatLocalService.editTitle(chatId, title);
+	public boolean editTitleNew(String chatId, String title) {
+		return _chatLocalService.editTitleNew(chatId, title);
 	}
 
 	@Override
@@ -267,8 +267,8 @@ public class ChatLocalServiceWrapper
 	}
 
 	@Override
-	public String getHistoryChats(long userId) {
-		return _chatLocalService.getHistoryChats(userId);
+	public String getHistoryChatsNew(long userId) {
+		return _chatLocalService.getHistoryChatsNew(userId);
 	}
 
 	/**
@@ -310,10 +310,10 @@ public class ChatLocalServiceWrapper
 	}
 
 	@Override
-	public boolean updateSortNumber(
+	public boolean updateSortNumberNew(
 		java.util.List<String> sortChatIdList, long userId) {
 
-		return _chatLocalService.updateSortNumber(sortChatIdList, userId);
+		return _chatLocalService.updateSortNumberNew(sortChatIdList, userId);
 	}
 
 	@Override

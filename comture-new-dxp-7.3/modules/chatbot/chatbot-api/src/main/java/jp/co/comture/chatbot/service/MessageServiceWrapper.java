@@ -31,17 +31,17 @@ public class MessageServiceWrapper
 	}
 
 	@Override
-	public String addMessage(
+	public String addMessageNew(
 		String chatId, String openAiMessageId, boolean isBot, String content,
 		double token) {
 
-		return _messageService.addMessage(
+		return _messageService.addMessageNew(
 			chatId, openAiMessageId, isBot, content, token);
 	}
 
 	@Override
-	public String getMessages(String chatId) {
-		return _messageService.getMessages(chatId);
+	public String getMessagesNew(String chatId) {
+		return _messageService.getMessagesNew(chatId);
 	}
 
 	/**

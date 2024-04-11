@@ -83,7 +83,7 @@ export default class App extends Component {
 		if(!runningChatId) {
 			new Promise((resolve, reject)=>{
 				Liferay.Service(
-					'/comture.chat/add-chat',
+					'/comture.chat/add-chat-new',
 					{
 					  userId: themeDisplay.getUserId(),
 					  title: content
@@ -94,7 +94,7 @@ export default class App extends Component {
 				runningChatId = chatId;
 				
 				Liferay.Service(
-					'/comture.message/add-message',
+					'/comture.message/add-message-new',
 					{
 						chatId,
 						openAiMessageId: 0,
@@ -133,7 +133,7 @@ export default class App extends Component {
 		];
 		
 		Liferay.Service(
-				'/comture.message/add-message',
+				'/comture.message/add-message-new',
 				{
 					chatId: runningChatId,
 					openAiMessageId: null, // TODO 
@@ -210,7 +210,7 @@ export default class App extends Component {
 		.catch(console.error)
 		.finally(()=>{			
 			Liferay.Service(
-				'/comture.message/add-message',
+				'/comture.message/add-message-new',
 				{
 					chatId: runningChatId,
 					openAiMessageId, //TODO
@@ -227,7 +227,7 @@ export default class App extends Component {
 	
 	refreshHistoryChats() {
 		Liferay.Service(
-			'/comture.chat/get-history-chats',
+			'/comture.chat/get-history-chats-new',
 			{
 				userId: themeDisplay.getUserId()
 			}, historyChatsStr=>{
@@ -243,7 +243,7 @@ export default class App extends Component {
 		this.setState({currentChatId: chatId});
 		
 		Liferay.Service(
-			'/comture.message/get-messages',
+			'/comture.message/get-messages-new',
 			{
 				chatId
 			},messagesStr=>{

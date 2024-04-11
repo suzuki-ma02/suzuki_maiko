@@ -47,7 +47,7 @@ public class MessageLocalServiceImpl extends MessageLocalServiceBaseImpl {
 	protected ChatLocalService chatLocalService;
 	
 	@Override
-	public String addMessage(String chatId, String openAiMessageId, boolean isBot, String content, double token) {
+	public String addMessageNew(String chatId, String openAiMessageId, boolean isBot, String content, double token) {
 		String messageId = UUID.randomUUID().toString();
 		Message message = this.createMessage(messageId);
 		message.setChatId(chatId);
@@ -65,7 +65,7 @@ public class MessageLocalServiceImpl extends MessageLocalServiceBaseImpl {
 	}
 	
 	@Override
-	public String getMessages(String chatId) {
+	public String getMessagesNew(String chatId) {
 		
 		DynamicQuery dynamicQuery = this.dynamicQuery();
 		dynamicQuery.add(PropertyFactoryUtil.forName(Constants.COLUMN_CHAT_ID).eq(chatId));
