@@ -1,8 +1,0 @@
-jp/co/comture/chatbot/configuration/constants/ConfigConstants.java
- jp.co.comture.chatbot.configuration.constants.ConfigConstants
-jp/co/comture/chatbot/configuration/ChatBotConfiguration.java
- jp.co.comture.chatbot.configuration.ChatBotConfiguration
-jp/co/comture/chatbot/view/web/portlet/ChatBotPortlet.java
- jp.co.comture.chatbot.view.web.portlet.ChatBotPortlet
-jp/co/comture/chatbot/view/web/constants/ChatBotPortletKeys.java
- jp.co.comture.chatbot.view.web.constants.ChatBotPortletKeys

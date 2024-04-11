@@ -22,7 +22,7 @@ import java.sql.Types;
 import java.util.Date;
 
 /**
- * The table class for the &quot;ai_chat&quot; database table.
+ * The table class for the &quot;ai_chat_new&quot; database table.
  *
  * @author Brian Wing Shun Chan
  * @see Chat
@@ -46,7 +46,7 @@ public class ChatTable extends BaseTable<ChatTable> {
 		"modifiedDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
 	private ChatTable() {
-		super("ai_chat", ChatTable::new);
+		super("ai_chat_new", ChatTable::new);
 	}
 
 }

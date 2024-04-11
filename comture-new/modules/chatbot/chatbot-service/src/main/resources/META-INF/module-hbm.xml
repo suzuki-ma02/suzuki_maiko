@@ -4,7 +4,7 @@
 <hibernate-mapping auto-import="false" default-lazy="false">
 	<import class="jp.co.comture.chatbot.model.Chat" />
 	<import class="jp.co.comture.chatbot.model.Message" />
-	<class name="jp.co.comture.chatbot.model.impl.ChatImpl" table="ai_chat">
+	<class name="jp.co.comture.chatbot.model.impl.ChatImpl" table="ai_chat_new">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="chatId" type="java.lang.String">
 			<generator class="assigned" />
 		</id>
@@ -14,7 +14,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="createDate" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="modifiedDate" type="org.hibernate.type.TimestampType" />
 	</class>
-	<class name="jp.co.comture.chatbot.model.impl.MessageImpl" table="ai_message">
+	<class name="jp.co.comture.chatbot.model.impl.MessageImpl" table="ai_message_new">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="messageId" type="java.lang.String">
 			<generator class="assigned" />
 		</id>

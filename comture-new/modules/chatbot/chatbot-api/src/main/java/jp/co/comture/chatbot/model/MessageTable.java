@@ -22,7 +22,7 @@ import java.sql.Types;
 import java.util.Date;
 
 /**
- * The table class for the &quot;ai_message&quot; database table.
+ * The table class for the &quot;ai_message_new&quot; database table.
  *
  * @author Brian Wing Shun Chan
  * @see Message
@@ -48,7 +48,7 @@ public class MessageTable extends BaseTable<MessageTable> {
 		"createDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
 	private MessageTable() {
-		super("ai_message", MessageTable::new);
+		super("ai_message_new", MessageTable::new);
 	}
 
 }
