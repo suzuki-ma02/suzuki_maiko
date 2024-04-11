@@ -1,4 +1,4 @@
-create table ai_chat (
+create table ai_chat_new (
 	chatId VARCHAR(75) not null primary key,
 	userId LONG,
 	title VARCHAR(75) null,
@@ -6,8 +6,7 @@ create table ai_chat (
 	createDate DATE null,
 	modifiedDate DATE null
 );
-
-create table ai_message (
+create table ai_message_new (
 	messageId VARCHAR(75) not null primary key,
 	openAiMessageId VARCHAR(75) null,
 	chatId VARCHAR(75) null,
