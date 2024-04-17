@@ -48,12 +48,12 @@ public interface MessageService extends BaseService {
 	 *
 	 * Never modify this interface directly. Add custom service methods to <code>jp.co.comture.chatbot.service.impl.MessageServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the message remote service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link MessageServiceUtil} if injection and service tracking are not available.
 	 */
-	public String addMessage(
+	public String addMessageNew(
 		String chatId, String openAiMessageId, boolean isBot, String content,
 		double token);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public String getMessages(String chatId);
+	public String getMessagesNew(String chatId);
 
 	/**
 	 * Returns the OSGi service identifier.

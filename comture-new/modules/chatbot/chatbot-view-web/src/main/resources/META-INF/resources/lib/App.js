@@ -11,7 +11,6 @@ export default class App extends Component {
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
 			historyChats: props.historyChats,
-			fromTop: false,
 			currentChatId: null,
 			isFull: false,
 			isDrag: false,
@@ -89,14 +88,16 @@ export default class App extends Component {
 	
 	sendMessage(content) {
 		const {messages, currentChatId} = this.state;
+		const {chatArea} = this.chatBody;
 		messages.push({isBot: false, content});
-		this.setState({messages, fromTop: false});
+		this.setState({messages});
+		chatArea.scrollTop = chatArea.scrollHeight;
 		let runningChatId = currentChatId;
 		
 		if(!runningChatId) {
 			new Promise((resolve, reject)=>{
 				Liferay.Service(
-					'/comture.chat/add-chat',
+					'/comture.chat/add-chat-new',
 					{
 					  userId: themeDisplay.getUserId(),
 					  title: content
@@ -107,7 +108,7 @@ export default class App extends Component {
 				runningChatId = chatId;
 				
 				Liferay.Service(
-					'/comture.message/add-message',
+					'/comture.message/add-message-new',
 					{
 						chatId,
 						openAiMessageId: 0,
@@ -150,7 +151,7 @@ export default class App extends Component {
 		const promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
 		
 		Liferay.Service(
-				'/comture.message/add-message',
+				'/comture.message/add-message-new',
 				{
 					chatId: runningChatId,
 					openAiMessageId: null, // TODO 
@@ -189,6 +190,7 @@ export default class App extends Component {
 		const {messages} = this.state;
 		messages.push({isBot: true});
 		const lastIndex = messages.length - 1;
+		const {chatArea} = this.chatBody;
 		
 		reader.read().then(function process({done, value}) {
 			if (done) return;
@@ -214,7 +216,10 @@ export default class App extends Component {
 						messages[lastIndex].content = responseText;
 						
 						const {currentChatId} = _this.state;
-						if(runningChatId == currentChatId) _this.setState({messages, fromTop:false});
+						if(runningChatId == currentChatId) {
+							_this.setState({messages});
+							chatArea.scrollTop = chatArea.scrollHeight;
+						}
 					}
 				}catch(e) {
 					console.error(e);
@@ -230,7 +235,7 @@ export default class App extends Component {
 			const completionTokens = encoding.encode(responseText).length;
 			
 			Liferay.Service(
-				'/comture.message/add-message',
+				'/comture.message/add-message-new',
 				{
 					chatId: runningChatId,
 					openAiMessageId, //TODO
@@ -247,7 +252,7 @@ export default class App extends Component {
 	
 	refreshHistoryChats() {
 		Liferay.Service(
-			'/comture.chat/get-history-chats',
+			'/comture.chat/get-history-chats-new',
 			{
 				userId: themeDisplay.getUserId()
 			}, historyChatsStr=>{
@@ -263,15 +268,15 @@ export default class App extends Component {
 		this.setState({currentChatId: chatId});
 		
 		Liferay.Service(
-			'/comture.message/get-messages',
+			'/comture.message/get-messages-new',
 			{
 				chatId
 			},messagesStr=>{
-				const messages = JSON.parse(messagesStr);
+				const messages = JSON.parse(messagesStr);				
 				this.setState({
-					messages,
-					fromTop: true
+					messages
 				});
+				this.chatBody.chatArea.scrollTop = 0;
 			}
 		);
 	}
@@ -280,9 +285,9 @@ export default class App extends Component {
 		this.chatHeader.setState({displayHistory: "none"});
 		this.setState({
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
-			fromTop: false,
 			currentChatId: null
 		});
+		this.chatBody.chatArea.scrollTop = 0;
 	}
 
 	handleMoveMouseDown(pageX, pageY) {
@@ -292,7 +297,6 @@ export default class App extends Component {
 		const topBox = pageY - popup.offsetTop;
 		const leftBox = pageX - popup.offsetLeft;
 		const isDrag = true;
-		
 		this.setState({
 			maxTop,
 			maxLeft,
@@ -310,7 +314,6 @@ export default class App extends Component {
 	}
 	
 	handleMouseMove(event) {
-		
 		const {isDrag, isResize} = this.state;
 		
 		if (isDrag) {
@@ -329,7 +332,6 @@ export default class App extends Component {
 			topTemp = topTemp > maxTop ? maxTop : topTemp;
 			popup.style.left = leftTemp + 'px';
 			popup.style.top = topTemp + 'px';
-			
 			this.setState({
 				left: leftTemp,
 				top: topTemp
@@ -442,7 +444,6 @@ export default class App extends Component {
 			popup.style.height = heightTemp + 'px';
 			const maxLeftTemp = window.innerWidth - popup.offsetWidth;
 			const maxTopTemp = window.innerHeight - popup.offsetHeight;
-			
 			this.setState({
 				top: topTemp,
 				left: leftTemp,
@@ -473,7 +474,6 @@ export default class App extends Component {
 		const maxPageX = beforeX + beforeWidth - leftBox - 400;
 		const maxPageY = beforeY + beforeHeight - topBox - 550;
 		const isResize = true;
-
 		this.setState({
 			isResize,
 			switchDirection,
@@ -490,8 +490,7 @@ export default class App extends Component {
 	
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
-		const {messages, historyChats, fromTop, isFull, currentChatId} = this.state;
-		
+		const {messages, historyChats, isFull, currentChatId} = this.state;
 		return (
 			<div className="comGPT">
 				<button onClick={()=>this.popupChatBot()}className="bt btn btn-primary btn-sm">
@@ -513,9 +512,9 @@ export default class App extends Component {
 							handleMoveMouseDown={(pageX, pageY)=>this.handleMoveMouseDown(pageX, pageY)}
 						/>
 						<ChatBody
+							ref={c=>this.chatBody=c}
 							charactorIcon={charactorIcon}
 							messages={messages}
-							fromTop={fromTop}
 						/>
 						<ChatFooter
 							sendMessage = {userInput=>this.sendMessage(userInput)}

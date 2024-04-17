@@ -74,7 +74,7 @@ public interface ChatLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public Chat addChat(Chat chat);
 
-	public String addChat(long userId, String title);
+	public String addChatNew(long userId, String title);
 
 	/**
 	 * Creates a new chat with the primary key. Does not add the chat to the database.
@@ -118,7 +118,7 @@ public interface ChatLocalService
 	@Indexable(type = IndexableType.DELETE)
 	public Chat deleteChat(String chatId) throws PortalException;
 
-	public boolean deleteChatAndMessages(String chatId);
+	public boolean deleteChatAndMessagesNew(String chatId);
 
 	/**
 	 * @throws PortalException
@@ -199,7 +199,7 @@ public interface ChatLocalService
 	public long dynamicQueryCount(
 		DynamicQuery dynamicQuery, Projection projection);
 
-	public boolean editTitle(String chatId, String title);
+	public boolean editTitleNew(String chatId, String title);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Chat fetchChat(String chatId);
@@ -237,7 +237,7 @@ public interface ChatLocalService
 	public int getChatsCount();
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public String getHistoryChats(long userId);
+	public String getHistoryChatsNew(long userId);
 
 	/**
 	 * Returns the OSGi service identifier.
@@ -267,6 +267,7 @@ public interface ChatLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public Chat updateChat(Chat chat);
 
-	public boolean updateSortNumber(List<String> sortChatIdList, long userId);
+	public boolean updateSortNumberNew(
+		List<String> sortChatIdList, long userId);
 
 }

@@ -51,14 +51,14 @@ import jp.co.comture.chatbot.service.MessageServiceUtil;
  */
 public class MessageServiceHttp {
 
-	public static String addMessage(
+	public static String addMessageNew(
 		HttpPrincipal httpPrincipal, String chatId, String openAiMessageId,
 		boolean isBot, String content, double token) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
-				MessageServiceUtil.class, "addMessage",
-				_addMessageParameterTypes0);
+				MessageServiceUtil.class, "addMessageNew",
+				_addMessageNewParameterTypes0);
 
 			MethodHandler methodHandler = new MethodHandler(
 				methodKey, chatId, openAiMessageId, isBot, content, token);
@@ -84,13 +84,13 @@ public class MessageServiceHttp {
 		}
 	}
 
-	public static String getMessages(
+	public static String getMessagesNew(
 		HttpPrincipal httpPrincipal, String chatId) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
-				MessageServiceUtil.class, "getMessages",
-				_getMessagesParameterTypes1);
+				MessageServiceUtil.class, "getMessagesNew",
+				_getMessagesNewParameterTypes1);
 
 			MethodHandler methodHandler = new MethodHandler(methodKey, chatId);
 
@@ -117,11 +117,12 @@ public class MessageServiceHttp {
 
 	private static Log _log = LogFactoryUtil.getLog(MessageServiceHttp.class);
 
-	private static final Class<?>[] _addMessageParameterTypes0 = new Class[] {
-		String.class, String.class, boolean.class, String.class, double.class
-	};
-	private static final Class<?>[] _getMessagesParameterTypes1 = new Class[] {
-		String.class
-	};
+	private static final Class<?>[] _addMessageNewParameterTypes0 =
+		new Class[] {
+			String.class, String.class, boolean.class, String.class,
+			double.class
+		};
+	private static final Class<?>[] _getMessagesNewParameterTypes1 =
+		new Class[] {String.class};
 
 }

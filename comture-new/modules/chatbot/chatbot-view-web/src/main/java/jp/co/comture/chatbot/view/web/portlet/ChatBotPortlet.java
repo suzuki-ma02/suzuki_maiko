@@ -70,7 +70,7 @@ public class ChatBotPortlet extends MVCPortlet {
 		throws IOException, PortletException {
 		
 		ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
-		String historyChatsStr =chatLocalService.getHistoryChats(themeDisplay.getUserId()); 
+		String historyChatsStr =chatLocalService.getHistoryChatsNew(themeDisplay.getUserId()); 
 		_log.info(historyChatsStr);
 		
 		renderRequest.setAttribute(Constants.HISTORY_CHATS_STR, historyChatsStr);

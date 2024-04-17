@@ -38,7 +38,7 @@ export default class HistoryItem extends Component {
 	
 	saveTitle(title) {
 		Liferay.Service(
-		'/comture.chat/edit-title',
+		'/comture.chat/edit-title-new',
 		{
 			chatId: this.state.chatId,
 			title

@@ -15,6 +15,8 @@
 	left: 0;
 	display: none;
 	z-index: 999;
+	width: 100%;
+	height: 100%;
 }
 .comGPT .popup {
 	display: flex;
@@ -22,7 +24,7 @@
 	position: fixed;
 	height: 550px;
 	width: 400px;
-	top: 100px;
+	top: 0;
 	font-size: 14px;
 	background: #fff;
 	z-index: 999;
@@ -175,6 +177,9 @@
 }
 .comGPT .card-header .chat-history .edit-chat textarea {
 	resize: none;
+}
+.comGPT .card-header .chat-history .edit-chat {
+	-webkit-user-drag: none;
 }
 .comGPT .card-header .chat-history .dropdown-item span {
 	cursor: pointer;

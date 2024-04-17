@@ -25,22 +25,6 @@ export default class ChatFooter extends Component {
 			this.props.sendMessage(userInput);
 			this.setState({userInput: ''});
 		}
-		
-//	    if (userInput.trim() !== '') {
-//	        const chatArea = document.getElementById('chatArea');
-//	        const message = document.createElement('p');
-//			message.classList.add('bg-primary-bl');
-//			message.classList.add('text-white');
-//			message.classList.add('small');
-//			message.classList.add('p-2');
-//			message.classList.add('me-3');
-//			message.classList.add('mb-1');
-//			message.classList.add('rounded-3');
-//	        message.innerText = `${userInput}`;
-//	        chatArea.appendChild(message);
-//	        document.getElementById('exampleFormControlInput1').value = '';
-//	    }
-
 	}
 	
 	changeUserInput() {

@@ -60,11 +60,11 @@ public class MessageLocalServiceUtil {
 		return getService().addMessage(message);
 	}
 
-	public static String addMessage(
+	public static String addMessageNew(
 		String chatId, String openAiMessageId, boolean isBot, String content,
 		double token) {
 
-		return getService().addMessage(
+		return getService().addMessageNew(
 			chatId, openAiMessageId, isBot, content, token);
 	}
 
@@ -244,10 +244,6 @@ public class MessageLocalServiceUtil {
 		return getService().getMessages(start, end);
 	}
 
-	public static String getMessages(String chatId) {
-		return getService().getMessages(chatId);
-	}
-
 	/**
 	 * Returns the number of messages.
 	 *
@@ -255,6 +251,10 @@ public class MessageLocalServiceUtil {
 	 */
 	public static int getMessagesCount() {
 		return getService().getMessagesCount();
+	}
+
+	public static String getMessagesNew(String chatId) {
+		return getService().getMessagesNew(chatId);
 	}
 
 	/**

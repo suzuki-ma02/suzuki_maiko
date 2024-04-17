@@ -366,7 +366,6 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
             content: Liferay.Language.get('chat-start-message')
           }],
           historyChats: props.historyChats,
-          fromTop: false,
           currentChatId: null,
           isFull: false,
           isDrag: false,
@@ -451,18 +450,19 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           var _this$state2 = this.state,
               messages = _this$state2.messages,
               currentChatId = _this$state2.currentChatId;
+          var chatArea = this.chatBody.chatArea;
           messages.push({
             isBot: false,
             content: content
           });
           this.setState({
-            messages: messages,
-            fromTop: false
+            messages: messages
           });
+          chatArea.scrollTop = chatArea.scrollHeight;
           var runningChatId = currentChatId;
           if (!runningChatId) {
             new Promise(function (resolve, reject) {
-              Liferay.Service('/comture.chat/add-chat', {
+              Liferay.Service('/comture.chat/add-chat-new', {
                 userId: themeDisplay.getUserId(),
                 title: content
               }, function (chatId) {
@@ -473,7 +473,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                 currentChatId: chatId
               });
               runningChatId = chatId;
-              Liferay.Service('/comture.message/add-message', {
+              Liferay.Service('/comture.message/add-message-new', {
                 chatId: chatId,
                 openAiMessageId: 0,
                 isBot: true,
@@ -493,7 +493,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         value: function () {
           var _sendChat = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(content, runningChatId) {
             var _this4 = this;
-            var _this$props, chatGptApiKey, endPoint, modelName, initMessages, _customElements$get, encodingForModel, encoding, promptTokens, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, messages, lastIndex;
+            var _this$props, chatGptApiKey, endPoint, modelName, initMessages, _customElements$get, encodingForModel, encoding, promptTokens, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, messages, lastIndex, chatArea;
             return _regeneratorRuntime().wrap(function _callee$(_context) {
               while (1) switch (_context.prev = _context.next) {
                 case 0:
@@ -514,7 +514,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                   _customElements$get = customElements.get("liferay-custom-element"), encodingForModel = _customElements$get.encodingForModel;
                   encoding = encodingForModel(modelName);
                   promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
-                  Liferay.Service('/comture.message/add-message', {
+                  Liferay.Service('/comture.message/add-message-new', {
                     chatId: runningChatId,
                     openAiMessageId: null,
                     // TODO 
@@ -555,6 +555,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                     isBot: true
                   });
                   lastIndex = messages.length - 1;
+                  chatArea = this.chatBody.chatArea;
                   reader.read().then(function process(_ref) {
                     var done = _ref.done,
                         value = _ref.value;
@@ -576,10 +577,12 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                           responseText = responseText.concat(_content);
                           messages[lastIndex].content = responseText;
                           var currentChatId = _this.state.currentChatId;
-                          if (runningChatId == currentChatId) _this.setState({
-                            messages: messages,
-                            fromTop: false
-                          });
+                          if (runningChatId == currentChatId) {
+                            _this.setState({
+                              messages: messages
+                            });
+                            chatArea.scrollTop = chatArea.scrollHeight;
+                          }
                         }
                       } catch (e) {
                         console.error(e);
@@ -588,7 +591,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                     return reader.read().then(process);
                   })["catch"](console.error)["finally"](function () {
                     var completionTokens = encoding.encode(responseText).length;
-                    Liferay.Service('/comture.message/add-message', {
+                    Liferay.Service('/comture.message/add-message-new', {
                       chatId: runningChatId,
                       openAiMessageId: openAiMessageId,
                       //TODO
@@ -600,7 +603,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                       _this4.refreshHistoryChats();
                     });
                   });
-                case 19:
+                case 20:
                 case "end":
                   return _context.stop();
               }
@@ -615,7 +618,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         key: "refreshHistoryChats",
         value: function refreshHistoryChats() {
           var _this5 = this;
-          Liferay.Service('/comture.chat/get-history-chats', {
+          Liferay.Service('/comture.chat/get-history-chats-new', {
             userId: themeDisplay.getUserId()
           }, function (historyChatsStr) {
             var historyChats = JSON.parse(historyChatsStr);
@@ -631,14 +634,14 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           this.setState({
             currentChatId: chatId
           });
-          Liferay.Service('/comture.message/get-messages', {
+          Liferay.Service('/comture.message/get-messages-new', {
             chatId: chatId
           }, function (messagesStr) {
             var messages = JSON.parse(messagesStr);
             _this6.setState({
-              messages: messages,
-              fromTop: true
+              messages: messages
             });
+            _this6.chatBody.chatArea.scrollTop = 0;
           });
         }
       }, {
@@ -652,9 +655,9 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
               isBot: true,
               content: Liferay.Language.get('chat-start-message')
             }],
-            fromTop: false,
             currentChatId: null
           });
+          this.chatBody.chatArea.scrollTop = 0;
         }
       }, {
         key: "handleMoveMouseDown",
@@ -875,7 +878,6 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           var _this$state6 = this.state,
               messages = _this$state6.messages,
               historyChats = _this$state6.historyChats,
-              fromTop = _this$state6.fromTop,
               isFull = _this$state6.isFull,
               currentChatId = _this$state6.currentChatId;
           return (/*#__PURE__*/_react["default"].createElement("div", {
@@ -926,9 +928,11 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                 return _this7.handleMoveMouseDown(pageX, pageY);
               }
             }), /*#__PURE__*/_react["default"].createElement(_ChatBody["default"], {
+              ref: function ref(c) {
+                return _this7.chatBody = c;
+              },
               charactorIcon: charactorIcon,
-              messages: messages,
-              fromTop: fromTop
+              messages: messages
             }), /*#__PURE__*/_react["default"].createElement(_ChatFooter["default"], {
               sendMessage: function sendMessage(userInput) {
                 return _this7.sendMessage(userInput);

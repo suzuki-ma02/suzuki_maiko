@@ -51,12 +51,13 @@ import jp.co.comture.chatbot.service.ChatServiceUtil;
  */
 public class ChatServiceHttp {
 
-	public static String addChat(
+	public static String addChatNew(
 		HttpPrincipal httpPrincipal, long userId, String title) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
-				ChatServiceUtil.class, "addChat", _addChatParameterTypes0);
+				ChatServiceUtil.class, "addChatNew",
+				_addChatNewParameterTypes0);
 
 			MethodHandler methodHandler = new MethodHandler(
 				methodKey, userId, title);
@@ -82,13 +83,13 @@ public class ChatServiceHttp {
 		}
 	}
 
-	public static String getHistoryChats(
+	public static String getHistoryChatsNew(
 		HttpPrincipal httpPrincipal, long userId) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
-				ChatServiceUtil.class, "getHistoryChats",
-				_getHistoryChatsParameterTypes1);
+				ChatServiceUtil.class, "getHistoryChatsNew",
+				_getHistoryChatsNewParameterTypes1);
 
 			MethodHandler methodHandler = new MethodHandler(methodKey, userId);
 
@@ -113,13 +114,13 @@ public class ChatServiceHttp {
 		}
 	}
 
-	public static boolean deleteChatAndMessages(
+	public static boolean deleteChatAndMessagesNew(
 		HttpPrincipal httpPrincipal, String chatId) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
-				ChatServiceUtil.class, "deleteChatAndMessages",
-				_deleteChatAndMessagesParameterTypes2);
+				ChatServiceUtil.class, "deleteChatAndMessagesNew",
+				_deleteChatAndMessagesNewParameterTypes2);
 
 			MethodHandler methodHandler = new MethodHandler(methodKey, chatId);
 
@@ -144,12 +145,13 @@ public class ChatServiceHttp {
 		}
 	}
 
-	public static boolean editTitle(
+	public static boolean editTitleNew(
 		HttpPrincipal httpPrincipal, String chatId, String title) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
-				ChatServiceUtil.class, "editTitle", _editTitleParameterTypes3);
+				ChatServiceUtil.class, "editTitleNew",
+				_editTitleNewParameterTypes3);
 
 			MethodHandler methodHandler = new MethodHandler(
 				methodKey, chatId, title);
@@ -175,14 +177,14 @@ public class ChatServiceHttp {
 		}
 	}
 
-	public static boolean updateSortNumber(
+	public static boolean updateSortNumberNew(
 		HttpPrincipal httpPrincipal, java.util.List<String> sortChatIdList,
 		com.liferay.portal.kernel.service.ServiceContext serviceContext) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
-				ChatServiceUtil.class, "updateSortNumber",
-				_updateSortNumberParameterTypes4);
+				ChatServiceUtil.class, "updateSortNumberNew",
+				_updateSortNumberNewParameterTypes4);
 
 			MethodHandler methodHandler = new MethodHandler(
 				methodKey, sortChatIdList, serviceContext);
@@ -210,17 +212,17 @@ public class ChatServiceHttp {
 
 	private static Log _log = LogFactoryUtil.getLog(ChatServiceHttp.class);
 
-	private static final Class<?>[] _addChatParameterTypes0 = new Class[] {
+	private static final Class<?>[] _addChatNewParameterTypes0 = new Class[] {
 		long.class, String.class
 	};
-	private static final Class<?>[] _getHistoryChatsParameterTypes1 =
+	private static final Class<?>[] _getHistoryChatsNewParameterTypes1 =
 		new Class[] {long.class};
-	private static final Class<?>[] _deleteChatAndMessagesParameterTypes2 =
+	private static final Class<?>[] _deleteChatAndMessagesNewParameterTypes2 =
 		new Class[] {String.class};
-	private static final Class<?>[] _editTitleParameterTypes3 = new Class[] {
+	private static final Class<?>[] _editTitleNewParameterTypes3 = new Class[] {
 		String.class, String.class
 	};
-	private static final Class<?>[] _updateSortNumberParameterTypes4 =
+	private static final Class<?>[] _updateSortNumberNewParameterTypes4 =
 		new Class[] {
 			java.util.List.class,
 			com.liferay.portal.kernel.service.ServiceContext.class

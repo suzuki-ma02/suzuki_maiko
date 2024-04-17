@@ -33,16 +33,16 @@ public class MessageServiceUtil {
 	 *
 	 * Never modify this class directly. Add custom service methods to <code>jp.co.comture.chatbot.service.impl.MessageServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
 	 */
-	public static java.lang.String addMessage(
+	public static java.lang.String addMessageNew(
 		java.lang.String chatId, java.lang.String openAiMessageId,
 		boolean isBot, java.lang.String content, double token) {
 
-		return getService().addMessage(
+		return getService().addMessageNew(
 			chatId, openAiMessageId, isBot, content, token);
 	}
 
-	public static java.lang.String getMessages(java.lang.String chatId) {
-		return getService().getMessages(chatId);
+	public static java.lang.String getMessagesNew(java.lang.String chatId) {
+		return getService().getMessagesNew(chatId);
 	}
 
 	/**

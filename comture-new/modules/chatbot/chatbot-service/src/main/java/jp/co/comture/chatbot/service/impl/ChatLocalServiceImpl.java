@@ -44,7 +44,7 @@ import jp.co.comture.chatbot.service.base.ChatLocalServiceBaseImpl;
 )
 public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 	@Override
-	public String addChat(long userId, String title) {
+	public String addChatNew(long userId, String title) {
 		String chatId = UUID.randomUUID().toString();
 		Chat chat = this.createChat(chatId);
 		chat.setUserId(userId);
@@ -61,7 +61,7 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 	}
 	
 	@Override
-	public String getHistoryChats(long userId) {
+	public String getHistoryChatsNew(long userId) {
 		DynamicQuery dynamicQuery = this.dynamicQuery();
 		dynamicQuery.add(PropertyFactoryUtil.forName(Constants.COLUMN_USER_ID).eq(userId));
 		List<Chat> chatList = dynamicQuery(dynamicQuery, -1, -1, Constants.ORDER_BY_SORT_NUMBER_ASC);
@@ -89,7 +89,7 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 	}
 	
 	@Override
-	public boolean deleteChatAndMessages(String chatId) {
+	public boolean deleteChatAndMessagesNew(String chatId) {
 		DynamicQuery dynamicQuery = MessageLocalServiceUtil.dynamicQuery();
 		dynamicQuery.add(PropertyFactoryUtil.forName(Constants.COLUMN_CHAT_ID).eq(chatId));
 		List<Message> messageList = dynamicQuery(dynamicQuery, -1, -1);
@@ -107,7 +107,7 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 	}
 	
 	@Override
-	public boolean editTitle(String chatId, String title) {
+	public boolean editTitleNew(String chatId, String title) {
 		Chat chat = this.fetchChat(chatId);
 		chat.setModifiedDate(new Date());
 		
@@ -119,7 +119,7 @@ public class ChatLocalServiceImpl extends ChatLocalServiceBaseImpl {
 	}
 	
 	@Override
-	public boolean updateSortNumber(List<String> sortChatIdList, long userId) {
+	public boolean updateSortNumberNew(List<String> sortChatIdList, long userId) {
 		int count = sortChatIdList.size();
 		
 		for(int i=0; i<count; i++) {

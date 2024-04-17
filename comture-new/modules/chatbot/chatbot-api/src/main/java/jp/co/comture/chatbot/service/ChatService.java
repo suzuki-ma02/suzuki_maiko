@@ -51,14 +51,14 @@ public interface ChatService extends BaseService {
 	 *
 	 * Never modify this interface directly. Add custom service methods to <code>jp.co.comture.chatbot.service.impl.ChatServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the chat remote service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link ChatServiceUtil} if injection and service tracking are not available.
 	 */
-	public String addChat(long userId, String title);
+	public String addChatNew(long userId, String title);
 
-	public boolean deleteChatAndMessages(String chatId);
+	public boolean deleteChatAndMessagesNew(String chatId);
 
-	public boolean editTitle(String chatId, String title);
+	public boolean editTitleNew(String chatId, String title);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public String getHistoryChats(long userId);
+	public String getHistoryChatsNew(long userId);
 
 	/**
 	 * Returns the OSGi service identifier.
@@ -67,7 +67,7 @@ public interface ChatService extends BaseService {
 	 */
 	public String getOSGiServiceIdentifier();
 
-	public boolean updateSortNumber(
+	public boolean updateSortNumberNew(
 		List<String> sortChatIdList, ServiceContext serviceContext);
 
 }

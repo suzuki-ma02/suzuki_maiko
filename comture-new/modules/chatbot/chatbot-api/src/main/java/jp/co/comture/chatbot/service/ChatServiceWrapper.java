@@ -35,23 +35,23 @@ public class ChatServiceWrapper
 	}
 
 	@Override
-	public String addChat(long userId, String title) {
-		return _chatService.addChat(userId, title);
+	public String addChatNew(long userId, String title) {
+		return _chatService.addChatNew(userId, title);
 	}
 
 	@Override
-	public boolean deleteChatAndMessages(String chatId) {
-		return _chatService.deleteChatAndMessages(chatId);
+	public boolean deleteChatAndMessagesNew(String chatId) {
+		return _chatService.deleteChatAndMessagesNew(chatId);
 	}
 
 	@Override
-	public boolean editTitle(String chatId, String title) {
-		return _chatService.editTitle(chatId, title);
+	public boolean editTitleNew(String chatId, String title) {
+		return _chatService.editTitleNew(chatId, title);
 	}
 
 	@Override
-	public String getHistoryChats(long userId) {
-		return _chatService.getHistoryChats(userId);
+	public String getHistoryChatsNew(long userId) {
+		return _chatService.getHistoryChatsNew(userId);
 	}
 
 	/**
@@ -65,11 +65,11 @@ public class ChatServiceWrapper
 	}
 
 	@Override
-	public boolean updateSortNumber(
+	public boolean updateSortNumberNew(
 		java.util.List<String> sortChatIdList,
 		com.liferay.portal.kernel.service.ServiceContext serviceContext) {
 
-		return _chatService.updateSortNumber(sortChatIdList, serviceContext);
+		return _chatService.updateSortNumberNew(sortChatIdList, serviceContext);
 	}
 
 	@Override

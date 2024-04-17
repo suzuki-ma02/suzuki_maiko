@@ -74,7 +74,7 @@ public interface MessageLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public Message addMessage(Message message);
 
-	public String addMessage(
+	public String addMessageNew(
 		String chatId, String openAiMessageId, boolean isBot, String content,
 		double token);
 
@@ -226,9 +226,6 @@ public interface MessageLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<Message> getMessages(int start, int end);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public String getMessages(String chatId);
-
 	/**
 	 * Returns the number of messages.
 	 *
@@ -236,6 +233,9 @@ public interface MessageLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getMessagesCount();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getMessagesNew(String chatId);
 
 	/**
 	 * Returns the OSGi service identifier.

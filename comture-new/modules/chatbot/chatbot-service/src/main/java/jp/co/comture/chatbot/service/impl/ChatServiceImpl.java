@@ -35,27 +35,27 @@ import jp.co.comture.chatbot.service.base.ChatServiceBaseImpl;
 )
 public class ChatServiceImpl extends ChatServiceBaseImpl {
 	@Override
-	public String addChat(long userId, String title) {
-		return chatLocalService.addChat(userId, title);
+	public String addChatNew(long userId, String title) {
+		return chatLocalService.addChatNew(userId, title);
 	}
 	
 	@Override
-	public String getHistoryChats(long userId) {
-		return chatLocalService.getHistoryChats(userId);
+	public String getHistoryChatsNew(long userId) {
+		return chatLocalService.getHistoryChatsNew(userId);
 	}
 	
 	@Override
-	public boolean deleteChatAndMessages(String chatId) {
-		return chatLocalService.deleteChatAndMessages(chatId);
+	public boolean deleteChatAndMessagesNew(String chatId) {
+		return chatLocalService.deleteChatAndMessagesNew(chatId);
 	}
 	
 	@Override
-	public boolean editTitle(String chatId, String title) {
-		return chatLocalService.editTitle(chatId, title);
+	public boolean editTitleNew(String chatId, String title) {
+		return chatLocalService.editTitleNew(chatId, title);
 	}
 	
 	@Override
-	public boolean updateSortNumber(List<String> sortChatIdList, ServiceContext serviceContext) {
-		return chatLocalService.updateSortNumber(sortChatIdList, serviceContext.getUserId());
+	public boolean updateSortNumberNew(List<String> sortChatIdList, ServiceContext serviceContext) {
+		return chatLocalService.updateSortNumberNew(sortChatIdList, serviceContext.getUserId());
 	}
 }

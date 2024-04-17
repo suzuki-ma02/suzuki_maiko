@@ -32,12 +32,12 @@ import jp.co.comture.chatbot.service.base.MessageServiceBaseImpl;
 )
 public class MessageServiceImpl extends MessageServiceBaseImpl {
 	@Override
-	public String addMessage(String chatId, String openAiMessageId, boolean isBot, String content, double token) {
-		return messageLocalService.addMessage(chatId, openAiMessageId, isBot, content, token);
+	public String addMessageNew(String chatId, String openAiMessageId, boolean isBot, String content, double token) {
+		return messageLocalService.addMessageNew(chatId, openAiMessageId, isBot, content, token);
 	}
 	
 	@Override
-	public String getMessages(String chatId) {
-		return messageLocalService.getMessages(chatId);
+	public String getMessagesNew(String chatId) {
+		return messageLocalService.getMessagesNew(chatId);
 	}
 }

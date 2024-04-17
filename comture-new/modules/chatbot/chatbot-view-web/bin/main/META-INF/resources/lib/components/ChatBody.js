@@ -4,19 +4,8 @@ import HumanMessage from "./HumanMessage";
 
 export default class ChatBody extends Component {
 	
-	componentDidUpdate() {
-		const {fromTop} = this.props;
-		
-		if(fromTop) {
-			this.chatArea.scrollTop = 0;
-		}else {
-			this.chatArea.scrollTop = this.chatArea.scrollHeight
-		}
-	}
-	
 	render(){
 		const {charactorIcon, messages} = this.props;
-		
 		return (
 			<div className="card-body" ref={c=>this.chatArea=c} data-mdb-perfect-scrollbar="true">
 				{

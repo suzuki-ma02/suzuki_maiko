@@ -99,16 +99,6 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatBody", ['module
       }
       _inherits(ChatBody, _Component);
       return _createClass(ChatBody, [{
-        key: "componentDidUpdate",
-        value: function componentDidUpdate() {
-          var fromTop = this.props.fromTop;
-          if (fromTop) {
-            this.chatArea.scrollTop = 0;
-          } else {
-            this.chatArea.scrollTop = this.chatArea.scrollHeight;
-          }
-        }
-      }, {
         key: "render",
         value: function render() {
           var _this = this;
