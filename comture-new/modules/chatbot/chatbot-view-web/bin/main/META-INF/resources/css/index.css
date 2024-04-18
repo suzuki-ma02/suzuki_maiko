@@ -56,10 +56,15 @@
 .comGPT .bottom-right {
 	position: absolute;
 }
-.comGPT .top-textarea{
+.comGPT .top-textarea {
 	width: 100%;
 	height: 8px;
+	text-align: center;
 	cursor: s-resize;
+}
+.comGPT .top-textarea .icon-reorder {
+	font-size: 6px;
+	vertical-align: middle;
 }
 .comGPT .top {
 	width: calc(100% - 8px);

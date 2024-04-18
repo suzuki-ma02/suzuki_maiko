@@ -140,7 +140,9 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatFooter", ['modu
               onMouseDown: function onMouseDown() {
                 return _this2.handleMouseDown();
               }
-            }), /*#__PURE__*/_react["default"].createElement("div", {
+            }, /*#__PURE__*/_react["default"].createElement("i", {
+              className: "icon-reorder"
+            })), /*#__PURE__*/_react["default"].createElement("div", {
               className: "card-footer text-muted d-flex justify-content-start align-items-center p-2"
             }, /*#__PURE__*/_react["default"].createElement("textarea", {
               ref: function ref(c) {
