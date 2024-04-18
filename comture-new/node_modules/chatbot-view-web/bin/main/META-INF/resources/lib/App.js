@@ -31,14 +31,23 @@ export default class App extends Component {
 			width: null,
 			height: null,
 			top: null,
-			left: null
+			left: null,
+			isResizeTextArea: false,
+			beforeYTextArea: null,
+			beforeHeightTextArea: null,
+			topBoxTextArea: null,
+			minPageYTextArea: null,
+			maxPageYTextArea: null,
+			minHeightTextArea: null,
+			maxHeightTextArea: 350
 		};
 	}
 	
 	popupChatBot() {
-		const {popup} = this;
+		const {popup, chatFooter} = this;
 		popup.parentElement.style.display = 'block';
 		popup.style.left = (document.documentElement.clientWidth - popup.offsetWidth) / 2 + 'px';
+		if(!this.state.minHeightTextArea) this.setState({minHeightTextArea: chatFooter.textArea.clientHeight});
 	}
 	
 	smallFull() {
@@ -309,12 +318,13 @@ export default class App extends Component {
 	handleMouseUp() {
 		this.setState({
 			isDrag: false,
-			isResize: false
+			isResize: false,
+			isResizeTextArea: false
 		});
 	}
 	
 	handleMouseMove(event) {
-		const {isDrag, isResize} = this.state;
+		const {isDrag, isResize, isResizeTextArea} = this.state;
 		
 		if (isDrag) {
 			this.pauseEvent(event);
@@ -453,6 +463,29 @@ export default class App extends Component {
 				maxTop: maxTopTemp
 			});
 		}
+		
+		if (isResizeTextArea) {
+			this.pauseEvent(event);
+			const {beforeYTextArea, beforeHeightTextArea, topBoxTextArea, minPageYTextArea, maxPageYTextArea, maxHeightTextArea, minHeightTextArea} = this.state;
+			const {textArea} = this.chatFooter;
+			const {pageY} = event;
+			let topTemp;
+			let heightTemp;
+			
+			if(pageY >= minPageYTextArea && pageY <= maxPageYTextArea) {
+				topTemp = pageY;
+				heightTemp = beforeYTextArea - pageY + beforeHeightTextArea - topBoxTextArea;
+			}else if(pageY < minPageYTextArea){
+				topTemp = minPageYTextArea;
+				heightTemp = maxHeightTextArea;
+			}else {
+				topTemp = maxPageYTextArea;
+				heightTemp = minHeightTextArea;
+			}
+
+			textArea.style.top = topTemp + 'px';
+			textArea.style.height = heightTemp + 'px';
+		}
 	}
 	
 	pauseEvent(e) {
@@ -488,6 +521,19 @@ export default class App extends Component {
 		});
 	}
 	
+	handleMouseDownTextArea(pageY) {
+		const {clientHeight, offsetTop} = this.chatFooter.textArea;
+		const {maxHeightTextArea, minHeightTextArea} = this.state;
+		this.setState({
+			isResizeTextArea: true,
+			beforeYTextArea: pageY,
+			beforeHeightTextArea: clientHeight,
+			topBoxTextArea: pageY - offsetTop,
+			minPageYTextArea: offsetTop + clientHeight - maxHeightTextArea,
+			maxPageYTextArea: offsetTop + clientHeight - minHeightTextArea
+		});
+	}
+	
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
 		const {messages, historyChats, isFull, currentChatId} = this.state;
@@ -517,7 +563,9 @@ export default class App extends Component {
 							messages={messages}
 						/>
 						<ChatFooter
+							ref={c=>this.chatFooter=c}
 							sendMessage = {userInput=>this.sendMessage(userInput)}
+							handleMouseDownTextArea = {pageY=>this.handleMouseDownTextArea(pageY)}
 						/>
 						<ChatPrivacy />
 						<ChatChange

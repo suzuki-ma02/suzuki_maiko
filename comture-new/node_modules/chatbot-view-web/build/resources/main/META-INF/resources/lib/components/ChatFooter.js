@@ -127,12 +127,25 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatFooter", ['modu
           });
         }
       }, {
+        key: "handleMouseDown",
+        value: function handleMouseDown() {
+          this.props.handleMouseDownTextArea(event.pageY);
+        }
+      }, {
         key: "render",
         value: function render() {
           var _this2 = this;
-          return (/*#__PURE__*/_react["default"].createElement("div", {
+          return (/*#__PURE__*/_react["default"].createElement("div", null, /*#__PURE__*/_react["default"].createElement("div", {
+              className: "top-textarea",
+              onMouseDown: function onMouseDown() {
+                return _this2.handleMouseDown();
+              }
+            }), /*#__PURE__*/_react["default"].createElement("div", {
               className: "card-footer text-muted d-flex justify-content-start align-items-center p-2"
             }, /*#__PURE__*/_react["default"].createElement("textarea", {
+              ref: function ref(c) {
+                return _this2.textArea = c;
+              },
               className: "form-control form-control-lg",
               onKeyDown: function onKeyDown() {
                 return _this2.sendMessage();
@@ -155,7 +168,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatFooter", ['modu
               }
             }, /*#__PURE__*/_react["default"].createElement("i", {
               className: "icon-location-arrow"
-            })))
+            }))))
           );
         }
       }]);

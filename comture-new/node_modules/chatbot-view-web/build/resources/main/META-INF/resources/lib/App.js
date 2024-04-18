@@ -371,16 +371,20 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           isDrag: false,
           isResize: false,
           orginal: null
-        }, _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "currentChatId", null), "leftBox", null), "topBox", null), "beforeX", null), "beforeY", null), "beforeHeight", null), "beforeWidth", null), "maxLeft", null), "maxTop", null), "maxPageX", null), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "maxPageY", null), "switchDirection", null), "width", null), "height", null), "top", null), "left", null));
+        }, _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "currentChatId", null), "leftBox", null), "topBox", null), "beforeX", null), "beforeY", null), "beforeHeight", null), "beforeWidth", null), "maxLeft", null), "maxTop", null), "maxPageX", null), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "maxPageY", null), "switchDirection", null), "width", null), "height", null), "top", null), "left", null), "isResizeTextArea", false), "beforeYTextArea", null), "beforeHeightTextArea", null), "topBoxTextArea", null), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "minPageYTextArea", null), "maxPageYTextArea", null), "minHeightTextArea", null), "maxHeightTextArea", 350));
         return _this2;
       }
       _inherits(App, _Component);
       return _createClass(App, [{
         key: "popupChatBot",
         value: function popupChatBot() {
-          var popup = this.popup;
+          var popup = this.popup,
+              chatFooter = this.chatFooter;
           popup.parentElement.style.display = 'block';
           popup.style.left = (document.documentElement.clientWidth - popup.offsetWidth) / 2 + 'px';
+          if (!this.state.minHeightTextArea) this.setState({
+            minHeightTextArea: chatFooter.textArea.clientHeight
+          });
         }
       }, {
         key: "smallFull",
@@ -681,7 +685,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         value: function handleMouseUp() {
           this.setState({
             isDrag: false,
-            isResize: false
+            isResize: false,
+            isResizeTextArea: false
           });
         }
       }, {
@@ -689,7 +694,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         value: function handleMouseMove(event) {
           var _this$state3 = this.state,
               isDrag = _this$state3.isDrag,
-              isResize = _this$state3.isResize;
+              isResize = _this$state3.isResize,
+              isResizeTextArea = _this$state3.isResizeTextArea;
           if (isDrag) {
             this.pauseEvent(event);
             var _this$state4 = this.state,
@@ -834,6 +840,33 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
               maxTop: maxTopTemp
             });
           }
+          if (isResizeTextArea) {
+            this.pauseEvent(event);
+            var _this$state6 = this.state,
+                beforeYTextArea = _this$state6.beforeYTextArea,
+                beforeHeightTextArea = _this$state6.beforeHeightTextArea,
+                topBoxTextArea = _this$state6.topBoxTextArea,
+                minPageYTextArea = _this$state6.minPageYTextArea,
+                maxPageYTextArea = _this$state6.maxPageYTextArea,
+                maxHeightTextArea = _this$state6.maxHeightTextArea,
+                minHeightTextArea = _this$state6.minHeightTextArea;
+            var textArea = this.chatFooter.textArea;
+            var _pageY2 = event.pageY;
+            var _topTemp2;
+            var _heightTemp;
+            if (_pageY2 >= minPageYTextArea && _pageY2 <= maxPageYTextArea) {
+              _topTemp2 = _pageY2;
+              _heightTemp = beforeYTextArea - _pageY2 + beforeHeightTextArea - topBoxTextArea;
+            } else if (_pageY2 < minPageYTextArea) {
+              _topTemp2 = minPageYTextArea;
+              _heightTemp = maxHeightTextArea;
+            } else {
+              _topTemp2 = maxPageYTextArea;
+              _heightTemp = minHeightTextArea;
+            }
+            textArea.style.top = _topTemp2 + 'px';
+            textArea.style.height = _heightTemp + 'px';
+          }
         }
       }, {
         key: "pauseEvent",
@@ -869,17 +902,35 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           });
         }
       }, {
+        key: "handleMouseDownTextArea",
+        value: function handleMouseDownTextArea(pageY) {
+          var _this$chatFooter$text = this.chatFooter.textArea,
+              clientHeight = _this$chatFooter$text.clientHeight,
+              offsetTop = _this$chatFooter$text.offsetTop;
+          var _this$state7 = this.state,
+              maxHeightTextArea = _this$state7.maxHeightTextArea,
+              minHeightTextArea = _this$state7.minHeightTextArea;
+          this.setState({
+            isResizeTextArea: true,
+            beforeYTextArea: pageY,
+            beforeHeightTextArea: clientHeight,
+            topBoxTextArea: pageY - offsetTop,
+            minPageYTextArea: offsetTop + clientHeight - maxHeightTextArea,
+            maxPageYTextArea: offsetTop + clientHeight - minHeightTextArea
+          });
+        }
+      }, {
         key: "render",
         value: function render() {
           var _this7 = this;
           var _this$props2 = this.props,
               chatTitle = _this$props2.chatTitle,
               charactorIcon = _this$props2.charactorIcon;
-          var _this$state6 = this.state,
-              messages = _this$state6.messages,
-              historyChats = _this$state6.historyChats,
-              isFull = _this$state6.isFull,
-              currentChatId = _this$state6.currentChatId;
+          var _this$state8 = this.state,
+              messages = _this$state8.messages,
+              historyChats = _this$state8.historyChats,
+              isFull = _this$state8.isFull,
+              currentChatId = _this$state8.currentChatId;
           return (/*#__PURE__*/_react["default"].createElement("div", {
               className: "comGPT"
             }, /*#__PURE__*/_react["default"].createElement("button", {
@@ -934,8 +985,14 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
               charactorIcon: charactorIcon,
               messages: messages
             }), /*#__PURE__*/_react["default"].createElement(_ChatFooter["default"], {
+              ref: function ref(c) {
+                return _this7.chatFooter = c;
+              },
               sendMessage: function sendMessage(userInput) {
                 return _this7.sendMessage(userInput);
+              },
+              handleMouseDownTextArea: function handleMouseDownTextArea(pageY) {
+                return _this7.handleMouseDownTextArea(pageY);
               }
             }), /*#__PURE__*/_react["default"].createElement(_ChatPrivacy["default"], null), /*#__PURE__*/_react["default"].createElement(_ChatChange["default"], {
               handleMouseDown: function handleMouseDown(pageX, pageY, switchDirection) {

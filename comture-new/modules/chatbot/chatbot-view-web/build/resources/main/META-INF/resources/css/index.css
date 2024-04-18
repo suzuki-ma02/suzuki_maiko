@@ -35,7 +35,7 @@
 	flex: 1;
 	overflow-y: auto;
 	position: relative;
-	min-height: 350px;
+	min-height: 50px;
 	width: 100%;
 	padding-right: 1rem;
 	padding-left: 0.5rem;
@@ -55,6 +55,11 @@
 .comGPT .top-left,
 .comGPT .bottom-right {
 	position: absolute;
+}
+.comGPT .top-textarea{
+	width: 100%;
+	height: 8px;
+	cursor: s-resize;
 }
 .comGPT .top {
 	width: calc(100% - 8px);
