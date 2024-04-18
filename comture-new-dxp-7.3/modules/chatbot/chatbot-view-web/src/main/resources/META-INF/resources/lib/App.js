@@ -11,7 +11,6 @@ export default class App extends Component {
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
 			historyChats: props.historyChats,
-			fromTop: false,
 			currentChatId: null,
 			isFull: false,
 			isDrag: false,
@@ -32,14 +31,23 @@ export default class App extends Component {
 			width: null,
 			height: null,
 			top: null,
-			left: null
+			left: null,
+			isResizeTextArea: false,
+			beforeYTextArea: null,
+			beforeHeightTextArea: null,
+			topBoxTextArea: null,
+			minPageYTextArea: null,
+			maxPageYTextArea: null,
+			minHeightTextArea: null,
+			maxHeightTextArea: 350
 		};
 	}
 	
 	popupChatBot() {
-		const {popup} = this;
+		const {popup, chatFooter} = this;
 		popup.parentElement.style.display = 'block';
 		popup.style.left = (document.documentElement.clientWidth - popup.offsetWidth) / 2 + 'px';
+		if(!this.state.minHeightTextArea) this.setState({minHeightTextArea: chatFooter.textArea.clientHeight});
 	}
 	
 	smallFull() {
@@ -76,8 +84,10 @@ export default class App extends Component {
 	
 	sendMessage(content) {
 		const {messages, currentChatId} = this.state;
+		const {chatArea} = this.chatBody;
 		messages.push({isBot: false, content});
-		this.setState({messages, fromTop: false});
+		this.setState({messages});
+		chatArea.scrollTop = chatArea.scrollHeight;
 		let runningChatId = currentChatId;
 		
 		if(!runningChatId) {
@@ -172,6 +182,7 @@ export default class App extends Component {
 		const {messages} = this.state;
 		messages.push({isBot: true});
 		const lastIndex = messages.length - 1;
+		const {chatArea} = this.chatBody;
 		
 		reader.read().then(function process({done, value}) {
 			if (done) return;
@@ -197,7 +208,10 @@ export default class App extends Component {
 						messages[lastIndex].content = responseText;
 						
 						const {currentChatId} = _this.state;
-						if(runningChatId == currentChatId) _this.setState({messages, fromTop:false});
+						if(runningChatId == currentChatId) {
+							_this.setState({messages});
+							chatArea.scrollTop = chatArea.scrollHeight;
+						}
 					}
 				}catch(e) {
 					console.error(e);
@@ -247,11 +261,11 @@ export default class App extends Component {
 			{
 				chatId
 			},messagesStr=>{
-				const messages = JSON.parse(messagesStr);
+				const messages = JSON.parse(messagesStr);				
 				this.setState({
-					messages,
-					fromTop: true
+					messages
 				});
+				this.chatBody.chatArea.scrollTop = 0;
 			}
 		);
 	}
@@ -260,9 +274,9 @@ export default class App extends Component {
 		this.chatHeader.setState({displayHistory: "none"});
 		this.setState({
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
-			fromTop: false,
 			currentChatId: null
 		});
+		this.chatBody.chatArea.scrollTop = 0;
 	}
 
 	handleMoveMouseDown(pageX, pageY) {
@@ -272,7 +286,6 @@ export default class App extends Component {
 		const topBox = pageY - popup.offsetTop;
 		const leftBox = pageX - popup.offsetLeft;
 		const isDrag = true;
-		
 		this.setState({
 			maxTop,
 			maxLeft,
@@ -285,13 +298,13 @@ export default class App extends Component {
 	handleMouseUp() {
 		this.setState({
 			isDrag: false,
-			isResize: false
+			isResize: false,
+			isResizeTextArea: false
 		});
 	}
 	
 	handleMouseMove(event) {
-		
-		const {isDrag, isResize} = this.state;
+		const {isDrag, isResize, isResizeTextArea} = this.state;
 		
 		if (isDrag) {
 			this.pauseEvent(event);
@@ -309,7 +322,6 @@ export default class App extends Component {
 			topTemp = topTemp > maxTop ? maxTop : topTemp;
 			popup.style.left = leftTemp + 'px';
 			popup.style.top = topTemp + 'px';
-			
 			this.setState({
 				left: leftTemp,
 				top: topTemp
@@ -422,7 +434,6 @@ export default class App extends Component {
 			popup.style.height = heightTemp + 'px';
 			const maxLeftTemp = window.innerWidth - popup.offsetWidth;
 			const maxTopTemp = window.innerHeight - popup.offsetHeight;
-			
 			this.setState({
 				top: topTemp,
 				left: leftTemp,
@@ -431,6 +442,29 @@ export default class App extends Component {
 				maxLeft: maxLeftTemp,
 				maxTop: maxTopTemp
 			});
+		}
+		
+		if (isResizeTextArea) {
+			this.pauseEvent(event);
+			const {beforeYTextArea, beforeHeightTextArea, topBoxTextArea, minPageYTextArea, maxPageYTextArea, maxHeightTextArea, minHeightTextArea} = this.state;
+			const {textArea} = this.chatFooter;
+			const {pageY} = event;
+			let topTemp;
+			let heightTemp;
+			
+			if(pageY >= minPageYTextArea && pageY <= maxPageYTextArea) {
+				topTemp = pageY;
+				heightTemp = beforeYTextArea - pageY + beforeHeightTextArea - topBoxTextArea;
+			}else if(pageY < minPageYTextArea){
+				topTemp = minPageYTextArea;
+				heightTemp = maxHeightTextArea;
+			}else {
+				topTemp = maxPageYTextArea;
+				heightTemp = minHeightTextArea;
+			}
+
+			textArea.style.top = topTemp + 'px';
+			textArea.style.height = heightTemp + 'px';
 		}
 	}
 	
@@ -453,7 +487,6 @@ export default class App extends Component {
 		const maxPageX = beforeX + beforeWidth - leftBox - 400;
 		const maxPageY = beforeY + beforeHeight - topBox - 550;
 		const isResize = true;
-
 		this.setState({
 			isResize,
 			switchDirection,
@@ -468,10 +501,22 @@ export default class App extends Component {
 		});
 	}
 	
+	handleMouseDownTextArea(pageY) {
+		const {clientHeight, offsetTop} = this.chatFooter.textArea;
+		const {maxHeightTextArea, minHeightTextArea} = this.state;
+		this.setState({
+			isResizeTextArea: true,
+			beforeYTextArea: pageY,
+			beforeHeightTextArea: clientHeight,
+			topBoxTextArea: pageY - offsetTop,
+			minPageYTextArea: offsetTop + clientHeight - maxHeightTextArea,
+			maxPageYTextArea: offsetTop + clientHeight - minHeightTextArea
+		});
+	}
+	
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
-		const {messages, historyChats, fromTop, isFull, currentChatId} = this.state;
-		
+		const {messages, historyChats, isFull, currentChatId} = this.state;
 		return (
 			<div className="comGPT">
 				<button onClick={()=>this.popupChatBot()}className="bt btn btn-primary btn-sm">
@@ -493,12 +538,14 @@ export default class App extends Component {
 							handleMoveMouseDown={(pageX, pageY)=>this.handleMoveMouseDown(pageX, pageY)}
 						/>
 						<ChatBody
+							ref={c=>this.chatBody=c}
 							charactorIcon={charactorIcon}
 							messages={messages}
-							fromTop={fromTop}
 						/>
 						<ChatFooter
+							ref={c=>this.chatFooter=c}
 							sendMessage = {userInput=>this.sendMessage(userInput)}
+							handleMouseDownTextArea = {pageY=>this.handleMouseDownTextArea(pageY)}
 						/>
 						<ChatPrivacy />
 						<ChatChange

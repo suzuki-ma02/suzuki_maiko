@@ -25,22 +25,6 @@ export default class ChatFooter extends Component {
 			this.props.sendMessage(userInput);
 			this.setState({userInput: ''});
 		}
-		
-//	    if (userInput.trim() !== '') {
-//	        const chatArea = document.getElementById('chatArea');
-//	        const message = document.createElement('p');
-//			message.classList.add('bg-primary-bl');
-//			message.classList.add('text-white');
-//			message.classList.add('small');
-//			message.classList.add('p-2');
-//			message.classList.add('me-3');
-//			message.classList.add('mb-1');
-//			message.classList.add('rounded-3');
-//	        message.innerText = `${userInput}`;
-//	        chatArea.appendChild(message);
-//	        document.getElementById('exampleFormControlInput1').value = '';
-//	    }
-
 	}
 	
 	changeUserInput() {
@@ -48,11 +32,18 @@ export default class ChatFooter extends Component {
 		this.setState({userInput});
 	}
 	
+	handleMouseDown() {
+		this.props.handleMouseDownTextArea(event.pageY);
+	}
+	
 	render(){
 		return (
-			<div className="card-footer text-muted d-flex justify-content-start align-items-center p-2">
-				<textarea className="form-control form-control-lg" onKeyDown={()=>this.sendMessage()}  onChange={()=>this.changeUserInput()} placeholder={Liferay.Language.get('enter-your-short-question-here')} value={this.state.userInput} style={{fontSize: "0.875rem", marginRight: "5px"}} />
-				<button id="sendMessage" className="btn btn-primary btn-sm" data-mdb-ripple-color="dark" onClick={()=>this.sendMessage()}><i className="icon-location-arrow"></i></button>
+			<div>
+				<div className="top-textarea" onMouseDown={()=>this.handleMouseDown()}><i className="icon-reorder"></i></div>
+				<div className="card-footer text-muted d-flex justify-content-start align-items-center p-2">
+					<textarea ref={c=>this.textArea=c} className="form-control form-control-lg" onKeyDown={()=>this.sendMessage()}  onChange={()=>this.changeUserInput()} placeholder={Liferay.Language.get('enter-your-short-question-here')} value={this.state.userInput} style={{fontSize: "0.875rem", marginRight: "5px"}} />
+					<button id="sendMessage" className="btn btn-primary btn-sm" data-mdb-ripple-color="dark" onClick={()=>this.sendMessage()}><i className="icon-location-arrow"></i></button>
+				</div>
 			</div>
 		)
 	}

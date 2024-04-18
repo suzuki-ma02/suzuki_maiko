@@ -32,13 +32,13 @@ document.addEventListener('mousemove', function (e) {
 	chatApp.handleMouseMove(e);
 });
 
-document.addEventListener('click', e=>{
+document.addEventListener('mousedown', e=>{
 	const {chatHeader} = chatApp;
 	const {chatMore} = chatHeader;
 	const {target} = e;
 	
 	if(!target.closest(".edit-chat-btn") && chatHeader.state.editingItem) {
-		if(!target.closest(".comGPT .chat-history .edit-chat textarea")) {
+		if(!target.closest(".comGPT .chat-history .edit-chat")) {
 			const {editingItem} = chatHeader.state;
 			const {textarea} = editingItem;
 			const {value, defaultValue} = textarea;
@@ -63,11 +63,6 @@ document.addEventListener('click', e=>{
 			}
 		}
 	}
-});
-
-document.addEventListener('mousedown', e=>{
-	const {chatMore} = chatApp.chatHeader;
-	const {target} = e;
 
 	if(!target.closest(".comGPT .chat-history .dropdown-item .three-dot") && chatMore.state.display != "none") {
 		if(!target.closest(".chat-more")) {
@@ -90,7 +85,6 @@ new Sortable(historySort, {
 		);
 	}
 });
-
 
 </aui:script>
 
