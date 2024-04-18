@@ -904,9 +904,10 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
       }, {
         key: "handleMouseDownTextArea",
         value: function handleMouseDownTextArea(pageY) {
-          var _this$chatFooter$text = this.chatFooter.textArea,
-              clientHeight = _this$chatFooter$text.clientHeight,
-              offsetTop = _this$chatFooter$text.offsetTop;
+          var textArea = this.chatFooter.textArea;
+          var clientHeight = textArea.clientHeight;
+          var _textArea$getBounding = textArea.getBoundingClientRect(),
+              top = _textArea$getBounding.top;
           var _this$state7 = this.state,
               maxHeightTextArea = _this$state7.maxHeightTextArea,
               minHeightTextArea = _this$state7.minHeightTextArea;
@@ -914,9 +915,9 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
             isResizeTextArea: true,
             beforeYTextArea: pageY,
             beforeHeightTextArea: clientHeight,
-            topBoxTextArea: pageY - offsetTop,
-            minPageYTextArea: offsetTop + clientHeight - maxHeightTextArea,
-            maxPageYTextArea: offsetTop + clientHeight - minHeightTextArea
+            topBoxTextArea: pageY - top,
+            minPageYTextArea: top + clientHeight - maxHeightTextArea,
+            maxPageYTextArea: top + clientHeight - minHeightTextArea
           });
         }
       }, {

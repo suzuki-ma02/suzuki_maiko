@@ -522,15 +522,17 @@ export default class App extends Component {
 	}
 	
 	handleMouseDownTextArea(pageY) {
-		const {clientHeight, offsetTop} = this.chatFooter.textArea;
+		const {textArea} = this.chatFooter;
+		const {clientHeight} = textArea;
+		const {top} = textArea.getBoundingClientRect();
 		const {maxHeightTextArea, minHeightTextArea} = this.state;
 		this.setState({
 			isResizeTextArea: true,
 			beforeYTextArea: pageY,
 			beforeHeightTextArea: clientHeight,
-			topBoxTextArea: pageY - offsetTop,
-			minPageYTextArea: offsetTop + clientHeight - maxHeightTextArea,
-			maxPageYTextArea: offsetTop + clientHeight - minHeightTextArea
+			topBoxTextArea: pageY - top,
+			minPageYTextArea: top + clientHeight - maxHeightTextArea,
+			maxPageYTextArea: top + clientHeight - minHeightTextArea
 		});
 	}
 	
