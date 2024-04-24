@@ -100,8 +100,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/HumanMessage", ['mo
           return (/*#__PURE__*/_react["default"].createElement("div", {
               className: "d-flex flex-row justify-content-end pt-1"
             }, /*#__PURE__*/_react["default"].createElement("div", {
-              className: "chat-area",
-              id: "chatArea"
+              className: "chat-area"
             }, /*#__PURE__*/_react["default"].createElement("p", {
               className: "small p-2 me-3 mb-1 rounded-3 bg-primary-bl text-white"
             }, content)))

@@ -98,7 +98,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/BotMessage", ['modu
         value: function render() {
           var _this$props = this.props,
               charactorIcon = _this$props.charactorIcon,
-              content = _this$props.content;
+              content = _this$props.content,
+              darkClass = _this$props.darkClass;
           return (/*#__PURE__*/_react["default"].createElement("div", {
               className: "d-flex flex-row justify-content-start"
             }, /*#__PURE__*/_react["default"].createElement("img", {
@@ -109,9 +110,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/BotMessage", ['modu
                 height: "100%"
               }
             }), /*#__PURE__*/_react["default"].createElement("div", null, /*#__PURE__*/_react["default"].createElement("p", {
-              className: "small p-2 ms-3 mb-1 rounded-3",
+              className: "small p-2 ms-3 mb-1 rounded-3 bot-message " + darkClass,
               style: {
-                backgroundColor: "#f5f6f7",
                 borderRadius: "0.25rem"
               }
             }, content)))

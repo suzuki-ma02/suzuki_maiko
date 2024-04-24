@@ -135,20 +135,21 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatFooter", ['modu
         key: "render",
         value: function render() {
           var _this2 = this;
+          var darkClass = this.props.darkClass;
           return (/*#__PURE__*/_react["default"].createElement("div", null, /*#__PURE__*/_react["default"].createElement("div", {
-              className: "top-textarea",
+              className: "top-textarea " + darkClass,
               onMouseDown: function onMouseDown() {
                 return _this2.handleMouseDown();
               }
             }, /*#__PURE__*/_react["default"].createElement("i", {
               className: "icon-reorder"
             })), /*#__PURE__*/_react["default"].createElement("div", {
-              className: "card-footer text-muted d-flex justify-content-start align-items-center p-2"
+              className: "card-footer text-muted d-flex justify-content-start align-items-center p-2 " + darkClass
             }, /*#__PURE__*/_react["default"].createElement("textarea", {
               ref: function ref(c) {
                 return _this2.textArea = c;
               },
-              className: "form-control form-control-lg",
+              className: "form-control form-control-lg " + darkClass,
               onKeyDown: function onKeyDown() {
                 return _this2.sendMessage();
               },
@@ -162,8 +163,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatFooter", ['modu
                 marginRight: "5px"
               }
             }), /*#__PURE__*/_react["default"].createElement("button", {
-              id: "sendMessage",
-              className: "btn btn-primary btn-sm",
+              className: "btn btn-primary btn-sm " + darkClass,
               "data-mdb-ripple-color": "dark",
               onClick: function onClick() {
                 return _this2.sendMessage();

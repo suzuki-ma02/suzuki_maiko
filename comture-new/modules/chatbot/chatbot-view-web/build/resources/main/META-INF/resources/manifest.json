@@ -13,6 +13,51 @@
             "esModule": true
           }
         },
+        "lib/AppPage.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/BotMessage.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/ChatBody.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/ChatFooter.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/ChatHeader.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/ChatMore.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/ChatPrivacy.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/HistoryItem.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
+        "lib/components-page/HumanMessage.js": {
+          "flags": {
+            "esModule": true
+          }
+        },
         "lib/components/BotMessage.js": {
           "flags": {
             "esModule": true

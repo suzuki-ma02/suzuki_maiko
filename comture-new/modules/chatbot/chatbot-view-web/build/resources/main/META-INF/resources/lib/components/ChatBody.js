@@ -104,9 +104,10 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatBody", ['module
           var _this = this;
           var _this$props = this.props,
               charactorIcon = _this$props.charactorIcon,
-              messages = _this$props.messages;
+              messages = _this$props.messages,
+              darkClass = _this$props.darkClass;
           return (/*#__PURE__*/_react["default"].createElement("div", {
-              className: "card-body",
+              className: "card-body " + darkClass,
               ref: function ref(c) {
                 return _this.chatArea = c;
               },
@@ -115,7 +116,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatBody", ['module
               if (message.isBot) return (/*#__PURE__*/_react["default"].createElement(_BotMessage["default"], {
                   key: index,
                   charactorIcon: charactorIcon,
-                  content: message.content
+                  content: message.content,
+                  darkClass: darkClass
                 })
               );else return (/*#__PURE__*/_react["default"].createElement(_HumanMessage["default"], {
                   key: index,

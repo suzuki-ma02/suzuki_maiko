@@ -164,6 +164,11 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
           });
         }
       }, {
+        key: "darkLight",
+        value: function darkLight() {
+          this.props.darkLight();
+        }
+      }, {
         key: "render",
         value: function render() {
           var _this2 = this;
@@ -171,14 +176,15 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
               chatTitle = _this$props.chatTitle,
               isFull = _this$props.isFull,
               historyChats = _this$props.historyChats,
-              currentChatId = _this$props.currentChatId;
+              currentChatId = _this$props.currentChatId,
+              darkClass = _this$props.darkClass;
           var displayHistory = this.state.displayHistory;
           var displayNewChat = "none";
-          var displayHistoryClass = "btn btn-primary btn-sm";
+          var displayHistoryClass = "";
           if (currentChatId) displayNewChat = "";
-          if (displayHistory == "") displayHistoryClass += " display-history";
+          if (displayHistory == "") displayHistoryClass = "display-history";
           return (/*#__PURE__*/_react["default"].createElement("div", {
-              className: "title card-header d-flex justify-content-between align-items-center p-3",
+              className: "title card-header d-flex justify-content-between align-items-center p-3 " + darkClass,
               onMouseDown: function onMouseDown() {
                 return _this2.handleMoveMouseDown();
               }
@@ -191,7 +197,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
               onClick: function onClick() {
                 return _this2.displayHistory();
               },
-              className: displayHistoryClass,
+              className: "btn btn-primary btn-sm " + displayHistoryClass + " " + darkClass,
               ref: function ref(c) {
                 return _this2.displayHistoryBtn = c;
               },
@@ -202,7 +208,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
               onClick: function onClick() {
                 return _this2.newChat();
               },
-              className: "addChat btn btn-primary btn-sm",
+              className: "addChat btn btn-primary btn-sm " + darkClass,
               "data-mdb-ripple-color": "dark",
               style: {
                 display: displayNewChat
@@ -221,6 +227,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
               return (/*#__PURE__*/_react["default"].createElement(_HistoryItem["default"], {
                   key: chat.chatId,
                   chat: chat,
+                  darkClass: darkClass,
                   openDetail: function openDetail(chatId) {
                     return _this2.openDetail(chatId);
                   },
@@ -246,15 +253,24 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
               newChat: function newChat() {
                 return _this2.newChat();
               },
-              currentChatId: currentChatId
+              currentChatId: currentChatId,
+              darkClass: darkClass
             })), /*#__PURE__*/_react["default"].createElement("h5", {
-              className: "mb-0"
+              className: "mb-0 " + darkClass
             }, chatTitle), /*#__PURE__*/_react["default"].createElement("div", {
               style: {
                 display: "flex"
               }
             }, /*#__PURE__*/_react["default"].createElement("button", {
-              className: "big btn btn-primary btn-sm modal-fullscreen",
+              className: "darkLight btn btn-primary btn-sm modal-fullscreen " + darkClass,
+              "data-mdb-ripple-color": "dark",
+              onClick: function onClick() {
+                return _this2.darkLight();
+              }
+            }, /*#__PURE__*/_react["default"].createElement("i", {
+              className: darkClass == "chat-dark" ? "icon-sun" : "icon-moon"
+            })), /*#__PURE__*/_react["default"].createElement("button", {
+              className: "big btn btn-primary btn-sm modal-fullscreen " + darkClass,
               "data-mdb-ripple-color": "dark",
               onClick: function onClick() {
                 return _this2.smallFull();
@@ -262,7 +278,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
             }, /*#__PURE__*/_react["default"].createElement("i", {
               className: isFull ? "icon-resize-small" : "icon-resize-full"
             })), /*#__PURE__*/_react["default"].createElement("button", {
-              className: "closeChat btn btn-primary btn-sm",
+              className: "closeChat btn btn-primary btn-sm " + darkClass,
               "data-mdb-ripple-color": "dark",
               onClick: function onClick() {
                 return _this2.closeChat();

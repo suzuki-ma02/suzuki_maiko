@@ -1,6 +1,6 @@
 "use strict";
 
-Liferay.Loader.define("chatbot-view-web@1.0.0/lib/index.es", ['module', 'exports', 'require', 'chatbot-view-web$react', 'chatbot-view-web$react-dom', './App'], function (module, exports, require) {
+Liferay.Loader.define("chatbot-view-web@1.0.0/lib/index.es", ['module', 'exports', 'require', 'chatbot-view-web$react', 'chatbot-view-web$react-dom', './App', './AppPage'], function (module, exports, require) {
   var define = undefined;
   var global = window;
   {
@@ -11,6 +11,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/index.es", ['module', 'exports
     var _react = _interopRequireDefault(require("chatbot-view-web$react"));
     var _reactDom = _interopRequireDefault(require("chatbot-view-web$react-dom"));
     var _App = _interopRequireDefault(require("./App"));
+    var _AppPage = _interopRequireDefault(require("./AppPage"));
     function _interopRequireDefault(obj) {
       return obj && obj.__esModule ? obj : { "default": obj };
     }
@@ -27,7 +28,11 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/index.es", ['module', 'exports
     }
     function _default(elementId, propsMap) {
       var _this = this;
-      _reactDom["default"].render( /*#__PURE__*/_react["default"].createElement(_react["default"].StrictMode, null, /*#__PURE__*/_react["default"].createElement(_App["default"], _extends({}, propsMap, {
+      if (!propsMap.isPage) _reactDom["default"].render( /*#__PURE__*/_react["default"].createElement(_react["default"].StrictMode, null, /*#__PURE__*/_react["default"].createElement(_App["default"], _extends({}, propsMap, {
+        ref: function ref(c) {
+          return _this.chatApp = c;
+        }
+      }))), document.getElementById(elementId));else _reactDom["default"].render( /*#__PURE__*/_react["default"].createElement(_react["default"].StrictMode, null, /*#__PURE__*/_react["default"].createElement(_AppPage["default"], _extends({}, propsMap, {
         ref: function ref(c) {
           return _this.chatApp = c;
         }

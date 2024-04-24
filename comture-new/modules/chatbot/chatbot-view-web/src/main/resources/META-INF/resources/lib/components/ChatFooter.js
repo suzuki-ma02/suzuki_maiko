@@ -37,12 +37,14 @@ export default class ChatFooter extends Component {
 	}
 	
 	render(){
+		const {darkClass} = this.props;
+		
 		return (
 			<div>
-				<div className="top-textarea" onMouseDown={()=>this.handleMouseDown()}><i className="icon-reorder"></i></div>
-				<div className="card-footer text-muted d-flex justify-content-start align-items-center p-2">
-					<textarea ref={c=>this.textArea=c} className="form-control form-control-lg" onKeyDown={()=>this.sendMessage()}  onChange={()=>this.changeUserInput()} placeholder={Liferay.Language.get('enter-your-short-question-here')} value={this.state.userInput} style={{fontSize: "0.875rem", marginRight: "5px"}} />
-					<button id="sendMessage" className="btn btn-primary btn-sm" data-mdb-ripple-color="dark" onClick={()=>this.sendMessage()}><i className="icon-location-arrow"></i></button>
+				<div className={"top-textarea " + darkClass} onMouseDown={()=>this.handleMouseDown()}><i className="icon-reorder"></i></div>
+				<div className={"card-footer text-muted d-flex justify-content-start align-items-center p-2 " + darkClass}>
+					<textarea ref={c=>this.textArea=c} className={"form-control form-control-lg " + darkClass} onKeyDown={()=>this.sendMessage()}  onChange={()=>this.changeUserInput()} placeholder={Liferay.Language.get('enter-your-short-question-here')} value={this.state.userInput} style={{fontSize: "0.875rem", marginRight: "5px"}} />
+					<button className={"btn btn-primary btn-sm " + darkClass} data-mdb-ripple-color="dark" onClick={()=>this.sendMessage()}><i className="icon-location-arrow"></i></button>
 				</div>
 			</div>
 		)

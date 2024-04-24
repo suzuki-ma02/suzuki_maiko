@@ -371,7 +371,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           isDrag: false,
           isResize: false,
           orginal: null
-        }, _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "currentChatId", null), "leftBox", null), "topBox", null), "beforeX", null), "beforeY", null), "beforeHeight", null), "beforeWidth", null), "maxLeft", null), "maxTop", null), "maxPageX", null), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "maxPageY", null), "switchDirection", null), "width", null), "height", null), "top", null), "left", null), "isResizeTextArea", false), "beforeYTextArea", null), "beforeHeightTextArea", null), "topBoxTextArea", null), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "minPageYTextArea", null), "maxPageYTextArea", null), "minHeightTextArea", null), "maxHeightTextArea", 350));
+        }, _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "currentChatId", null), "leftBox", null), "topBox", null), "beforeX", null), "beforeY", null), "beforeHeight", null), "beforeWidth", null), "maxLeft", null), "maxTop", null), "maxPageX", null), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "maxPageY", null), "switchDirection", null), "width", null), "height", null), "top", null), "left", null), "isResizeTextArea", false), "beforeYTextArea", null), "beforeHeightTextArea", null), "topBoxTextArea", null), _defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_this2$state, "minPageYTextArea", null), "maxPageYTextArea", null), "minHeightTextArea", null), "maxHeightTextArea", 350), "darkClass", props.darkClass));
         return _this2;
       }
       _inherits(App, _Component);
@@ -414,6 +414,14 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           }
           this.setState({
             isFull: !isFull
+          });
+        }
+      }, {
+        key: "darkLight",
+        value: function darkLight() {
+          var isDark = this.state.darkClass == "chat-dark";
+          this.setState({
+            darkClass: isDark ? "" : "chat-dark"
           });
         }
       }, {
@@ -931,14 +939,15 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
               messages = _this$state8.messages,
               historyChats = _this$state8.historyChats,
               isFull = _this$state8.isFull,
-              currentChatId = _this$state8.currentChatId;
+              currentChatId = _this$state8.currentChatId,
+              darkClass = _this$state8.darkClass;
           return (/*#__PURE__*/_react["default"].createElement("div", {
               className: "comGPT"
             }, /*#__PURE__*/_react["default"].createElement("button", {
               onClick: function onClick() {
                 return _this7.popupChatBot();
               },
-              className: "bt btn btn-primary btn-sm"
+              className: "bt btn btn-primary btn-sm " + darkClass
             }, /*#__PURE__*/_react["default"].createElement("img", {
               src: charactorIcon,
               alt: "avatar 1",
@@ -949,7 +958,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
             })), /*#__PURE__*/_react["default"].createElement("div", {
               className: "popup-bg"
             }, /*#__PURE__*/_react["default"].createElement("div", {
-              className: "popup",
+              className: "popup " + darkClass,
               ref: function ref(c) {
                 return _this7.popup = c;
               }
@@ -961,6 +970,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
               chatTitle: chatTitle,
               currentChatId: currentChatId,
               historyChats: historyChats,
+              darkClass: darkClass,
               smallFull: function smallFull() {
                 return _this7.smallFull();
               },
@@ -978,13 +988,17 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
               },
               handleMoveMouseDown: function handleMoveMouseDown(pageX, pageY) {
                 return _this7.handleMoveMouseDown(pageX, pageY);
+              },
+              darkLight: function darkLight() {
+                return _this7.darkLight();
               }
             }), /*#__PURE__*/_react["default"].createElement(_ChatBody["default"], {
               ref: function ref(c) {
                 return _this7.chatBody = c;
               },
               charactorIcon: charactorIcon,
-              messages: messages
+              messages: messages,
+              darkClass: darkClass
             }), /*#__PURE__*/_react["default"].createElement(_ChatFooter["default"], {
               ref: function ref(c) {
                 return _this7.chatFooter = c;
@@ -994,8 +1008,11 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
               },
               handleMouseDownTextArea: function handleMouseDownTextArea(pageY) {
                 return _this7.handleMouseDownTextArea(pageY);
-              }
-            }), /*#__PURE__*/_react["default"].createElement(_ChatPrivacy["default"], null), /*#__PURE__*/_react["default"].createElement(_ChatChange["default"], {
+              },
+              darkClass: darkClass
+            }), /*#__PURE__*/_react["default"].createElement(_ChatPrivacy["default"], {
+              darkClass: darkClass
+            }), /*#__PURE__*/_react["default"].createElement(_ChatChange["default"], {
               handleMouseDown: function handleMouseDown(pageX, pageY, switchDirection) {
                 return _this7.handleMouseDownChatChange(pageX, pageY, switchDirection);
               },

@@ -96,10 +96,11 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatPrivacy", ['mod
       return _createClass(ChatPrivacy, [{
         key: "render",
         value: function render() {
+          var darkClass = this.props.darkClass;
           return (/*#__PURE__*/_react["default"].createElement("div", {
               className: "tooltip-policy"
             }, /*#__PURE__*/_react["default"].createElement("p", {
-              className: "small p-2 me-3 mb-1 text-white rounded-3 tooltip-info"
+              className: "small p-2 me-3 mb-1 rounded-3 tooltip-info " + darkClass
             }, /*#__PURE__*/_react["default"].createElement("i", {
               className: "icon-info"
             }), Liferay.Language.get('tooltip-new-line')), /*#__PURE__*/_react["default"].createElement("p", {

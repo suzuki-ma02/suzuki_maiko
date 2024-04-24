@@ -1,0 +1,269 @@
+.comGPT-page .bt {
+	display: none;
+}
+.comGPT-page .popup-bg {
+	border: 1px solid grey;
+	height: 500px;
+}
+.comGPT-page .popup {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	font-size: 14px;
+	background: #fff;
+	box-shadow: 0 1px 5px -1px rgba(0, 0, 0, 0.3);
+	border-radius: 0.25rem;
+}
+.comGPT-page .popup .bot-message.chat-dark {
+	color: #d1d2d3;
+	background-color: #363636;
+}
+.comGPT-page .popup.chat-dark {
+	background-color: #1a1d21;
+}
+.comGPT-page .card-body {
+	flex: 1;
+	overflow-y: auto;
+	position: relative;
+	width: 100%;
+	padding-right: 1rem;
+	padding-left: 0.5rem;
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+}
+.comGPT-page .closeChat,
+.comGPT-page .big,
+.comGPT-page .darkLight {
+	cursor: pointer;
+}
+.comGPT-page .bottom,
+.comGPT-page .left-bottom,
+.comGPT-page .right-top,
+.comGPT-page .right,
+.comGPT-page .top,
+.comGPT-page .left,
+.comGPT-page .top-left,
+.comGPT-page .bottom-right {
+	position: absolute;
+}
+.comGPT-page .top-textarea {
+	width: 100%;
+	height: 8px;
+	text-align: center;
+	cursor: s-resize;
+}
+.comGPT-page .top-textarea .icon-reorder {
+	font-size: 6px;
+	vertical-align: middle;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.comGPT-page .bg-primary-bl {
+	background-color: #3b71ca !important;
+	width: fit-content;
+	float: right;
+	clear: both;
+	max-width: 100%;
+	border-radius: 0.25rem;
+}
+.comGPT-page .chat-area {
+	  max-width: 70%;
+}
+.comGPT-page .chat-area p{
+    border-radius: 0.25rem;
+    word-wrap: break-word;
+    width: fit-content;
+}
+.comGPT-page .bg-primary-gr {
+    color: #469456 !important;
+	font-size: 0.7rem !important;
+	font-weight: 600;
+	padding-bottom: 3px!important;
+    padding-top: 3px!important;
+}
+.comGPT-page .btn-primary {
+	color: #fff !important;
+    background-color: #3b71ca !important;
+	border-color: #fff !important;
+}
+.comGPT-page .btn-primary.chat-dark {
+	color: #D1D2D3 !important;
+	background-color: #363636 !important;
+	border-color: #767676 !important;
+}
+.comGPT-page .btn-primary:hover {
+    color: #3b71ca!important;
+    background-color: #fff!important;
+    border-color: #3b71ca!important;
+}
+.comGPT-page .btn-primary.chat-dark:hover {
+    color: #D1D2D3 !important;
+    background-color: #9c9898!important;
+    border-color: #767676 !important;
+}
+.comGPT-page .big, .comGPT-page .closeChat, .comGPT-page .addChat {
+    margin-left: 5px;
+}
+.comGPT-page .card-footer textarea {
+	font-size: 0.875rem;
+	margin-right: 5px;
+	height: 50px;
+	resize: none;
+}
+.comGPT-page .card-footer.chat-dark {
+	background-color: #363636;
+}
+.comGPT-page .card-footer textarea.chat-dark {
+	color: #fff;
+	border-color: #767676;
+	background-color: #363636;
+}
+.comGPT-page .card-body .justify-content-start p {
+	white-space: pre-line;
+}
+.comGPT-page .card-body .justify-content-end p {
+	white-space: pre-line;
+}
+.comGPT-page .card-header h5 {
+	cursor: default;
+}
+.comGPT-page .card-header.chat-dark {
+	background-color: #363636;
+}
+.comGPT-page .card-header h5.chat-dark {
+	color: #d1d2d3;
+}
+.comGPT-page .card-header .chat-history {
+	padding: 0 0;
+	min-width: 200px;
+	max-width: 200px;
+	max-height: 380px;
+}
+.comGPT-page .card-header .chat-history .dropdown-item {
+	display: flex;
+    justify-content: space-between;
+    padding-left: 1rem;
+    padding-right: 2px;
+    cursor: default;
+}
+.comGPT-page .card-header .chat-history .edit-chat textarea {
+	resize: none;
+}
+.comGPT-page .card-header .chat-history .edit-chat {
+	-webkit-user-drag: none;
+}
+.comGPT-page .card-header .chat-history .dropdown-item span {
+	cursor: pointer;
+}
+.comGPT-page .card-header .chat-history .dropdown-item span:first-child{
+	max-width: 85%;
+    white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.comGPT-page .card-header .chat-history .dropdown-item span svg {
+	vertical-align: middle;
+}
+.comGPT-page .card-header .display-history {
+	color: #3b71ca!important;
+    background-color: #fff!important;
+    border-color: #3b71ca !important;
+}
+.comGPT-page .card-header .display-history.chat-dark {
+    color: #D1D2D3 !important;
+    background-color: #9c9898!important;
+    border-color: #767676 !important;
+}
+.comGPT-page .card-header .chat-more {
+	padding: 0 0;
+	min-width: 200px;
+	max-width: 200px;
+}
+.comGPT-page .card-header .chat-more a.chat-dark {
+	color: #D1D2D3;
+	background-color: #1a1d21;
+}
+.comGPT-page .card-header .chat-more a.chat-dark:hover {
+	background-color: #46484A !important;
+}
+.comGPT-page .card-header .chat-more a:hover {
+	background-color: #F0F5FF !important;
+}
+.comGPT-page .card-header .chat-more .dropdown-divider {
+	margin: 0 0;
+}
+.comGPT-page .card-header .chat-more .dropdown-divider.chat-dark {
+	border-top-color: #767676;
+}
+.comGPT-page .tooltip-policy .tooltip-info {
+	color: #272833 !important;
+	font-size: 0.7rem !important;
+	font-weight: 600;
+	padding-bottom: 3px!important;
+	padding-top: 3px!important;
+}
+.comGPT-page .tooltip-policy .tooltip-info.chat-dark {
+	color: #d1d2d3 !important;
+}
+.comGPT-page .tooltip-policy i{
+	padding-right: 5px;
+}

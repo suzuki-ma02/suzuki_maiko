@@ -5,12 +5,12 @@ import HumanMessage from "./HumanMessage";
 export default class ChatBody extends Component {
 	
 	render(){
-		const {charactorIcon, messages} = this.props;
+		const {charactorIcon, messages, darkClass} = this.props;
 		return (
-			<div className="card-body" ref={c=>this.chatArea=c} data-mdb-perfect-scrollbar="true">
+			<div className={"card-body " + darkClass} ref={c=>this.chatArea=c} data-mdb-perfect-scrollbar="true">
 				{
 					messages.map((message, index) => {
-						if(message.isBot) return <BotMessage key={index} charactorIcon={charactorIcon} content={message.content} />
+						if(message.isBot) return <BotMessage key={index} charactorIcon={charactorIcon} content={message.content} darkClass={darkClass} />
 						else return <HumanMessage key={index} content={message.content} />
 					})
 				}

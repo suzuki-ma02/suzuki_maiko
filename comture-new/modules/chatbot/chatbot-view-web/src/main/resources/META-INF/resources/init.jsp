@@ -45,4 +45,6 @@ if (chatBotConfiguration != null) {
 	if(Validator.isNull(charactorIcon)) charactorIcon = ConfigConstants.charactorIconDefault;
 }
 
+String chatbotDisplay = (String)portletPreferences.getValue("chatbotDisplay", "modal");
+String chatbotTheme = (String)portletPreferences.getValue("chatbotTheme", "light");
 %>

@@ -9,6 +9,10 @@
 <div id="<portlet:namespace />-root"></div>
 
 <aui:script require="<%= mainRequire %>">
+let isPage = <%=chatbotDisplay.equals("pageEmbedding") %>;
+let comGptClass = ".comGPT";
+if(isPage) comGptClass = ".comGPT-page";
+
 const chatApp = main.default(
 	'<portlet:namespace />-root',
 	{
@@ -17,7 +21,9 @@ const chatApp = main.default(
 		modelName: "<%=modelName %>",
 		chatTitle: "<%=chatTitle %>",
 		charactorIcon: "<%=charactorIcon %>",
-		historyChats: JSON.parse('<%=historyChatsStr %>'.replaceAll("\n", "\\n"))
+		historyChats: JSON.parse('<%=historyChatsStr %>'.replaceAll("\n", "\\n")),
+		isPage,
+		darkClass: "<%=chatbotTheme.equals("dark")?"chat-dark":"" %>"
 	}
 );
 
@@ -38,7 +44,7 @@ document.addEventListener('mousedown', e=>{
 	const {target} = e;
 	
 	if(!target.closest(".edit-chat-btn") && chatHeader.state.editingItem) {
-		if(!target.closest(".comGPT .chat-history .edit-chat")) {
+		if(!target.closest(comGptClass + " .chat-history .edit-chat")) {
 			const {editingItem} = chatHeader.state;
 			const {textarea} = editingItem;
 			const {value, defaultValue} = textarea;
@@ -64,7 +70,7 @@ document.addEventListener('mousedown', e=>{
 		}
 	}
 
-	if(!target.closest(".comGPT .chat-history .dropdown-item .three-dot") && chatMore.state.display != "none") {
+	if(!target.closest(comGptClass + " .chat-history .dropdown-item .three-dot") && chatMore.state.display != "none") {
 		if(!target.closest(".chat-more")) {
 			chatMore.hideChatMore();
 		}
