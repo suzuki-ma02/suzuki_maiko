@@ -7,7 +7,7 @@ export default class HumanMessage extends Component {
 		
 		return (
 			<div className="d-flex flex-row justify-content-end pt-1">
-				<div className="chat-area" id="chatArea">
+				<div className="chat-area">
 					<p className="small p-2 me-3 mb-1 rounded-3 bg-primary-bl text-white">{content}</p>
 				</div>
 			</div>

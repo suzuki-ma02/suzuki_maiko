@@ -57,16 +57,25 @@ export default class ChatMore extends Component {
 	
 	render(){
 		const {chatId, title, left, top, display} = this.state;
+		const {darkClass} = this.props;
 
 		return (
 			<div className="dropdown-menu show chat-more" style={{display, left, top}}>
 				<ul className="list-unstyled">
-					<li><a className="dropdown-item edit-chat-btn" href="javascript:void(0);" onClick={()=>this.editChatTitle(chatId, title)}>
+					<li><a 
+							className={"dropdown-item edit-chat-btn " + darkClass}
+							href="javascript:void(0);"
+							onClick={()=>this.editChatTitle(chatId, title)}
+						>
 						{Liferay.Language.get('edit-chat-title')}
 					</a></li>
-					<li className="dropdown-divider"></li>
-					<li><a className="dropdown-item" href="javascript:void(0);" onClick={()=>this.deleteChat(chatId, title)}>
-							{Liferay.Language.get('delete-chat')}
+					<li className={"dropdown-divider " + darkClass}></li>
+					<li><a
+							className={"dropdown-item " + darkClass}
+							href="javascript:void(0);"
+							onClick={()=>this.deleteChat(chatId, title)}
+						>
+						{Liferay.Language.get('delete-chat')}
 					</a></li>
 				</ul>
 			</div>

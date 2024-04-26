@@ -76,18 +76,41 @@ export default class HistoryItem extends Component {
 	
 	render(){
 		const {hover, edit, chatId, title} = this.state;
-		const {isShowDetail} = this.props;
+		const {isShowDetail, darkClass} = this.props;
 		
 		let displayThreeDot = "";
-		let backgroundColor = "#F0F5FF";
+		let color;
+		let backgroundColor;
 		
 		if(!hover) displayThreeDot = "none";
-		if(!isShowDetail) backgroundColor ="#FFF";
+		
+		if(darkClass == "chat-dark") {
+			color = "#D1D2D3";
+			if(isShowDetail) {
+				backgroundColor = "#46484A";
+			}else {
+				backgroundColor ="#1a1d21";
+			}
+		}else {
+			color = "#6B6C7E";
+			if(isShowDetail) {
+				backgroundColor = "#F0F5FF";
+			}else {
+				backgroundColor ="#fff";
+			}
+		}
 		
 		if(edit) {
+			let borderColor = "";
+			let textAreaBackgroundColor = "";
+			if(darkClass == "chat-dark") {
+				borderColor = "#767676";
+				textAreaBackgroundColor = "#363636";
+			}
+			
 			return (
 				<li className="dropdown-item edit-chat" style={{backgroundColor}}>
-					<textarea ref={c=>this.textarea=c} defaultValue={title} autoFocus onKeyDown={()=>this.handleKeyDown()} />
+					<textarea ref={c=>this.textarea=c} defaultValue={title} autoFocus onKeyDown={()=>this.handleKeyDown()} style={{color, borderColor, backgroundColor: textAreaBackgroundColor}}/>
 				</li>
 			)
 		}else {
@@ -97,7 +120,7 @@ export default class HistoryItem extends Component {
 					data-chat-id={chatId}
 					onMouseEnter={()=>this.handleMouseEnter()}
 					onMouseLeave={()=>this.handleMouseLeave()}
-					style={{backgroundColor}}
+					style={{color, backgroundColor}}
 				>
 					<span title={title} onClick={()=>this.openDetail(chatId)}>{title}</span>
 					<span style={{display:displayThreeDot}} className="three-dot">

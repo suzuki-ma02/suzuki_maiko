@@ -52,23 +52,27 @@ export default class ChatHeader extends Component {
 		this.setState({displayHistory: displayHistory == "none"? "" : "none"});
 	}
 	
+	darkLight() {
+		this.props.darkLight();
+	}
+	
 	render(){
-		const {chatTitle, isFull, historyChats, currentChatId} = this.props;
+		const {chatTitle, isFull, historyChats, currentChatId, darkClass} = this.props;
 		const {displayHistory} = this.state;
 		let displayNewChat = "none";
-		let displayHistoryClass = "btn btn-primary btn-sm";
+		let displayHistoryClass = "";
 		
 		if(currentChatId) displayNewChat = "";
-		if(displayHistory == "") displayHistoryClass += " display-history";
+		if(displayHistory == "") displayHistoryClass = "display-history";
 			
 		return (
 			<div 
-				className="title card-header d-flex justify-content-between align-items-center p-3"
+				className={"title card-header d-flex justify-content-between align-items-center p-3 " + darkClass}
 				onMouseDown={()=>this.handleMoveMouseDown()}
 			>
 				<div className="dropdown" ref={c=>this.dropdownDiv=c}>
-					<button onClick={()=>this.displayHistory()} className={displayHistoryClass} ref={c=>this.displayHistoryBtn=c} data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
-					<button onClick={()=>this.newChat()} className="addChat btn btn-primary btn-sm" data-mdb-ripple-color="dark" style={{display: displayNewChat}}><i className="icon-plus"></i></button>
+					<button onClick={()=>this.displayHistory()} className={"btn btn-primary btn-sm " + displayHistoryClass + " " + darkClass} ref={c=>this.displayHistoryBtn=c} data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
+					<button onClick={()=>this.newChat()} className={"addChat btn btn-primary btn-sm " + darkClass} data-mdb-ripple-color="dark" style={{display: displayNewChat}}><i className="icon-plus"></i></button>
 					
 					<div className="dropdown-menu show chat-history" style={{display: displayHistory}}>
 						<ul className="list-unstyled" id="historySort">
@@ -76,6 +80,7 @@ export default class ChatHeader extends Component {
 							historyChats.map(chat => <HistoryItem
 									key={chat.chatId}
 									chat={chat}
+									darkClass={darkClass}
 									openDetail={chatId=>this.openDetail(chatId)} 
 									displayChatMore={(item, btnLeft, btnTop, chatId, title)=>this.displayChatMore(item, btnLeft, btnTop, chatId, title)}
 									setEditingItem={(item)=>this.setEditingItem(item)}
@@ -90,12 +95,14 @@ export default class ChatHeader extends Component {
 						setEditingItem={(editingItem)=>this.setEditingItem(editingItem)}
 						newChat={()=>this.newChat()}
 						currentChatId={currentChatId}
+						darkClass={darkClass}
 					/>
 				</div>
-				<h5 className="mb-0">{chatTitle}</h5>
+				<h5 className={"mb-0 " + darkClass}>{chatTitle}</h5>
 				<div style={{display: "flex"}}>
-					<button className="big btn btn-primary btn-sm modal-fullscreen" data-mdb-ripple-color="dark" onClick={()=>this.smallFull()}><i className={isFull ? "icon-resize-small" : "icon-resize-full"}></i></button>
-					<button className="closeChat btn btn-primary btn-sm" data-mdb-ripple-color="dark" onClick={()=>this.closeChat()}><i className="icon-remove"></i></button>
+					<button className={"darkLight btn btn-primary btn-sm modal-fullscreen " + darkClass} data-mdb-ripple-color="dark" onClick={()=>this.darkLight()}><i className={darkClass=="chat-dark" ? "icon-sun" : "icon-moon"}></i></button>
+					<button className={"big btn btn-primary btn-sm modal-fullscreen " + darkClass} data-mdb-ripple-color="dark" onClick={()=>this.smallFull()}><i className={isFull ? "icon-resize-small" : "icon-resize-full"}></i></button>
+					<button className={"closeChat btn btn-primary btn-sm " + darkClass} data-mdb-ripple-color="dark" onClick={()=>this.closeChat()}><i className="icon-remove"></i></button>
 				</div>
 			</div>
 		)

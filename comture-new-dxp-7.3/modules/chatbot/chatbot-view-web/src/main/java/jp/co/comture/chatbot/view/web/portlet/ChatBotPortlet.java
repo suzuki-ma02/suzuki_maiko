@@ -35,12 +35,14 @@ import jp.co.comture.chatbot.view.web.constants.ChatBotPortletKeys;
 	property = {
 		"com.liferay.portlet.display-category=category.sample",
 		"com.liferay.portlet.header-portlet-css=/css/index.css",
+		"com.liferay.portlet.header-portlet-css=/css/index-page.css",
 		"com.liferay.portlet.instanceable=true",
 		"javax.portlet.init-param.template-path=/",
 		"javax.portlet.init-param.view-template=/view.jsp",
 		"javax.portlet.name=" + ChatBotPortletKeys.ChatBot,
 		"javax.portlet.resource-bundle=content.Language",
-		"javax.portlet.security-role-ref=power-user,user"
+		"javax.portlet.security-role-ref=power-user,user",
+		"javax.portlet.init-param.config-template=/configuration.jsp"
 	},
 	service = Portlet.class
 )
@@ -62,7 +64,6 @@ public class ChatBotPortlet extends MVCPortlet {
 		_chatBotConfiguration = ConfigurableUtil.createConfigurable(
 				ChatBotConfiguration.class, properties);
 	}
-	
 	
 	@Override
 	public void doView(

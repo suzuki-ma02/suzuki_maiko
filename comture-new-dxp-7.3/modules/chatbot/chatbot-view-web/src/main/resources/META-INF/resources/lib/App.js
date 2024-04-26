@@ -39,7 +39,8 @@ export default class App extends Component {
 			minPageYTextArea: null,
 			maxPageYTextArea: null,
 			minHeightTextArea: null,
-			maxHeightTextArea: 350
+			maxHeightTextArea: 350,
+			darkClass: props.darkClass
 		};
 	}
 	
@@ -75,6 +76,11 @@ export default class App extends Component {
 		}
 			
 		this.setState({isFull:!isFull});
+	}
+	
+	darkLight() {
+		const isDark = this.state.darkClass == "chat-dark";
+		this.setState({darkClass: isDark ? "" : "chat-dark"});
 	}
 	
 	closeChat() {
@@ -518,38 +524,43 @@ export default class App extends Component {
 	
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
-		const {messages, historyChats, isFull, currentChatId} = this.state;
+		const {messages, historyChats, isFull, currentChatId, darkClass} = this.state;
+		
 		return (
 			<div className="comGPT">
-				<button onClick={()=>this.popupChatBot()}className="bt btn btn-primary btn-sm">
+				<button onClick={()=>this.popupChatBot()} className={"bt btn btn-primary btn-sm " + darkClass}>
 					<img src={charactorIcon} alt="avatar 1" style={{width: "45px", height: "100%"}} />
 				</button>
 				<div className="popup-bg">
-					<div className="popup" ref={c=>this.popup=c}>
+					<div className={"popup " + darkClass} ref={c=>this.popup=c}>
 						<ChatHeader
 							ref={c=>this.chatHeader=c}
 							isFull={isFull}
 							chatTitle = {chatTitle}
 							currentChatId = {currentChatId}
 							historyChats={historyChats}
+							darkClass={darkClass}
 							smallFull={()=>this.smallFull()}
 							closeChat={()=>this.closeChat()}
 							newChat={()=>this.newChat()}
 							refreshHistoryChats = {()=>this.refreshHistoryChats()}
 							openDetail = {(chatId)=>this.openDetail(chatId)}
 							handleMoveMouseDown={(pageX, pageY)=>this.handleMoveMouseDown(pageX, pageY)}
+							darkLight={()=>this.darkLight()}
 						/>
 						<ChatBody
 							ref={c=>this.chatBody=c}
 							charactorIcon={charactorIcon}
 							messages={messages}
+							darkClass={darkClass}
 						/>
 						<ChatFooter
 							ref={c=>this.chatFooter=c}
 							sendMessage = {userInput=>this.sendMessage(userInput)}
 							handleMouseDownTextArea = {pageY=>this.handleMouseDownTextArea(pageY)}
+							darkClass={darkClass}
 						/>
-						<ChatPrivacy />
+						<ChatPrivacy darkClass={darkClass} />
 						<ChatChange
 							handleMouseDown={(pageX, pageY, switchDirection)=>this.handleMouseDownChatChange(pageX, pageY, switchDirection)}
 							isFull={isFull}
