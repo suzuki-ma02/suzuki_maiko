@@ -1,3 +1,0 @@
-dependencies {
-	implementation 'com.liferay:com.liferay.translation.web:2.0.88'
-}
