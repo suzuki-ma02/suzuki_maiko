@@ -31,6 +31,9 @@
 	box-shadow: 0 1px 5px -1px rgba(0, 0, 0, 0.3);
 	border-radius: 0.25rem;
 }
+.comGPT .popup .bot-message {
+	background-color: #f5f6f7;
+}
 .comGPT .popup .bot-message.chat-dark {
 	color: #d1d2d3;
 	background-color: #363636;
