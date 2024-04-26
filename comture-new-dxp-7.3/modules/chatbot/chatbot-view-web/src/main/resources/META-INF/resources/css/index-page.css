@@ -15,6 +15,9 @@
 	box-shadow: 0 1px 5px -1px rgba(0, 0, 0, 0.3);
 	border-radius: 0.25rem;
 }
+.comGPT-page .popup .bot-message {
+	background-color: #f5f6f7;
+}
 .comGPT-page .popup .bot-message.chat-dark {
 	color: #d1d2d3;
 	background-color: #363636;
@@ -138,7 +141,7 @@
 	min-width: 200px;
 	max-width: 200px;
 	max-height: 380px;
-	border-color: #767676;
+	border-width: 0;
 }
 .comGPT-page .card-header .chat-history .dropdown-item {
 	display: flex;
@@ -182,7 +185,7 @@
 	padding: 0 0;
 	min-width: 200px;
 	max-width: 200px;
-	border-color: #767676;
+	border-width: 0;
 }
 .comGPT-page .card-header .chat-more a.chat-dark {
 	color: #D1D2D3;
