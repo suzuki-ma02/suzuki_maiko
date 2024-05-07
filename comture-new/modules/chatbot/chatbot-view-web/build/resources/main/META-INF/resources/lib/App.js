@@ -505,24 +505,25 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         value: function () {
           var _sendChat = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(content, runningChatId) {
             var _this4 = this;
-            var _this$props, chatGptApiKey, endPoint, modelName, initMessages, _customElements$get, encodingForModel, encoding, promptTokens, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, messages, lastIndex, chatArea;
+            var _this$props, chatGptApiKey, endPoint, modelName, messages, initMessages, _customElements$get, encodingForModel, encoding, promptTokens, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, lastIndex, chatArea;
             return _regeneratorRuntime().wrap(function _callee$(_context) {
               while (1) switch (_context.prev = _context.next) {
                 case 0:
-                  _this$props = this.props, chatGptApiKey = _this$props.chatGptApiKey, endPoint = _this$props.endPoint, modelName = _this$props.modelName; // チャットの初期メッセージを定義
-                  initMessages = [{
+                  _this$props = this.props, chatGptApiKey = _this$props.chatGptApiKey, endPoint = _this$props.endPoint, modelName = _this$props.modelName;
+                  messages = this.state.messages;
+                  initMessages = messages.map(function (message) {
+                    var role;
+                    if (message.isBot) role = "assistant";else role = "user";
+                    return {
+                      role: role,
+                      content: message.content
+                    };
+                  });
+                  initMessages.unshift({
                     role: "system",
                     //役割
                     content: '人工知能として振る舞ってください。'
-                  }, {
-                    role: "assistant",
-                    //AIからの回答
-                    content: "こんにちは、私はスマート人工知能です。"
-                  }, {
-                    role: "user",
-                    // ユーザーからのメッセージ 
-                    content: content
-                  }];
+                  });
                   _customElements$get = customElements.get("liferay-custom-element"), encodingForModel = _customElements$get.encodingForModel;
                   encoding = encodingForModel(modelName);
                   promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
@@ -553,16 +554,15 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                       stream: true
                     })
                   }; // fetch APIを使用してリクエストを送信
-                  _context.next = 9;
+                  _context.next = 11;
                   return fetch(endPoint, requestOptions);
-                case 9:
+                case 11:
                   resp = _context.sent;
                   reader = resp.body.getReader();
                   decoder = new TextDecoder('utf-8');
                   _this = this;
                   openAiMessageId = null;
                   responseText = "";
-                  messages = this.state.messages;
                   messages.push({
                     isBot: true
                   });
@@ -615,7 +615,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                       _this4.refreshHistoryChats();
                     });
                   });
-                case 20:
+                case 21:
                 case "end":
                   return _context.stop();
               }
