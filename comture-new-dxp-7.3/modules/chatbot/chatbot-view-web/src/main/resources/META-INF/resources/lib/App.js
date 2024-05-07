@@ -131,22 +131,22 @@ export default class App extends Component {
 	async sendChat(content, runningChatId) {
 		
 		const {chatGptApiKey, endPoint, modelName} = this.props;
+		const {messages} = this.state;
 		
-		// チャットの初期メッセージを定義
-		const initMessages = [
-			{
-				role: "system", //役割
-				content: '人工知能として振る舞ってください。'
-			},
-			{
-				role: "assistant", //AIからの回答
-				content: "こんにちは、私はスマート人工知能です。"
-			},
-			{
-				role: "user", // ユーザーからのメッセージ 
-				content
-			}
-		];
+		let initMessages = messages.map(message=>{
+			let role;
+			if(message.isBot)
+				role = "assistant";
+			else
+				role = "user";
+			
+			return {role, content: message.content};
+		});
+		
+		initMessages.unshift({
+			role: "system", //役割
+			content: '人工知能として振る舞ってください。'
+		});
 		
 		Liferay.Service(
 				'/comture.message/add-message-new',
@@ -185,7 +185,6 @@ export default class App extends Component {
 		let openAiMessageId = null;
 		let responseText = "";
 		
-		const {messages} = this.state;
 		messages.push({isBot: true});
 		const lastIndex = messages.length - 1;
 		const {chatArea} = this.chatBody;
