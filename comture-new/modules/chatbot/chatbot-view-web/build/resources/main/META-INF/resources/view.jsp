@@ -23,7 +23,8 @@ const chatApp = main.default(
 		charactorIcon: "<%=charactorIcon %>",
 		historyChats: JSON.parse('<%=historyChatsStr %>'.replaceAll("\n", "\\n")),
 		isPage,
-		darkClass: "<%=chatbotTheme.equals("dark")?"chat-dark":"" %>"
+		darkClass: "<%=chatbotTheme.equals("dark")?"chat-dark":"" %>",
+		chatbotChatContext: <%=chatbotChatContext %>
 	}
 );
 

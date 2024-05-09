@@ -21,6 +21,13 @@
 			<aui:option label="dark" value="dark" />
 		</aui:select>
 	</aui:fieldset>
+	<aui:fieldset>
+		<aui:select label="chatbot-chat-context" name="chatbotChatContext" value='<%=chatbotChatContext %>'>
+			<aui:option label="chat-context-no" value="0" />
+			<aui:option label="chat-context-one-before" value="1" />
+			<aui:option label="chat-context-all" value="2" />
+		</aui:select>
+	</aui:fieldset>
 
 	<aui:button-row>
 		<aui:button type="submit" />

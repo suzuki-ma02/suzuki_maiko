@@ -42,7 +42,6 @@ import jp.co.comture.chatbot.view.web.constants.ChatBotPortletKeys;
 		"javax.portlet.name=" + ChatBotPortletKeys.ChatBot,
 		"javax.portlet.resource-bundle=content.Language",
 		"javax.portlet.security-role-ref=power-user,user",
-		//"javax.portlet.display-name=P1Z2 Portlet",
 		"javax.portlet.init-param.config-template=/configuration.jsp"
 	},
 	service = Portlet.class

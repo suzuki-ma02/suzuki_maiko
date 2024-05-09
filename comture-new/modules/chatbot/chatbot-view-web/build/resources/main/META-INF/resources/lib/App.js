@@ -505,12 +505,59 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         value: function () {
           var _sendChat = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(content, runningChatId) {
             var _this4 = this;
-            var _this$props, chatGptApiKey, endPoint, modelName, messages, initMessages, _customElements$get, encodingForModel, encoding, promptTokens, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, lastIndex, chatArea;
+            var _this$props, chatGptApiKey, endPoint, modelName, chatbotChatContext, messages, initMessages, length, _customElements$get, encodingForModel, encoding, promptTokens, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, lastIndex, chatArea;
             return _regeneratorRuntime().wrap(function _callee$(_context) {
               while (1) switch (_context.prev = _context.next) {
                 case 0:
-                  _this$props = this.props, chatGptApiKey = _this$props.chatGptApiKey, endPoint = _this$props.endPoint, modelName = _this$props.modelName;
+                  _this$props = this.props, chatGptApiKey = _this$props.chatGptApiKey, endPoint = _this$props.endPoint, modelName = _this$props.modelName, chatbotChatContext = _this$props.chatbotChatContext;
                   messages = this.state.messages;
+                  _context.t0 = chatbotChatContext;
+                  _context.next = _context.t0 === 0 ? 5 : _context.t0 === 1 ? 7 : _context.t0 === 2 ? 11 : 14;
+                  break;
+                case 5:
+                  initMessages = [{
+                    role: "system",
+                    //役割
+                    content: '人工知能として振る舞ってください。'
+                  }, {
+                    role: "assistant",
+                    //AIからの回答
+                    content: Liferay.Language.get('chat-start-message')
+                  }, {
+                    role: "user",
+                    // ユーザーからのメッセージ 
+                    content: content
+                  }];
+                  return _context.abrupt("break", 14);
+                case 7:
+                  length = messages.length;
+                  if (length >= 4) {
+                    initMessages = messages.slice(length - 3, length).map(function (message) {
+                      var role;
+                      if (message.isBot) role = "assistant";else role = "user";
+                      return {
+                        role: role,
+                        content: message.content
+                      };
+                    });
+                  } else {
+                    initMessages = [{
+                      role: "assistant",
+                      //AIからの回答
+                      content: Liferay.Language.get('chat-start-message')
+                    }, {
+                      role: "user",
+                      // ユーザーからのメッセージ 
+                      content: content
+                    }];
+                  }
+                  initMessages.unshift({
+                    role: "system",
+                    //役割
+                    content: '人工知能として振る舞ってください。'
+                  });
+                  return _context.abrupt("break", 14);
+                case 11:
                   initMessages = messages.map(function (message) {
                     var role;
                     if (message.isBot) role = "assistant";else role = "user";
@@ -524,6 +571,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                     //役割
                     content: '人工知能として振る舞ってください。'
                   });
+                  return _context.abrupt("break", 14);
+                case 14:
                   _customElements$get = customElements.get("liferay-custom-element"), encodingForModel = _customElements$get.encodingForModel;
                   encoding = encodingForModel(modelName);
                   promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
@@ -554,9 +603,9 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                       stream: true
                     })
                   }; // fetch APIを使用してリクエストを送信
-                  _context.next = 11;
+                  _context.next = 21;
                   return fetch(endPoint, requestOptions);
-                case 11:
+                case 21:
                   resp = _context.sent;
                   reader = resp.body.getReader();
                   decoder = new TextDecoder('utf-8');
@@ -615,7 +664,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                       _this4.refreshHistoryChats();
                     });
                   });
-                case 21:
+                case 31:
                 case "end":
                   return _context.stop();
               }
