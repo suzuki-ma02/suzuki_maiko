@@ -22,9 +22,9 @@ public class ChatBotConfigurationAction extends DefaultConfigurationAction {
 	public void processAction(PortletConfig portletConfig, ActionRequest actionRequest,	ActionResponse actionResponse)
 		throws Exception {
 
-		setPreference(actionRequest, "chatbotDisplay", ParamUtil.getString(actionRequest, "chatbotDisplay", "defaultDisplay"));
-		
-		setPreference(actionRequest, "chatbotTheme", ParamUtil.getString(actionRequest, "chatbotTheme", "defaultTheme"));
+		setPreference(actionRequest, "chatbotDisplay", ParamUtil.getString(actionRequest, "chatbotDisplay", "modal"));
+		setPreference(actionRequest, "chatbotTheme", ParamUtil.getString(actionRequest, "chatbotTheme", "light"));
+		setPreference(actionRequest, "chatbotChatContext", ParamUtil.getString(actionRequest, "chatbotChatContext", "1"));
 
 		super.processAction(portletConfig, actionRequest, actionResponse);
 	}

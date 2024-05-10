@@ -47,4 +47,5 @@ if (chatBotConfiguration != null) {
 
 String chatbotDisplay = (String)portletPreferences.getValue("chatbotDisplay", "modal");
 String chatbotTheme = (String)portletPreferences.getValue("chatbotTheme", "light");
+String chatbotChatContext = (String)portletPreferences.getValue("chatbotChatContext", "1");
 %>

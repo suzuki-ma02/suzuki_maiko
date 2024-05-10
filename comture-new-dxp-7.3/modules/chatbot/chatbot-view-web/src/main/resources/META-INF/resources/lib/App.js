@@ -130,23 +130,73 @@ export default class App extends Component {
 	
 	async sendChat(content, runningChatId) {
 		
-		const {chatGptApiKey, endPoint, modelName} = this.props;
+		const {chatGptApiKey, endPoint, modelName, chatbotChatContext} = this.props;
 		const {messages} = this.state;
+		let initMessages;
 		
-		let initMessages = messages.map(message=>{
-			let role;
-			if(message.isBot)
-				role = "assistant";
-			else
-				role = "user";
-			
-			return {role, content: message.content};
-		});
-		
-		initMessages.unshift({
-			role: "system", //役割
-			content: '人工知能として振る舞ってください。'
-		});
+		switch (chatbotChatContext) {
+			case 0:
+				initMessages = [
+					{
+						role: "system", //役割
+						content: '人工知能として振る舞ってください。'
+					},
+					{
+						role: "assistant", //AIからの回答
+						content: Liferay.Language.get('chat-start-message')
+					},
+					{
+						role: "user", // ユーザーからのメッセージ 
+						content
+					}
+				];
+				break;
+			case 1:
+				const {length} = messages;
+				if(length >= 4) {
+					initMessages = messages.slice(length - 3,length).map(message=>{
+						let role;
+						if(message.isBot)
+							role = "assistant";
+						else
+							role = "user";
+						
+						return {role, content: message.content};
+					});
+				} else {
+					initMessages = [
+						{
+							role: "assistant", //AIからの回答
+							content: Liferay.Language.get('chat-start-message')
+						},
+						{
+							role: "user", // ユーザーからのメッセージ 
+							content
+						}
+					];
+				}
+				
+				initMessages.unshift({
+					role: "system", //役割
+					content: '人工知能として振る舞ってください。'
+				});
+				break;
+			case 2:
+				initMessages = messages.map(message=>{
+					let role;
+					if(message.isBot)
+						role = "assistant";
+					else
+						role = "user";
+					
+					return {role, content: message.content};
+				});
+				initMessages.unshift({
+					role: "system", //役割
+					content: '人工知能として振る舞ってください。'
+				});
+				break;
+		}
 		
 		Liferay.Service(
 				'/comture.message/add-message-new',
