@@ -2,8 +2,6 @@ package jp.co.comture.chatbot.view.web.portlet;
 
 import com.liferay.frontend.js.loader.modules.extender.npm.NPMResolver;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.WebKeys;
@@ -54,8 +52,6 @@ public class ChatBotPortlet extends MVCPortlet {
 	@Reference
 	private NPMResolver _npmResolver;
 	
-	private static final Log _log = LogFactoryUtil.getLog(ChatBotPortlet.class);
-
 	private volatile ChatBotConfiguration _chatBotConfiguration;
 	
 	@Activate
@@ -72,7 +68,6 @@ public class ChatBotPortlet extends MVCPortlet {
 		
 		ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		String historyChatsStr =chatLocalService.getHistoryChatsNew(themeDisplay.getUserId()); 
-		_log.info(historyChatsStr);
 		
 		renderRequest.setAttribute(Constants.HISTORY_CHATS_STR, historyChatsStr);
 		renderRequest.setAttribute(ChatBotConfiguration.class.getName(), _chatBotConfiguration);

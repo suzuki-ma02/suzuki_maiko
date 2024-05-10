@@ -27,9 +27,23 @@
 			<aui:option label="chat-context-one-before" value="1" />
 			<aui:option label="chat-context-all" value="2" />
 		</aui:select>
+		<h5 class="chatbot-config-select-note"><liferay-ui:message key="chat-token-note" /></h5>
 	</aui:fieldset>
 
 	<aui:button-row>
 		<aui:button type="submit" />
 	</aui:button-row>
 </aui:form>
+
+<style>
+.chatbot-config-select-note::before {
+	content: "\26A0";
+	color: orange;
+  	display: inline-block;
+  	font-size: x-large;
+   	vertical-align: sub
+}
+.panel-body:has(> .chatbot-config-select-note) .form-group {
+	margin-bottom: 5px !important;
+}
+</style>
