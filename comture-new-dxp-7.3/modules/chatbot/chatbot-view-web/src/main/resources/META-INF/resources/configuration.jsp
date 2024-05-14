@@ -43,7 +43,12 @@
   	font-size: x-large;
    	vertical-align: sub
 }
-.panel-body:has(> .chatbot-config-select-note) .form-group {
+div:has(> .chatbot-config-select-note) .form-group {
 	margin-bottom: 5px !important;
 }
+.portlet-configuration-setup .fieldset {
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
 </style>
