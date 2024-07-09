@@ -21,7 +21,6 @@ const chatApp = main.default(
 		modelName: "<%=modelName %>",
 		chatTitle: "<%=chatTitle %>",
 		charactorIcon: "<%=charactorIcon %>",
-		historyChats: JSON.parse('<%=historyChatsStr %>'.replaceAll("\n", "\\n")),
 		isPage,
 		darkClass: "<%=chatbotTheme.equals("dark")?"chat-dark":"" %>",
 		chatbotChatContext: <%=chatbotChatContext %>

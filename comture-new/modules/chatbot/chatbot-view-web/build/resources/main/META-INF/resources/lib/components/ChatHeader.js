@@ -98,7 +98,8 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
         _classCallCheck(this, ChatHeader);
         _this = _callSuper(this, ChatHeader);
         _this.state = {
-          displayHistory: 'none'
+          displayHistory: 'none',
+          isInitedHistory: false
         };
         return _this;
       }
@@ -159,9 +160,21 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
         key: "displayHistory",
         value: function displayHistory() {
           var displayHistory = this.state.displayHistory;
-          this.setState({
-            displayHistory: displayHistory == "none" ? "" : "none"
-          });
+          if (displayHistory == "none") {
+            if (!this.state.isInitedHistory) {
+              this.setState({
+                isInitedHistory: true
+              });
+              this.props.refreshHistoryChats();
+            }
+            this.setState({
+              displayHistory: ""
+            });
+          } else {
+            this.setState({
+              displayHistory: "none"
+            });
+          }
         }
       }, {
         key: "darkLight",
@@ -216,7 +229,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/components/ChatHeader", ['modu
             }, /*#__PURE__*/_react["default"].createElement("i", {
               className: "icon-plus"
             })), /*#__PURE__*/_react["default"].createElement("div", {
-              className: "dropdown-menu dropdown-menu-indicator-start show chat-history",
+              className: "dropdown-menu show chat-history",
               style: {
                 display: displayHistory
               }

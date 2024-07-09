@@ -9,7 +9,7 @@ export default class AppPage extends Component {
 		super(props);
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
-			historyChats: props.historyChats,
+			historyChats: [],
 			currentChatId: null,
 			isResizeTextArea: false,
 			beforeYTextArea: null,
@@ -30,19 +30,6 @@ export default class AppPage extends Component {
 	darkLight() {
 		const isDark = this.state.darkClass == "chat-dark";
 		this.setState({darkClass: isDark ? "" : "chat-dark"});
-	}
-	
-	caculateTokensFromPrompt(messages, encoding) {
-		let numTokens = 0;
-		for (const message of messages) {
-			numTokens += 4; // every message follows <im_start>{role/name}\n{content}<im_end>\n
-		    for (const [key, value] of Object.entries(message)) {
-		    	numTokens += encoding.encode(value).length;
-		    	if (key === "name") numTokens -= 1; // role is always required and always 1 token
-		    }
-		}
-	  		
-		return numTokens;
 	}
 	
 	sendMessage(content) {
@@ -154,11 +141,6 @@ export default class AppPage extends Component {
 				});
 				break;
 		}
-		
-		const {encodingForModel} = customElements.get("liferay-custom-element");
-		const encoding = encodingForModel(modelName);
-		const promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
-		
 		Liferay.Service(
 				'/comture.message/add-message-new',
 				{
@@ -166,7 +148,7 @@ export default class AppPage extends Component {
 					openAiMessageId: null, // TODO 
 					isBot: false,
 					content,
-					token: promptTokens
+					token: 0 // TODO
 				}, messageId=>{
 					if(!messageId) console.error();
 					this.refreshHistoryChats();
@@ -239,9 +221,6 @@ export default class AppPage extends Component {
 		})
 		.catch(console.error)
 		.finally(()=>{
-			
-			const completionTokens = encoding.encode(responseText).length;
-			
 			Liferay.Service(
 				'/comture.message/add-message-new',
 				{
@@ -249,7 +228,7 @@ export default class AppPage extends Component {
 					openAiMessageId, //TODO
 					isBot: true,
 					content: responseText,
-					token: completionTokens
+					token: 0 //TODO
 				}, messageId=>{
 					if(!messageId) console.error();
 					this.refreshHistoryChats();

@@ -226,69 +226,6 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         });
       };
     }
-    function _slicedToArray(arr, i) {
-      return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
-    }
-    function _nonIterableRest() {
-      throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-    }
-    function _iterableToArrayLimit(r, l) {
-      var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];if (null != t) {
-        var e,
-            n,
-            i,
-            u,
-            a = [],
-            f = !0,
-            o = !1;try {
-          if (i = (t = t.call(r)).next, 0 === l) {
-            if (Object(t) !== t) return;f = !1;
-          } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
-        } catch (r) {
-          o = !0, n = r;
-        } finally {
-          try {
-            if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
-          } finally {
-            if (o) throw n;
-          }
-        }return a;
-      }
-    }
-    function _arrayWithHoles(arr) {
-      if (Array.isArray(arr)) return arr;
-    }
-    function _createForOfIteratorHelper(o, allowArrayLike) {
-      var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"];if (!it) {
-        if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") {
-          if (it) o = it;var i = 0;var F = function F() {};return { s: F, n: function n() {
-              if (i >= o.length) return { done: true };return { done: false, value: o[i++] };
-            }, e: function e(_e) {
-              throw _e;
-            }, f: F };
-        }throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-      }var normalCompletion = true,
-          didErr = false,
-          err;return { s: function s() {
-          it = it.call(o);
-        }, n: function n() {
-          var step = it.next();normalCompletion = step.done;return step;
-        }, e: function e(_e2) {
-          didErr = true;err = _e2;
-        }, f: function f() {
-          try {
-            if (!normalCompletion && it["return"] != null) it["return"]();
-          } finally {
-            if (didErr) throw err;
-          }
-        } };
-    }
-    function _unsupportedIterableToArray(o, minLen) {
-      if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
-    }
-    function _arrayLikeToArray(arr, len) {
-      if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];return arr2;
-    }
     function _defineProperty(obj, key, value) {
       key = _toPropertyKey(key);if (key in obj) {
         Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });
@@ -365,7 +302,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
             isBot: true,
             content: Liferay.Language.get('chat-start-message')
           }],
-          historyChats: props.historyChats,
+          historyChats: [],
           currentChatId: null,
           isFull: false,
           isDrag: false,
@@ -431,31 +368,6 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
           popup.parentElement.style.display = 'none';
         }
       }, {
-        key: "caculateTokensFromPrompt",
-        value: function caculateTokensFromPrompt(messages, encoding) {
-          var numTokens = 0;
-          var _iterator = _createForOfIteratorHelper(messages),
-              _step;
-          try {
-            for (_iterator.s(); !(_step = _iterator.n()).done;) {
-              var message = _step.value;
-              numTokens += 4; // every message follows <im_start>{role/name}\n{content}<im_end>\n
-              for (var _i = 0, _Object$entries = Object.entries(message); _i < _Object$entries.length; _i++) {
-                var _Object$entries$_i = _slicedToArray(_Object$entries[_i], 2),
-                    key = _Object$entries$_i[0],
-                    value = _Object$entries$_i[1];
-                numTokens += encoding.encode(value).length;
-                if (key === "name") numTokens -= 1; // role is always required and always 1 token
-              }
-            }
-          } catch (err) {
-            _iterator.e(err);
-          } finally {
-            _iterator.f();
-          }
-          return numTokens;
-        }
-      }, {
         key: "sendMessage",
         value: function sendMessage(content) {
           var _this3 = this;
@@ -505,7 +417,7 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
         value: function () {
           var _sendChat = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(content, runningChatId) {
             var _this4 = this;
-            var _this$props, chatGptApiKey, endPoint, modelName, chatbotChatContext, messages, initMessages, length, _customElements$get, encodingForModel, encoding, promptTokens, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, lastIndex, chatArea;
+            var _this$props, chatGptApiKey, endPoint, modelName, chatbotChatContext, messages, initMessages, length, requestOptions, resp, reader, decoder, _this, openAiMessageId, responseText, lastIndex, chatArea;
             return _regeneratorRuntime().wrap(function _callee$(_context) {
               while (1) switch (_context.prev = _context.next) {
                 case 0:
@@ -573,16 +485,13 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                   });
                   return _context.abrupt("break", 14);
                 case 14:
-                  _customElements$get = customElements.get("liferay-custom-element"), encodingForModel = _customElements$get.encodingForModel;
-                  encoding = encodingForModel(modelName);
-                  promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
                   Liferay.Service('/comture.message/add-message-new', {
                     chatId: runningChatId,
                     openAiMessageId: null,
                     // TODO 
                     isBot: false,
                     content: content,
-                    token: promptTokens
+                    token: 0 //TODO
                   }, function (messageId) {
                     if (!messageId) console.error();
                     _this4.refreshHistoryChats();
@@ -603,9 +512,9 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                       stream: true
                     })
                   }; // fetch APIを使用してリクエストを送信
-                  _context.next = 21;
+                  _context.next = 18;
                   return fetch(endPoint, requestOptions);
-                case 21:
+                case 18:
                   resp = _context.sent;
                   reader = resp.body.getReader();
                   decoder = new TextDecoder('utf-8');
@@ -651,20 +560,19 @@ Liferay.Loader.define("chatbot-view-web@1.0.0/lib/App", ['module', 'exports', 'r
                     });
                     return reader.read().then(process);
                   })["catch"](console.error)["finally"](function () {
-                    var completionTokens = encoding.encode(responseText).length;
                     Liferay.Service('/comture.message/add-message-new', {
                       chatId: runningChatId,
                       openAiMessageId: openAiMessageId,
                       //TODO
                       isBot: true,
                       content: responseText,
-                      token: completionTokens
+                      token: 0 //TODO
                     }, function (messageId) {
                       if (!messageId) console.error();
                       _this4.refreshHistoryChats();
                     });
                   });
-                case 31:
+                case 28:
                 case "end":
                   return _context.stop();
               }

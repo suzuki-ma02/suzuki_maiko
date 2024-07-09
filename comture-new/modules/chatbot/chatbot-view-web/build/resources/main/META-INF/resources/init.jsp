@@ -26,7 +26,6 @@ String endPoint = StringPool.BLANK;
 String modelName = StringPool.BLANK;
 String chatTitle = StringPool.BLANK;
 String charactorIcon = StringPool.BLANK;
-String historyChatsStr = (String)renderRequest.getAttribute(Constants.HISTORY_CHATS_STR);
 
 if (chatBotConfiguration != null) {
 	

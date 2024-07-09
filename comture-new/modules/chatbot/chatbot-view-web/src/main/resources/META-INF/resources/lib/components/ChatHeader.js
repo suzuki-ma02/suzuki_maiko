@@ -7,7 +7,8 @@ export default class ChatHeader extends Component {
 	constructor() {
 		super();
 		this.state = {
-			displayHistory: 'none'
+			displayHistory: 'none',
+			isInitedHistory: false
 		};
 	}
 	
@@ -49,7 +50,16 @@ export default class ChatHeader extends Component {
 	
 	displayHistory() {
 		const {displayHistory} = this.state;
-		this.setState({displayHistory: displayHistory == "none"? "" : "none"});
+		
+		if(displayHistory == "none"){
+			if(!this.state.isInitedHistory) {
+				this.setState({isInitedHistory:true});
+				this.props.refreshHistoryChats();
+			}
+			this.setState({displayHistory: ""});
+		}else{
+			this.setState({displayHistory: "none"});
+		}
 	}
 	
 	darkLight() {
@@ -74,7 +84,7 @@ export default class ChatHeader extends Component {
 					<button onClick={()=>this.displayHistory()} className={"btn btn-primary btn-sm " + displayHistoryClass + " " + darkClass} ref={c=>this.displayHistoryBtn=c} data-mdb-ripple-color="dark"><i className="icon-time"></i></button>
 					<button onClick={()=>this.newChat()} className={"addChat btn btn-primary btn-sm " + darkClass} data-mdb-ripple-color="dark" style={{display: displayNewChat}}><i className="icon-plus"></i></button>
 					
-					<div className="dropdown-menu dropdown-menu-indicator-start show chat-history" style={{display: displayHistory}}>
+					<div className="dropdown-menu show chat-history" style={{display: displayHistory}}>
 						<ul className="list-unstyled" id="historySort">
 						{
 							historyChats.map(chat => <HistoryItem

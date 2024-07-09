@@ -10,7 +10,7 @@ export default class App extends Component {
 		super(props);
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
-			historyChats: props.historyChats,
+			historyChats: [],
 			currentChatId: null,
 			isFull: false,
 			isDrag: false,
@@ -86,19 +86,6 @@ export default class App extends Component {
 	closeChat() {
 		const {popup} = this;
 		popup.parentElement.style.display = 'none';
-	}
-	
-	caculateTokensFromPrompt(messages, encoding) {
-		let numTokens = 0;
-		for (const message of messages) {
-			numTokens += 4; // every message follows <im_start>{role/name}\n{content}<im_end>\n
-		    for (const [key, value] of Object.entries(message)) {
-		    	numTokens += encoding.encode(value).length;
-		    	if (key === "name") numTokens -= 1; // role is always required and always 1 token
-		    }
-		}
-	  		
-		return numTokens;
 	}
 	
 	sendMessage(content) {
@@ -211,10 +198,6 @@ export default class App extends Component {
 				break;
 		}
 		
-		const {encodingForModel} = customElements.get("liferay-custom-element");
-		const encoding = encodingForModel(modelName);
-		const promptTokens = this.caculateTokensFromPrompt(initMessages, encoding);
-		
 		Liferay.Service(
 				'/comture.message/add-message-new',
 				{
@@ -222,7 +205,7 @@ export default class App extends Component {
 					openAiMessageId: null, // TODO 
 					isBot: false,
 					content,
-					token: promptTokens
+					token: 0 //TODO
 				}, messageId=>{
 					if(!messageId) console.error();
 					this.refreshHistoryChats();
@@ -294,10 +277,7 @@ export default class App extends Component {
 		    
 		})
 		.catch(console.error)
-		.finally(()=>{
-			
-			const completionTokens = encoding.encode(responseText).length;
-			
+		.finally(()=>{			
 			Liferay.Service(
 				'/comture.message/add-message-new',
 				{
@@ -305,7 +285,7 @@ export default class App extends Component {
 					openAiMessageId, //TODO
 					isBot: true,
 					content: responseText,
-					token: completionTokens
+					token: 0 //TODO
 				}, messageId=>{
 					if(!messageId) console.error();
 					this.refreshHistoryChats();
@@ -594,7 +574,6 @@ export default class App extends Component {
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
 		const {messages, historyChats, isFull, currentChatId, darkClass} = this.state;
-		
 		return (
 			<div className="comGPT">
 				<button onClick={()=>this.popupChatBot()} className={"bt btn btn-primary btn-sm " + darkClass}>
