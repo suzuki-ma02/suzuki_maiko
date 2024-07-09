@@ -9,7 +9,7 @@ export default class AppPage extends Component {
 		super(props);
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
-			historyChats: props.historyChats,
+			historyChats: [],
 			currentChatId: null,
 			isResizeTextArea: false,
 			beforeYTextArea: null,

@@ -3,8 +3,6 @@ package jp.co.comture.chatbot.view.web.portlet;
 import com.liferay.frontend.js.loader.modules.extender.npm.NPMResolver;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
-import com.liferay.portal.kernel.theme.ThemeDisplay;
-import com.liferay.portal.kernel.util.WebKeys;
 
 import java.io.IOException;
 import java.util.Map;
@@ -20,7 +18,6 @@ import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
 import jp.co.comture.chatbot.configuration.ChatBotConfiguration;
-import jp.co.comture.chatbot.constants.Constants;
 import jp.co.comture.chatbot.service.ChatLocalService;
 import jp.co.comture.chatbot.view.web.constants.ChatBotPortletKeys;
 
@@ -66,10 +63,6 @@ public class ChatBotPortlet extends MVCPortlet {
 			RenderRequest renderRequest, RenderResponse renderResponse)
 		throws IOException, PortletException {
 		
-		ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
-		String historyChatsStr =chatLocalService.getHistoryChatsNew(themeDisplay.getUserId()); 
-		
-		renderRequest.setAttribute(Constants.HISTORY_CHATS_STR, historyChatsStr);
 		renderRequest.setAttribute(ChatBotConfiguration.class.getName(), _chatBotConfiguration);
 		renderRequest.setAttribute("mainRequire", _npmResolver.resolveModuleName("chatbot-view-web") + " as main");
 		

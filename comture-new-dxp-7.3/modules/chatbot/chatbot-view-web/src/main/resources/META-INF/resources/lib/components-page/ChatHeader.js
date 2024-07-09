@@ -7,7 +7,8 @@ export default class ChatHeader extends Component {
 	constructor() {
 		super();
 		this.state = {
-			displayHistory: 'none'
+			displayHistory: 'none',
+			isInitedHistory: false
 		};
 	}
 	
@@ -33,7 +34,16 @@ export default class ChatHeader extends Component {
 	
 	displayHistory() {
 		const {displayHistory} = this.state;
-		this.setState({displayHistory: displayHistory == "none"? "" : "none"});
+		
+		if(displayHistory == "none"){
+			if(!this.state.isInitedHistory) {
+				this.setState({isInitedHistory:true});
+				this.props.refreshHistoryChats();
+			}
+			this.setState({displayHistory: ""});
+		}else{
+			this.setState({displayHistory: "none"});
+		}
 	}
 	
 	darkLight() {

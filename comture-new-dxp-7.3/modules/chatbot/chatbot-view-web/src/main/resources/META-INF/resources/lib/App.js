@@ -10,7 +10,7 @@ export default class App extends Component {
 		super(props);
 		this.state = {
 			messages: [{isBot: true, content: Liferay.Language.get('chat-start-message')}],
-			historyChats: props.historyChats,
+			historyChats: [],
 			currentChatId: null,
 			isFull: false,
 			isDrag: false,
@@ -574,7 +574,6 @@ export default class App extends Component {
 	render() {
 		const {chatTitle, charactorIcon} = this.props;
 		const {messages, historyChats, isFull, currentChatId, darkClass} = this.state;
-		
 		return (
 			<div className="comGPT">
 				<button onClick={()=>this.popupChatBot()} className={"bt btn btn-primary btn-sm " + darkClass}>
